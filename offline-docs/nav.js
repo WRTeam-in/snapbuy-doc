@@ -90,6 +90,7 @@
           items: [
             ["Roles & Permissions", "admin/roles-permissions.html"],
             ["Orders Workflow", "admin/orders.html"],
+            ["Live Operations", "admin/live-operations.html"],
             ["Self Pickup", "admin/self-pickup.html"],
             ["Shipments", "admin/shipments.html"],
             ["Return Requests", "admin/return-requests.html"],
@@ -109,6 +110,7 @@
             ["Plugins", "admin/plugins.html"],
             ["Shiprocket", "admin/shiprocket-addon.html"],
             ["PayU India", "admin/payu-addon.html"],
+            ["AI Assistant", "admin/ai-assistant-addon.html"],
           ],
         },
       ],
