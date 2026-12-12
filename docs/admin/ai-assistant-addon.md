@@ -49,6 +49,46 @@ The plugin does not carry a key of its own. If the AI master switch is off, or t
 3. Open [AI Settings](/docs/admin/ai-settings) and check the master switch is on and your provider shows **Ready**.
 4. Open **Settings → Plugins → AI Assistant → Settings** and work through the four parts below. **Both assistants start switched off** — every message costs money, so nothing talks to a model until you say so.
 
+## Opening the assistant in the panel
+
+Once the **Team assistant** is switched on and your login may use it, a ✨ button appears in the panel header, at the top right beside the theme switch. That is the assistant.
+
+![The AI assistant button in the panel header](/images/panel/ai-assistant-open-button.png)
+
+Click it and the chat slides in over whatever page you are on — you never leave your work to ask something.
+
+![The AI assistant chat](/images/panel/ai-assistant-chat.png)
+
+### The other ways in
+
+| Way in | What happens |
+| --- | --- |
+| **Global search** (`⌘K` / `Ctrl+K`) | Type a question and the first group of results is **AI assistant → Ask the AI assistant**. Press enter and the chat opens with that question already sent. |
+| **Shield button** in the header | Appears with a count only when connected AI apps have changes waiting. Opens the **Approvals** tab. |
+| **Headset button** in the header | Appears with a count only when customers are waiting for staff. Opens the handovers list. |
+
+![Asking from global search](/images/panel/ai-assistant-search.png)
+
+### Inside the chat
+
+| Control | What it does |
+| --- | --- |
+| **Ask about your store** | A new chat offers a few example questions — today's briefing, a restock list, this month's sales — to tap instead of typing |
+| **Message box** | Ask in plain words. `Enter` sends, `Shift + Enter` makes a new line. |
+| **Photo button** | Attach a JPG, PNG or WebP up to 5 MB — a shelf photo, a supplier sheet — and ask about it. The model in use must be able to read images. |
+| **Stop** | Cuts the answer short while it is working |
+| **New chat** (pencil) | Starts a fresh conversation |
+| **Chat history** (clock) | Your past chats, to reopen or delete. They are deleted automatically after the retention days you set. |
+| **Step lines** | While it works it names each thing it is doing — *Reading the dashboard*, *Searching orders*, *Proposing new prices* — with a tick or a cross |
+| **Approval cards** | A proposed change appears in the conversation itself, with approve and reject |
+| **Try again** | Shown under an error, to resend the last message |
+
+Every chat ends with **AI can make mistakes. Check important numbers.** — it is reading your real data, but it is still a model.
+
+:::info Who sees the button
+Only panel staff with the **AI assistant** permission, and only while the Team assistant is switched on. Branch logins and delivery-boy logins do not get it, whatever their permissions say.
+:::
+
 ## The settings page
 
 The page has up to five tabs. Which ones you see depends on your permissions.
