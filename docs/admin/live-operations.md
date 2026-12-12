@@ -53,7 +53,7 @@ With the socket server running, a new order appears on the board as it is placed
 | **Refresh** | Fetches now, without waiting for the next check. |
 
 :::warning The period hides old open orders, it does not close them
-E-commerce orders are always looked at over at least the last 7 days, because they take days anyway. Anything still open and older than the period is counted in the **N older open** chip on the right — click it to open the full [Orders](/docs/admin/orders) or [Return Requests](/docs/admin/return-requests) list and clear them out. The board itself lists at most the newest 300 open orders.
+E-commerce orders are always looked at over at least the last 7 days, because they take days anyway. Anything still open and older than the period simply does not appear here — widen the period, or work it off in the full [Orders](/docs/admin/orders) and [Return Requests](/docs/admin/return-requests) lists. The board itself lists at most the newest 300 open orders, and says so under the columns when it hits that.
 :::
 
 ## Three boards
@@ -70,7 +70,7 @@ Columns are the steps of that flow — **New → Preparing → Ready for Pickup 
 
 ## The problem chips
 
-Under the tabs is one chip per problem, with a count. Click a chip to show only those cards; click it again, or **Show all**, to go back.
+To the right of the tabs is one chip per problem, with a count. Click a chip to show only those cards; click it again, or **Show all**, to go back.
 
 | Chip | Raised when |
 | --- | --- |
@@ -126,7 +126,11 @@ A parcel a courier is already holding cannot be dragged — its steps come from 
 When an order reaches a step that needs a carrier, a small window offers only the ways that zone allows: **a rider** (pick from the list, with each one's current load), **a courier** (opens the order with its items ready to book), or **a tracking number** you type in yourself. If the zone has no delivery method turned on, it says so — fix it in [Zones](/docs/admin/zones).
 :::
 
-## The side panel
+## Under the board
+
+The board runs the full width of the page; today's numbers and the riders sit below it, side by side.
+
+![Today and riders, under the board](/images/panel/live-operations-today.png)
 
 | Block | Shows |
 | --- | --- |
@@ -144,7 +148,7 @@ Riders have no online switch in SnapBuy, so the board counts work, not presence.
 | --- | --- | --- |
 | Badge says **Auto refresh**, never **LIVE** | The socket server is not configured or not reachable | Check the realtime setup — the board still works, 15 seconds behind |
 | Badge says **Paused** | The panel could not be reached for two checks in a row | Click refresh; check the server and your connection |
-| Board is empty but orders exist | They are older than the chosen period, or outside the chosen country or zone | Widen the period, or click the **N older open** chip |
+| Board is empty but orders exist | They are older than the chosen period, or outside the chosen country or zone | Widen the period, or clear them from the Orders list |
 | No **Return Requests** tab | The login lacks `return_request_list` | Grant it in [Roles & Permissions](/docs/admin/roles-permissions) |
 | A card will not drag | It has no later step, it is already moving, or a courier holds the parcel | Use the order page, or let the courier's tracking move it |
 | Everything is flagged late | The limits are tighter than how your shop actually runs | Raise them under **Waiting limits** |
@@ -157,5 +161,4 @@ Riders have no online switch in SnapBuy, so the board counts work, not presence.
 - [ ] Realtime configured, so the badge reads **LIVE**
 - [ ] Period set to how long your orders really stay open
 - [ ] Waiting limits set to your own service promises, on each desk's browser
-- [ ] The **N older open** count worked down to nothing
 - [ ] Every zone has at least one delivery method turned on

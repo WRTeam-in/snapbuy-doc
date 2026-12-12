@@ -88,7 +88,7 @@
 
     <div class="admonition admonition--warning">
       <p class="admonition__title">The period hides old open orders, it does not close them</p>
-      <p>E-commerce orders are always looked at over at least the last 7 days, because they take days anyway. Anything still open and older than the period is counted in the <strong>N older open</strong> chip on the right &mdash; click it to open the full <a href="../admin/orders.html">Orders</a> or <a href="../admin/return-requests.html">Return Requests</a> list and clear them out. The board itself lists at most the newest 300 open orders.</p>
+      <p>E-commerce orders are always looked at over at least the last 7 days, because they take days anyway. Anything still open and older than the period simply does not appear here &mdash; widen the period, or work it off in the full <a href="../admin/orders.html">Orders</a> and <a href="../admin/return-requests.html">Return Requests</a> lists. The board itself lists at most the newest 300 open orders, and says so under the columns when it hits that.</p>
     </div>
 
     <h2 id="three-boards">Three boards</h2>
@@ -110,7 +110,7 @@
 
     <h2 id="the-problem-chips">The problem chips</h2>
 
-    <p>Under the tabs is one chip per problem, with a count. Click a chip to show only those cards; click it again, or <strong>Show all</strong>, to go back.</p>
+    <p>To the right of the tabs is one chip per problem, with a count. Click a chip to show only those cards; click it again, or <strong>Show all</strong>, to go back.</p>
 
     <div class="table-wrap">
     <table>
@@ -183,7 +183,11 @@
       <p>When an order reaches a step that needs a carrier, a small window offers only the ways that zone allows: <strong>a rider</strong> (pick from the list, with each one's current load), <strong>a courier</strong> (opens the order with its items ready to book), or <strong>a tracking number</strong> you type in yourself. If the zone has no delivery method turned on, it says so &mdash; fix it in <a href="../admin/zones.html">Zones</a>.</p>
     </div>
 
-    <h2 id="the-side-panel">The side panel</h2>
+    <h2 id="under-the-board">Under the board</h2>
+
+    <p>The board runs the full width of the page; today's numbers and the riders sit below it, side by side.</p>
+
+    <img src="../images/panel/live-operations-today.png" alt="Today and riders, under the board">
 
     <div class="table-wrap">
     <table>
@@ -209,7 +213,7 @@
       <tbody>
         <tr><td>Badge says <strong>Auto refresh</strong>, never <strong>LIVE</strong></td><td>The socket server is not configured or not reachable</td><td>Check the realtime setup &mdash; the board still works, 15 seconds behind</td></tr>
         <tr><td>Badge says <strong>Paused</strong></td><td>The panel could not be reached for two checks in a row</td><td>Click refresh; check the server and your connection</td></tr>
-        <tr><td>Board is empty but orders exist</td><td>They are older than the chosen period, or outside the chosen country or zone</td><td>Widen the period, or click the <strong>N older open</strong> chip</td></tr>
+        <tr><td>Board is empty but orders exist</td><td>They are older than the chosen period, or outside the chosen country or zone</td><td>Widen the period, or clear them from the Orders list</td></tr>
         <tr><td>No <strong>Return Requests</strong> tab</td><td>The login lacks <code>return_request_list</code></td><td>Grant it in <a href="../admin/roles-permissions.html">Roles &amp; Permissions</a></td></tr>
         <tr><td>A card will not drag</td><td>It has no later step, it is already moving, or a courier holds the parcel</td><td>Use the order page, or let the courier's tracking move it</td></tr>
         <tr><td>Everything is flagged late</td><td>The limits are tighter than how your shop actually runs</td><td>Raise them under <strong>Waiting limits</strong></td></tr>
@@ -226,7 +230,6 @@
       <li class="task-item"><input type="checkbox" disabled> Realtime configured, so the badge reads <strong>LIVE</strong></li>
       <li class="task-item"><input type="checkbox" disabled> Period set to how long your orders really stay open</li>
       <li class="task-item"><input type="checkbox" disabled> Waiting limits set to your own service promises, on each desk's browser</li>
-      <li class="task-item"><input type="checkbox" disabled> The <strong>N older open</strong> count worked down to nothing</li>
       <li class="task-item"><input type="checkbox" disabled> Every zone has at least one delivery method turned on</li>
     </ul>
   </main>
