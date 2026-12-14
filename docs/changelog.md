@@ -12,6 +12,7 @@ Track all updates, improvements, and fixes released for SnapBuy.
 
 | Product Version | Flutter Version | Kotlin Version | AGP Version | distributionUrl (Gradle) | JDK Version |
 |---|---|---|---|---|---|
+| 1.7.0 | 3.47.8 | 2.3.20 | 9.5.1 | 9.5.11 | 21 |
 | 1.6.0 | 3.47.8 | 2.3.20 | 9.5.1 | 9.5.11 | 21 |
 | 1.5.0 | 3.47.8 | 2.3.20 | 9.5.1 | 9.5.11 | 21 |
 | 1.4.0 | 3.47.7 | 2.3.20 | 9.5.1 | 9.5.11 | 21 |
@@ -22,6 +23,15 @@ Track all updates, improvements, and fixes released for SnapBuy.
 | 1.0.0 | 3.44.8 | 2.2.20 | 8.11.1 | 8.14 | 21 |
 
 ## Version History
+
+### v1.7.0
+
+- [Added] AI Assistant Add-on for enhanced AI-powered assistance. (Admin, App, Web)
+- [Added] Festive effects support in the Home Builder. (Admin, App, Web)
+- [Added] Section background customization in the Home Builder. (Admin, App, Web)
+- [Added] Real-time live order notifications. (App, Web)
+- [Added] iOS Live Activities support with Dynamic Island notifications for live order updates. (iOS)
+- [Added] Live Operations screen to monitor and manage open orders in real time, with drag-and-drop order status updates and delivery assignment. (Admin)
 
 ### v1.6.0
 

@@ -22,7 +22,7 @@ The Delivery Boy app was developed and tested with the following versions:
 
 | Software | Version | Purpose |
 |----------|---------|---------|
-| Flutter SDK | 3.44.8 (stable) | App framework |
+| Flutter SDK | 3.47.4 (stable) | App framework |
 | Java (JDK) | 21 (LTS) | Android build toolchain |
 | Android Studio | 2025.2.3 | Android SDK, emulator, build tools |
 | Xcode | 26.2 | iOS build (macOS only) |
