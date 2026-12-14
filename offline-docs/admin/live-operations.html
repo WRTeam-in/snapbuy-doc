@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live Operations — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Live Operations</h1>
+
+    <p>Menu path: <strong>Live Operations</strong></p>
+
+    <p>One board for everything that needs a person right now: open orders by step, open returns by step, which riders are free, and what has run out of stock. It refreshes itself, so it can be left on a screen in the store all day.</p>
+
+    <img src="../images/panel/live-operations.png" alt="Live Operations">
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">This is a working board, not a report</p>
+      <p>Nothing here is a number you read and forget &mdash; every card is an order you can move, hand to a rider or open. For history and exports use <a href="../admin/orders.html">Orders</a> and <a href="../admin/reports.html">Reports</a>.</p>
+    </div>
+
+    <h2 id="who-can-open-it">Who can open it</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Login</th><th>Sees</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Super admin / admin staff</strong></td><td>Every open order and return in the selected country and zone</td></tr>
+        <tr><td><strong>Branch login</strong></td><td>Only orders that contain its own items, only those items, and the riders of its own zone &mdash; exactly like its order list</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The page needs the <strong><code>order_list</code></strong> permission. The <strong>Return Requests</strong> board is shown only to a login that also has <strong><code>return_request_list</code></strong>. See <a href="../admin/roles-permissions.html">Roles &amp; Permissions</a>.</p>
+
+    <h2 id="staying-up-to-date">Staying up to date</h2>
+
+    <p>The badge beside the title says how the page is kept fresh.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Badge</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LIVE</strong> (green)</td><td>Realtime is connected. Updates arrive the moment something changes; the page also reloads once a minute as a safety net.</td></tr>
+        <tr><td><strong>Auto refresh</strong> (amber)</td><td>Realtime is off or not reachable, so the page checks for changes every 15 seconds.</td></tr>
+        <tr><td><strong>Paused</strong> (grey)</td><td>The last few checks did not come back. Click the refresh button, and check that the panel is still reachable.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The line under the title shows how long ago the data was fetched.</p>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Realtime makes the board a dispatch screen</p>
+      <p>With the socket server running, a new order appears on the board as it is placed &mdash; with <strong>Sound on</strong>, a chime plays too. Without it, the worst case is a 15-second wait. See the socket URL setup page in the Customer App section.</p>
+    </div>
+
+    <h2 id="the-filters-along-the-top">The filters along the top</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Country</strong></td><td>Limits the board to one country. Shown when more than one country is set up.</td></tr>
+        <tr><td><strong>Zone</strong></td><td>Limits it further to one zone. A branch login is fixed to its own zone.</td></tr>
+        <tr><td><strong>Period</strong></td><td>How far back open orders are listed: <strong>Today</strong>, <strong>Last 2 days</strong> (default), <strong>Last 7 days</strong>, <strong>Last 30 days</strong>.</td></tr>
+        <tr><td><strong>Sound on / off</strong></td><td>Plays a short sound when a new order arrives.</td></tr>
+        <tr><td><strong>Waiting limits</strong></td><td>Opens the limits panel described below.</td></tr>
+        <tr><td><strong>Refresh</strong></td><td>Fetches now, without waiting for the next check.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">The period hides old open orders, it does not close them</p>
+      <p>E-commerce orders are always looked at over at least the last 7 days, because they take days anyway. Anything still open and older than the period simply does not appear here &mdash; widen the period, or work it off in the full <a href="../admin/orders.html">Orders</a> and <a href="../admin/return-requests.html">Return Requests</a> lists. The board itself lists at most the newest 300 open orders, and says so under the columns when it hits that.</p>
+    </div>
+
+    <h2 id="three-boards">Three boards</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tab</th><th>Shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Quick</strong></td><td>Quick-commerce orders &mdash; the ones measured in minutes</td></tr>
+        <tr><td><strong>eCommerce</strong></td><td>Shop orders, which are carried by a rider, a courier booking or a typed-in waybill</td></tr>
+        <tr><td><strong>Return Requests</strong></td><td>Open returns, by the step they are stuck at</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The number on each tab is how many cards it holds; it turns red when some of them have a problem.</p>
+
+    <p>Columns are the steps of that flow &mdash; <strong>New → Preparing → Ready for Pickup → Picked Up</strong> for quick orders, <strong>New → Processed → Shipped → Out for Delivery</strong> for e-commerce, and <strong>To review → Pickup → Refund</strong> for returns. Cards with a problem come first, then whoever has waited longest.</p>
+
+    <h2 id="the-problem-chips">The problem chips</h2>
+
+    <p>To the right of the tabs is one chip per problem, with a count. Click a chip to show only those cards; click it again, or <strong>Show all</strong>, to go back.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Chip</th><th>Raised when</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Waiting to accept</strong></td><td>A new order has sat in <strong>New</strong> longer than the accept limit</td></tr>
+        <tr><td><strong>No rider</strong></td><td>A quick delivery order is being prepared or is ready, and no rider is assigned</td></tr>
+        <tr><td><strong>Slow to prepare</strong></td><td>A quick order has been in preparation longer than the prepare limit</td></tr>
+        <tr><td><strong>Running late</strong></td><td>A quick delivery order is older than the deliver limit, or the order is already flagged late</td></tr>
+        <tr><td><strong>No rider location</strong></td><td>An out-for-delivery order with a rider has sent no location for longer than the tracking limit</td></tr>
+        <tr><td><strong>Waiting to review</strong></td><td>A return has waited for a decision longer than the review limit</td></tr>
+        <tr><td><strong>No pickup</strong></td><td>An accepted return has neither a rider nor a waybill</td></tr>
+        <tr><td><strong>Slow pickup</strong></td><td>A return has been in the pickup step longer than the pickup limit</td></tr>
+        <tr><td><strong>Refund pending</strong></td><td>A received return has not been refunded within the refund limit</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="waiting-limits">Waiting limits</h3>
+
+    <p><strong>Waiting limits</strong> opens a small panel where each of those limits is set, in minutes.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Limit</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td>Accept a new order within</td><td>5 min</td></tr>
+        <tr><td>Prepare within</td><td>15 min</td></tr>
+        <tr><td>Deliver a quick order within</td><td>45 min</td></tr>
+        <tr><td>Rider location missing after</td><td>10 min</td></tr>
+        <tr><td>Review a return within</td><td>60 min</td></tr>
+        <tr><td>Pick up a return within</td><td>240 min</td></tr>
+        <tr><td>Refund after receiving within</td><td>1440 min (24 h)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Limits are saved in the browser, not on the server</p>
+      <p>They are the thresholds this screen flags at, so each desk can run to its own pace. Another computer &mdash; or the same one after clearing site data &mdash; starts again from the defaults above. Nothing here changes an order; it only decides when a card is highlighted.</p>
+    </div>
+
+    <h2 id="what-a-card-tells-you">What a card tells you</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>On the card</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>#order number</strong></td><td>Click the card to open the order</td></tr>
+        <tr><td><strong>Clock</strong></td><td>How long the order has been in <strong>this</strong> step, not its total age</td></tr>
+        <tr><td><strong>Customer · Branch</strong></td><td>Who ordered, and which branch the items come from</td></tr>
+        <tr><td><strong>Carrier line</strong></td><td>The rider, courier or waybill carrying it &mdash; red <strong>Not assigned</strong> when nobody does yet</td></tr>
+        <tr><td><strong>Total</strong></td><td>The order total in its own currency</td></tr>
+        <tr><td><strong>Items · payment method</strong></td><td>How many items, and how it is being paid</td></tr>
+        <tr><td><strong>ⓘ</strong></td><td>Hover or tap for the customer's phone, address, order note and item list, without leaving the board</td></tr>
+        <tr><td><strong>⇄</strong></td><td>Move the order to a later step from a menu &mdash; for touch screens and keyboards</td></tr>
+        <tr><td><strong>Tags</strong></td><td>The problems this card has</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="moving-an-order-along">Moving an order along</h3>
+
+    <p>Drag a card into a later column, or use the <strong>⇄</strong> menu. Only steps that are genuinely later in that order's own flow are offered; cancelling and returning stay on the order page. While dragging an order that may be completed, a <strong>drop here to mark as delivered</strong> strip appears at the bottom.</p>
+
+    <p>A parcel a courier is already holding cannot be dragged &mdash; its steps come from the courier's own tracking feed.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Moving an e-commerce order asks who carries it</p>
+      <p>When an order reaches a step that needs a carrier, a small window offers only the ways that zone allows: <strong>a rider</strong> (pick from the list, with each one's current load), <strong>a courier</strong> (opens the order with its items ready to book), or <strong>a tracking number</strong> you type in yourself. If the zone has no delivery method turned on, it says so &mdash; fix it in <a href="../admin/zones.html">Zones</a>.</p>
+    </div>
+
+    <h2 id="under-the-board">Under the board</h2>
+
+    <p>The board runs the full width of the page; today's numbers and the riders sit below it, side by side.</p>
+
+    <img src="../images/panel/live-operations-today.png" alt="Today and riders, under the board">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Block</th><th>Shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Today</strong></td><td>Orders delivered today, riders free, riders busy</td></tr>
+        <tr><td><strong>Stock</strong></td><td>How many listed stock rows are out of stock and how many are below their alert level, in the active branches of this scope &mdash; click through to Stock Management</td></tr>
+        <tr><td><strong>Delivery Boys</strong></td><td>Active riders in scope, free ones first, with how many open orders each carries and how many they delivered today</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">"Free" means no open order in the period</p>
+      <p>Riders have no online switch in SnapBuy, so the board counts work, not presence. A rider shown as free is one with nothing open in the selected period.</p>
+    </div>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Badge says <strong>Auto refresh</strong>, never <strong>LIVE</strong></td><td>The socket server is not configured or not reachable</td><td>Check the realtime setup &mdash; the board still works, 15 seconds behind</td></tr>
+        <tr><td>Badge says <strong>Paused</strong></td><td>The panel could not be reached for two checks in a row</td><td>Click refresh; check the server and your connection</td></tr>
+        <tr><td>Board is empty but orders exist</td><td>They are older than the chosen period, or outside the chosen country or zone</td><td>Widen the period, or clear them from the Orders list</td></tr>
+        <tr><td>No <strong>Return Requests</strong> tab</td><td>The login lacks <code>return_request_list</code></td><td>Grant it in <a href="../admin/roles-permissions.html">Roles &amp; Permissions</a></td></tr>
+        <tr><td>A card will not drag</td><td>It has no later step, it is already moving, or a courier holds the parcel</td><td>Use the order page, or let the courier's tracking move it</td></tr>
+        <tr><td>Everything is flagged late</td><td>The limits are tighter than how your shop actually runs</td><td>Raise them under <strong>Waiting limits</strong></td></tr>
+        <tr><td>A branch login sees fewer orders</td><td>By design &mdash; a branch sees only orders containing its own items</td><td>Nothing to fix</td></tr>
+        <tr><td>No sound on a new order</td><td>Sound is off, or the browser has not been interacted with yet</td><td>Turn <strong>Sound on</strong>, then click once anywhere on the page</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="checklist">Checklist</h2>
+
+    <ul class="contains-task-list">
+      <li class="task-item"><input type="checkbox" disabled> The staff who dispatch have <code>order_list</code>, and <code>return_request_list</code> if they handle returns</li>
+      <li class="task-item"><input type="checkbox" disabled> Realtime configured, so the badge reads <strong>LIVE</strong></li>
+      <li class="task-item"><input type="checkbox" disabled> Period set to how long your orders really stay open</li>
+      <li class="task-item"><input type="checkbox" disabled> Waiting limits set to your own service promises, on each desk's browser</li>
+      <li class="task-item"><input type="checkbox" disabled> Every zone has at least one delivery method turned on</li>
+    </ul>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/live-operations.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

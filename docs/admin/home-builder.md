@@ -249,6 +249,72 @@ Sections support **per-platform** dimensions and aspect ratios, so the same sect
 Uploading a wide desktop banner into a square mobile slot crops the middle out and usually cuts the text off. Export each size separately.
 :::
 
+### Background image with ratio and inner padding
+
+For a section with a **background image**, the **Background Ratio** is the smallest height of the section, and **Inner Padding** is the space inside it above and below the products. Padding moves the products, not the image. If the products need more room than the ratio gives, the section grows and the image is cropped a little to fill it. Products are never cut off. App and web developers: see [Background image sections](../app-customer/home-screen-settings.md#background-image-sections--for-app-and-web-developers).
+
+## Festive effect
+
+**Header Settings → Festive effect**, in the layout editor, adds a seasonal animation over the home screen — snow for a winter sale, confetti for an anniversary, petals for a spring festival.
+
+![Festive effect](/images/panel/home-builder-festive.png)
+
+One effect belongs to the whole layout, so it shows on every category tab of that layout. A green dot appears on the tab while an effect is set.
+
+### 1. Pick an effect
+
+| Effect | |
+| --- | --- |
+| **None** | Off. The default. |
+| **Snow**, **Confetti**, **Lights**, **Petals**, **Sparkles** | Built in. Nothing to upload. |
+| **Custom** | Your own animation file — see below. |
+
+A line under the choices tells you where the effect stands today: showing, starting on a date, finished, or waiting for a file.
+
+### 2. Where should it show?
+
+| Choice | |
+| --- | --- |
+| **Header only** | Behind the top bar |
+| **Whole screen** | Over the whole home screen |
+
+### 3. When should it show?
+
+| Choice | |
+| --- | --- |
+| **Always** | Until you turn it off |
+| **Between dates** | Starts and ends on its own |
+
+:::info The dates are read on the server, in the zone's own time
+Both days are included, and "today" is the date in the country the zone belongs to — so a festival that starts on the 1st starts at the shop's midnight, not yours. Outside those dates the apps are sent nothing at all, which is why nothing needs switching off by hand afterwards.
+:::
+
+### More options
+
+| Option | |
+| --- | --- |
+| **Play** | **Once when the app opens**, or **All the time** |
+| **Amount** | **Light**, **Medium** or **Heavy** — how much of it falls. Built-in effects only. |
+| **Colours** | Up to five. Leave empty for the effect's built-in colours. Built-in effects only. |
+
+### A custom animation
+
+Upload a **Lottie (.json)**, an **animated WebP** or a **GIF**, up to **2 MB**.
+
+| | |
+| --- | --- |
+| **Transparent background** | Otherwise the animation hides the screen behind it |
+| **A wide file** | Spans the top |
+| **A tall file** | Fills the screen |
+
+:::warning A Custom effect with no file shows nothing
+The apps are sent the effect only when the file is there and readable, so an unfinished Custom choice is silently ignored rather than breaking the home screen. The panel says **Upload an animation file, or it will not show.**
+:::
+
+:::tip Publish before you look for it
+The festive effect travels with the layout like everything else in the editor: customers see it only after **Publish**. Set the dates in the draft well before the festival, publish once, and it turns itself on and off.
+:::
+
 ## Multi-language text
 
 Home Builder text — headings, labels, channel names — is stored **per language** inside the layout itself. Switch language in the editor and enter the translation for each text field.
@@ -278,6 +344,8 @@ The editor previews the layout as the apps will render it. Use it before publish
 | A product row is empty | Automatic source has no qualifying products, or personalised source with no history | Switch to Manual, or move the section lower |
 | Banner text cropped on mobile | One image used for all platforms | Upload per-platform sizes |
 | Banner tap leads to an error | Redirect target deleted or inactive | Update or clear the redirect |
+| Festive effect not showing in the app | The layout is not published, today is outside its dates, or a Custom effect has no file | Publish; check the dates; upload the animation |
+| Custom animation rejected on upload | Not a Lottie, animated WebP or GIF, or over 2 MB | Export it again in one of those formats, under 2 MB |
 
 ## Checklist
 
@@ -289,3 +357,4 @@ The editor previews the layout as the apps will render it. Use it before publish
 - [ ] Text translated into every active language
 - [ ] Previewed before publishing
 - [ ] Cron verified if using scheduled publishing
+- [ ] Festive effect set to **None** out of season, or given an end date

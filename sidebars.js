@@ -92,6 +92,7 @@ const sidebars = {
           items: [
             "admin/roles-permissions",
             "admin/orders",
+            "admin/live-operations",
             "admin/self-pickup",
             "admin/shipments",
             "admin/return-requests",
@@ -116,6 +117,7 @@ const sidebars = {
           items: [
             "admin/shiprocket-addon",
             "admin/payu-addon",
+            "admin/ai-assistant-addon",
           ],
         },
       ],

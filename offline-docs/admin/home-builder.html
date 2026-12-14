@@ -325,6 +325,95 @@
       <p>Uploading a wide desktop banner into a square mobile slot crops the middle out and usually cuts the text off. Export each size separately.</p>
     </div>
 
+    <h2 id="festive-effect">Festive effect</h2>
+
+    <p><strong>Header Settings → Festive effect</strong>, in the layout editor, adds a seasonal animation over the home screen &mdash; snow for a winter sale, confetti for an anniversary, petals for a spring festival.</p>
+
+    <img src="../images/panel/home-builder-festive.png" alt="Festive effect">
+
+    <p>One effect belongs to the whole layout, so it shows on every category tab of that layout. A green dot appears on the tab while an effect is set.</p>
+
+    <h3 id="1-pick-an-effect">1. Pick an effect</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Effect</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>None</strong></td><td>Off. The default.</td></tr>
+        <tr><td><strong>Snow</strong>, <strong>Confetti</strong>, <strong>Lights</strong>, <strong>Petals</strong>, <strong>Sparkles</strong></td><td>Built in. Nothing to upload.</td></tr>
+        <tr><td><strong>Custom</strong></td><td>Your own animation file &mdash; see below.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>A line under the choices tells you where the effect stands today: showing, starting on a date, finished, or waiting for a file.</p>
+
+    <h3 id="2-where-should-it-show">2. Where should it show?</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Choice</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>Header only</strong></td><td>Behind the top bar</td></tr>
+        <tr><td><strong>Whole screen</strong></td><td>Over the whole home screen</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="3-when-should-it-show">3. When should it show?</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Choice</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>Always</strong></td><td>Until you turn it off</td></tr>
+        <tr><td><strong>Between dates</strong></td><td>Starts and ends on its own</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">The dates are read on the server, in the zone's own time</p>
+      <p>Both days are included, and "today" is the date in the country the zone belongs to &mdash; so a festival that starts on the 1st starts at the shop's midnight, not yours. Outside those dates the apps are sent nothing at all, which is why nothing needs switching off by hand afterwards.</p>
+    </div>
+
+    <h3 id="more-options">More options</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Option</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>Play</strong></td><td><strong>Once when the app opens</strong>, or <strong>All the time</strong></td></tr>
+        <tr><td><strong>Amount</strong></td><td><strong>Light</strong>, <strong>Medium</strong> or <strong>Heavy</strong> &mdash; how much of it falls. Built-in effects only.</td></tr>
+        <tr><td><strong>Colours</strong></td><td>Up to five. Leave empty for the effect's built-in colours. Built-in effects only.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="a-custom-animation">A custom animation</h3>
+
+    <p>Upload a <strong>Lottie (.json)</strong>, an <strong>animated WebP</strong> or a <strong>GIF</strong>, up to <strong>2 MB</strong>.</p>
+
+    <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td><strong>Transparent background</strong></td><td>Otherwise the animation hides the screen behind it</td></tr>
+        <tr><td><strong>A wide file</strong></td><td>Spans the top</td></tr>
+        <tr><td><strong>A tall file</strong></td><td>Fills the screen</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">A Custom effect with no file shows nothing</p>
+      <p>The apps are sent the effect only when the file is there and readable, so an unfinished Custom choice is silently ignored rather than breaking the home screen. The panel says <strong>Upload an animation file, or it will not show.</strong></p>
+    </div>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Publish before you look for it</p>
+      <p>The festive effect travels with the layout like everything else in the editor: customers see it only after <strong>Publish</strong>. Set the dates in the draft well before the festival, publish once, and it turns itself on and off.</p>
+    </div>
+
     <h2 id="multi-language-text">Multi-language text</h2>
 
     <p>Home Builder text — headings, labels, channel names — is stored <strong>per language</strong> inside the layout itself. Switch language in the editor and enter the translation for each text field.</p>
@@ -356,6 +445,8 @@
         <tr><td>A product row is empty</td><td>Automatic source has no qualifying products, or personalised source with no history</td><td>Switch to Manual, or move the section lower</td></tr>
         <tr><td>Banner text cropped on mobile</td><td>One image used for all platforms</td><td>Upload per-platform sizes</td></tr>
         <tr><td>Banner tap leads to an error</td><td>Redirect target deleted or inactive</td><td>Update or clear the redirect</td></tr>
+        <tr><td>Festive effect not showing in the app</td><td>The layout is not published, today is outside its dates, or a Custom effect has no file</td><td>Publish; check the dates; upload the animation</td></tr>
+        <tr><td>Custom animation rejected on upload</td><td>Not a Lottie, animated WebP or GIF, or over 2 MB</td><td>Export it again in one of those formats, under 2 MB</td></tr>
       </tbody>
     </table>
     </div>
@@ -371,6 +462,7 @@
       <li class="task-item"><input type="checkbox" disabled> Text translated into every active language</li>
       <li class="task-item"><input type="checkbox" disabled> Previewed before publishing</li>
       <li class="task-item"><input type="checkbox" disabled> Cron verified if using scheduled publishing</li>
+      <li class="task-item"><input type="checkbox" disabled> Festive effect set to <strong>None</strong> out of season, or given an end date</li>
     </ul>
   </main>
 </div>
