@@ -29,7 +29,7 @@ Track all updates, improvements, and fixes released for SnapBuy.
 - [Added] AI Assistant Add-on for enhanced AI-powered assistance. (Admin, App, Web)
 - [Added] Festive effects support in the Home Builder. (Admin, App, Web)
 - [Added] Section background customization in the Home Builder. (Admin, App, Web)
-- [Added] Real-time live order notifications. (App, Web)
+- [Added] Live order tracking notifications with real-time order status updates and dynamic estimated delivery time. (App)
 - [Added] iOS Live Activities support with Dynamic Island notifications for live order updates. (iOS)
 - [Added] Live Operations screen to monitor and manage open orders in real time, with drag-and-drop order status updates and delivery assignment. (Admin)
 
