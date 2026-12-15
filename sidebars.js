@@ -83,6 +83,7 @@ const sidebars = {
             "admin/activity-logs",
             "admin/system-logs",
             "admin/system-health",
+            "admin/storage-settings",
           ],
         },
         {

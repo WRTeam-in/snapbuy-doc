@@ -83,6 +83,7 @@
             ["Activity Logs", "admin/activity-logs.html"],
             ["System Logs", "admin/system-logs.html"],
             ["System Health", "admin/system-health.html"],
+            ["Storage", "admin/storage-settings.html"],
           ],
         },
         {
