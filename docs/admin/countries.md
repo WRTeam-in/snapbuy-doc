@@ -152,7 +152,7 @@ Zone surge slots, branch operating hours, scheduled maintenance windows and sche
 
 ### Payment gateways per country
 
-Each country carries its **own** list of enabled gateways. A gateway configured globally in [Payment Gateway settings](/docs/admin/payment-gateway) still will not appear to customers unless it is enabled on their country.
+Each country carries its **own** list of enabled gateways. The same gateways can also be changed in **Settings → Payment Gateways**, one country at a time, without opening this form — see [Payment Gateways](/docs/admin/payment-gateway#where-to-enter-them). A gateway turned on for one country is not offered to customers of another.
 
 ![Enabling payment gateways for a country](/images/panel/countries-payment-gateways.png)
 

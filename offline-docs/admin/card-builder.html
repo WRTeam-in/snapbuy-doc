@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Card Builder — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Product Card Builder</h1>
+
+    <p>Menu path: <strong>Storefront Builder → Product Card Builder</strong></p>
+
+    <p>Design how product cards look in the customer app, on tablets and on the website &mdash; corners, colours, image box, badges, which details show and in what order, and the add button. Each product section in the <a href="../admin/home-builder.html">Home Builder</a>, <a href="../admin/page-builder.html">Page Builder</a> and <a href="../admin/category-builder.html">Category Builder</a> can then use any design.</p>
+
+    <img src="../images/panel/card-builder.png" alt="Card Builder">
+
+    <h2 id="card-types">Card types</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Normal card</strong></td><td>Rails and grids. Screens without their own choice use the default normal card.</td></tr>
+        <tr><td><strong>List card</strong></td><td>One product per row. Search results and list layouts use the default list card.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Each card shows its preview, <strong>Default</strong> and <strong>Active</strong> badges, and how many sections use it. Its menu has <strong>Edit</strong>, <strong>Duplicate</strong>, <strong>Set as default</strong>, <strong>Activate</strong> / <strong>Deactivate</strong> and <strong>Delete</strong>. Switch the preview between <strong>App</strong>, <strong>Tablet</strong> and <strong>Website</strong>.</p>
+
+    <p>Deactivating or deleting a design used in sections moves those sections to the default design; the confirmation says how many. The default design cannot be deactivated or deleted.</p>
+
+    <h2 id="editing-a-design">Editing a design</h2>
+
+    <p><strong>New card design</strong> or <strong>Edit</strong> opens the editor: settings on the left, a live preview on the right. Click any part of the preview to open its settings. <strong>Preview with a product</strong> shows a real product; missing details (rating, options, discount, brand, unit, diet mark) use sample values so every part shows.</p>
+
+    <img src="../images/panel/card-builder-editor.png" alt="Editing a card design">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Group</th><th>Settings</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Card</strong></td><td>Corner radius, card gap, border width and colour, shadow, background (colour or gradient), inner padding, <strong>Card width in rails</strong></td></tr>
+        <tr><td><strong>Image</strong></td><td>Aspect ratio, image fit, image box, image radius and background, a <strong>Background picture</strong> behind transparent product photos, <strong>Swipe through product images</strong> (website: on hover; apps: swipe). List cards add image side and width.</td></tr>
+        <tr><td><strong>On the image</strong></td><td><strong>Discount badge</strong> (style, position, text, colours &mdash; only on discounted products), <strong>Wishlist heart</strong>, <strong>Quick view</strong> (website only), <strong>Delivery time</strong>, and <strong>Grey out products that are out of stock</strong></td></tr>
+        <tr><td><strong>Text and details</strong></td><td><strong>Rows (drag to reorder)</strong> &mdash; drag rows above Image to show them above the picture. Diet mark, unit placement, text alignment, name lines, size and weight, title and small-text colours, rating style and count.</td></tr>
+        <tr><td><strong>Price</strong></td><td>Layout, price and MRP colours, price size, <strong>Show discount % beside price</strong>, <strong>Highlight price on a chip</strong></td></tr>
+        <tr><td><strong>Button</strong></td><td>Icon (or your own square icon), <strong>Button Text</strong> per language (empty uses &ldquo;Add&rdquo;), height, colours (empty uses the app&rsquo;s theme colour), counter colours, and <strong>Show &ldquo;N options&rdquo; on the button</strong> for products with more than one variant</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Save</strong> keeps the design; <strong>Reset to prebuilt</strong> puts back its original look.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Ratings</p>
+      <p>When product ratings are switched off in settings, ratings are hidden on every card, whatever the design says.</p>
+    </div>
+
+    <h2 id="choosing-a-design-for-a-section">Choosing a design for a section</h2>
+
+    <p>In a product section of the Home, Page or Category Builder, <strong>Card design</strong> picks one of the active designs. Leave it empty to use the default.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <p><strong>Card builder</strong> permissions: list, create, update and delete.</p>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/card-builder.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

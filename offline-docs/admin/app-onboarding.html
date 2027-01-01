@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>App Onboarding — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>App Onboarding</h1>
+
+    <p>Menu path: <strong>Settings → App Onboarding</strong></p>
+
+    <p>The welcome screens a customer &mdash; or a delivery boy &mdash; sees the first time they open the app. Set the pictures, text, colours and what each button does, and preview the flow before it goes live.</p>
+
+    <img src="../images/panel/app-onboarding.png" alt="App Onboarding">
+
+    <p>Pick <strong>Customer App</strong> or <strong>Delivery Boy App</strong> at the top. Each has its own screens and settings. The customer app starts with three ready-made screens.</p>
+
+    <h2 id="screens">Screens</h2>
+
+    <p><strong>Add Screen</strong>, or <strong>Edit</strong> one in the list. Drag screens to change the order. Only active screens show in the app; with no active screens, the app shows its built-in ones.</p>
+
+    <img src="../images/panel/app-onboarding-edit.png" alt="Editing an onboarding screen">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Title</strong> / <strong>Subtitle</strong></td><td>Per language</td></tr>
+        <tr><td><strong>Button Text</strong></td><td>Leave empty to use the app&rsquo;s own Next text</td></tr>
+        <tr><td><strong>Image</strong></td><td>The picture on the screen. <strong>Reset</strong> puts back the default one.</td></tr>
+        <tr><td><strong>Background color</strong>, <strong>Text color</strong>, <strong>Button color</strong>, <strong>Button text color</strong></td><td><code>#RRGGBB</code></td></tr>
+        <tr><td><strong>Button action</strong></td><td>What tapping the button does</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Button action</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Next screen</strong></td><td>Moves on</td></tr>
+        <tr><td><strong>Ask for location, then next</strong></td><td>Asks for location permission, then moves on</td></tr>
+        <tr><td><strong>Ask for notifications, then next</strong></td><td>Asks for notification permission, then moves on</td></tr>
+        <tr><td><strong>Open login</strong></td><td>Ends onboarding at the login screen</td></tr>
+        <tr><td><strong>Get started: close onboarding</strong></td><td>Ends onboarding</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Permission requests move on even if the user says no. Each permission or ending action can be used on one active screen only.</p>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">Put ending actions last</p>
+      <p><strong>Open login</strong> and <strong>Get started</strong> end onboarding, so active screens after them are never shown. The page warns you when that happens.</p>
+    </div>
+
+    <h2 id="onboarding-settings">Onboarding Settings</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Show Skip button</strong></td><td>Lets users skip the screens</td></tr>
+        <tr><td><strong>Auto scroll screens</strong></td><td>Moves to the next screen by itself, <strong>Seconds per screen</strong> between 2 and 15. Stops on the last screen.</td></tr>
+        <tr><td><strong>Page indicator</strong></td><td><strong>Dots</strong>, <strong>Progress line</strong>, <strong>Numbers (1 / 4)</strong> or <strong>None</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Preview</strong> walks through the flow as the app will: tap the button or Skip, and see where the app asks for permissions and where onboarding ends.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <p>The <strong>App settings</strong> permission opens this page.</p>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/app-onboarding.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

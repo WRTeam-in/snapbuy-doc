@@ -62,6 +62,20 @@ If a branch ever reports "the app shows nothing" or "no notifications arrive", t
 
 ![Setup Guide widget in the admin sidebar](/images/panel/setup-guide-widget.png)
 
+## Arranging the panel
+
+### Customize menu
+
+**Customize menu** at the bottom of the sidebar lets you drag menus and whole sections into the order your team uses, and pin the menus used most. Pinned menus sit in a **Pinned** section at the top; **Unpin** takes one off. The arrangement is saved for everyone in this panel.
+
+![Customize menu](/images/panel/sidebar-customize-menu.png)
+
+Menus also show live counts — open orders, self pickup orders, return requests — so work waiting is visible from any page.
+
+### Table columns
+
+Most lists have a **Columns** button beside the search box. Tick the columns to show and drag them to change their order; **Reset** puts back the original set. The choice is remembered in this browser for each list.
+
 ## Access and permissions
 
 SnapBuy uses **role-based access control**. The account created during installation is the **Super Admin** and holds every permission. Staff accounts you create later see only the menus their role allows.

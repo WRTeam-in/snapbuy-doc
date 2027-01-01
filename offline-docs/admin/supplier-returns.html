@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Returns and Debit Notes — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Returns and Debit Notes</h1>
+
+    <p>Menu path: <strong>Purchases → Returns &amp; debit notes</strong></p>
+
+    <p>When stock goes back to a supplier, or a supplier owes you money for some other reason, record it here. Both create a credit with the supplier that comes off a bill or is paid back as a refund.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Use it when</th><th>Stock</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Purchase return</strong></td><td>Goods go back: expired, damaged, wrong item, quality issue, excess</td><td>Leaves the batches you pick</td></tr>
+        <tr><td><strong>Debit note</strong></td><td>You claim money without returning stock: a short delivery, a price difference, a promised discount</td><td>Unchanged</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <img src="../images/panel/supplier-returns.png" alt="Returns and debit notes">
+
+    <p>The list shows number (<code>DN-MUM-2627-0001</code>), date, type, supplier, branch, the bill it is against, items, total, <strong>Unused credit</strong> and status.</p>
+
+    <h2 id="returning-stock">Returning stock</h2>
+
+    <p><strong>New purchase return</strong>, or <strong>Return to supplier</strong> on a batch in <a href="../admin/stock-management.html#batches--expiry">Stock Management</a>.</p>
+
+    <ol>
+      <li>Choose the <strong>Branch</strong>, <strong>Supplier</strong>, date and an optional bill it relates to. Tick <strong>Apply to this bill</strong> to take the credit off that bill's balance when posted.</li>
+      <li>Search or scan the items. Pick the <strong>Batch</strong> &mdash; only batches bought from this supplier are offered &mdash; the <strong>Qty</strong> and a reason: Expired, Damaged, Wrong item, Quality issue or Excess.</li>
+      <li><strong>Post return</strong>. The units leave stock at their batch cost, and the credit is recorded.</li>
+    </ol>
+
+    <img src="../images/panel/supplier-return-view.png" alt="A purchase return">
+
+    <p>If the bill is already paid, the amount becomes credit with the supplier, to use on the next bill or to take back as a refund (see <a href="../admin/purchase-bills-payments.html#recording-a-payment">Bills and Supplier Payments</a>).</p>
+
+    <h2 id="debit-notes">Debit notes</h2>
+
+    <p><strong>New debit note</strong>: add lines with a description, an optional product, quantity, amount per unit and tax. <strong>Post debit note</strong> records the credit.</p>
+
+    <h2 id="cancelling">Cancelling</h2>
+
+    <p><strong>Cancel return</strong> puts the stock back into the batches it came from; <strong>Cancel debit note</strong> removes the credit. Both need a reason.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>View purchase returns and debit notes</strong></td><td>The list</td></tr>
+        <tr><td><strong>Create purchase returns and debit notes</strong></td><td>Posting them</td></tr>
+        <tr><td><strong>Cancel purchase returns and debit notes</strong></td><td>Cancelling</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/supplier-returns.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

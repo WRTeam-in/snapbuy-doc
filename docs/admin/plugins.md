@@ -19,6 +19,7 @@ Plugins are paid add-ons that bolt a new capability onto SnapBuy — a courier, 
 | **[Shiprocket](/docs/admin/shiprocket-addon)** | Shipping | Live courier rates, pincode serviceability, waybills, labels, pickups and automatic tracking |
 | **[PayU India](/docs/admin/payu-addon)** | Payment | PayU hosted checkout as a payment method, per country |
 | **[AI Assistant](/docs/admin/ai-assistant-addon)** | Feature | A chat assistant in the panel for your staff, and a shopping assistant for your customers |
+| **[POS](/docs/admin/pos)** | Feature | Sell at the counter from the same products, prices and stock as your online store |
 
 The **Available Plugins** section of the page lists what you can buy, with a **Buy** and a **Documentation** link on each card. Installed plugins appear above it.
 
@@ -71,7 +72,7 @@ It encrypts the stored purchase code, along with your payment credentials. Chang
 | Plugin type | Configured at |
 | --- | --- |
 | **Shipping** | **Settings → Plugins → the plugin → Settings** |
-| **Payment** | **Countries → edit a country → Payment Gateways** — credentials are per country, so a payment plugin has no settings page of its own |
+| **Payment** | **Settings → Payment Gateways**, or **Countries → edit a country → Payment Gateways** — credentials are per country, so a payment plugin has no settings page of its own |
 | **Feature** | **Settings → Plugins → the plugin → Settings** |
 
 A payment plugin's Settings page, if you reach it, says exactly that and points you to the country form.

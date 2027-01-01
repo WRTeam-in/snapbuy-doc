@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Labels — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Product Labels</h1>
+
+    <p>Menu path: <strong>Products → Manage Products → Print Labels</strong>. Also from a product&rsquo;s page, the <strong>Print Labels</strong> bulk action on Stock Management, and after receiving or scanning stock.</p>
+
+    <p>Prints barcode shelf and product labels on a label printer or A4 sheets, with this branch&rsquo;s price, batch and expiry dates.</p>
+
+    <img src="../images/panel/product-labels.png" alt="Printing labels">
+
+    <h2 id="print">Print</h2>
+
+    <ol>
+      <li>Choose the <strong>Country</strong> and <strong>Branch</strong>. Prices are that branch&rsquo;s, with tax as the customer pays it.</li>
+      <li>Search or scan products. Each row shows price, barcode and <strong>Copies</strong>; batch-tracked products also take a <strong>Batch no.</strong> and show its expiry date.</li>
+      <li>Set copies per row, <strong>Copies = stock</strong> to print one per unit, or <strong>All to</strong> a number.</li>
+      <li>Optionally fill <strong>Packed on</strong> and <strong>Best before</strong>, and <strong>Skip labels</strong> already used on the first sheet.</li>
+      <li><strong>Print labels</strong>. Up to 2,000 labels at once.</li>
+    </ol>
+
+    <p>Products without a barcode print without one. <strong>Create barcodes for N</strong> gives each its own in-store EAN-13 code starting with 2, saved on the product so the POS counter can scan it.</p>
+
+    <h2 id="label-layout">Label layout</h2>
+
+    <img src="../images/panel/product-labels-layout.png" alt="Label layout">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Options</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Label size</strong></td><td>Rolls (one label per page): 50 × 25, 38 × 25, 50 × 30, 100 × 50 mm. A4 sheets: 24, 40 or 65 labels. Or <strong>Custom</strong>.</td></tr>
+        <tr><td><strong>Printer</strong></td><td>Label printer 203 dpi (most), 300 dpi, or office printer. Barcode bars are sized to whole printer dots so they scan first time.</td></tr>
+        <tr><td><strong>Barcode type</strong></td><td><strong>EAN-13 (retail)</strong> or <strong>Code 128</strong></td></tr>
+        <tr><td><strong>Barcode height</strong>, <strong>Padding</strong>, alignment</td><td>In mm; left or centre</td></tr>
+        <tr><td><strong>Number under the barcode</strong>, <strong>Show cut lines</strong></td><td>On or off</td></tr>
+        <tr><td><strong>What each label shows</strong></td><td>Switch lines on, drag to reorder, pick a size (S, M, L, XL) and bold: logo, store name, product and variant name, price, MRP, tax note, barcode, SKU, HSN, weight, packed on, best before, batch no., expiry date, made on, shelf location and your own text</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The <strong>Live Preview</strong> shows a sample label. Changes are used for this print; <strong>Save layout</strong> keeps them for next time.</p>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Tip</p>
+      <p>A warning shows when a barcode is too long for the label width and prints with very thin bars. Use a wider label or EAN-13 codes.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/product-labels.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@
 
     <p>Menu path: <strong>Reports</strong></p>
 
-    <p>Twelve reports covering sales, operations, customers and tax.</p>
+    <p>Twelve reports covering sales, operations, customers and tax, plus <a href="#purchase-stock-and-finance-reports">purchase, stock and finance reports</a> under their own menus.</p>
 
     <img src="../images/panel/reports-page.png" alt="Reports overview">
 
@@ -190,6 +190,68 @@
       <p class="admonition__title">Returns clustered on one product are a product problem</p>
       <p>A single item appearing repeatedly in the returns report usually means the listing is misleading — wrong size guidance, a photograph that does not match, or an inaccurate description. Fixing the listing is cheaper than processing the returns.</p>
     </div>
+
+    <h2 id="purchase-stock-and-finance-reports">Purchase, stock and finance reports</h2>
+
+    <p>Two more menus sit beside <strong>Reports</strong>: <strong>Purchase &amp; stock reports</strong> and <strong>Finance reports</strong>. They read from <a href="../admin/purchase-orders.html">purchases</a>, <a href="../admin/purchase-bills-payments.html">bills</a>, <a href="../admin/stock-management.html">stock</a> and <a href="../admin/expenses.html">expenses</a>, one country at a time.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Report</th><th>Shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Purchase tax register</strong></td><td>Bills, debit notes and taxed expenses with their tax, by invoice date &mdash; for claiming input tax</td></tr>
+        <tr><td><strong>Purchase HSN summary</strong></td><td>Purchased goods by HSN code and tax rate, less returns</td></tr>
+        <tr><td><strong>Purchases by supplier</strong></td><td>What each supplier billed, less returns and debit notes</td></tr>
+        <tr><td><strong>Purchases by product</strong></td><td>Quantities and cost bought per product, less returns</td></tr>
+        <tr><td><strong>Supplier statement</strong></td><td>One supplier&rsquo;s bills, payments and returns with the running balance</td></tr>
+        <tr><td><strong>Payables ageing</strong></td><td>What is owed to suppliers, by days past due</td></tr>
+        <tr><td><strong>Stock valuation</strong></td><td>Units on hand and their value at batch cost, by branch and category</td></tr>
+        <tr><td><strong>Stock expiry</strong></td><td>Batches expiring soon and expired stock still on hand</td></tr>
+        <tr><td><strong>Stock movements</strong></td><td>Stock in and out by day, branch and movement type</td></tr>
+        <tr><td><strong>Expenses report</strong></td><td>Expenses by category and month</td></tr>
+        <tr><td><strong>Profit and loss</strong></td><td>Sales profit less promotions, delivery costs, expenses and stock losses</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <img src="../images/panel/report-profit-loss.png" alt="Profit and loss">
+
+    <h3 id="how-profit-and-loss-is-worked-out">How profit and loss is worked out</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Line</th><th>From</th></tr></thead>
+      <tbody>
+        <tr><td>Sales (net of returns, before tax)</td><td>Orders, less returns</td></tr>
+        <tr><td>Cost of goods sold</td><td>The batch cost of what was sold &mdash; the billed cost once a bill is posted</td></tr>
+        <tr><td><strong>Gross profit</strong></td><td></td></tr>
+        <tr><td>Discounts, cashback, spin-wheel prizes</td><td>Promotions you paid for</td></tr>
+        <tr><td><strong>Profit after promotions</strong></td><td></td></tr>
+        <tr><td>Delivery income and other charges</td><td>What customers paid for delivery, packing, handling and platform fees</td></tr>
+        <tr><td>Rider salaries, delivery and return commissions</td><td>Counted automatically from delivery boys</td></tr>
+        <tr><td>Expenses, by category</td><td>From <a href="../admin/expenses.html">Expenses</a>, net of claimable tax</td></tr>
+        <tr><td>Stock written off (expired, damaged, lost), lost in transit, stock used, count differences</td><td>From stock movements, at cost</td></tr>
+        <tr><td><strong>Net profit</strong></td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <img src="../images/panel/report-stock-valuation.png" alt="Stock valuation">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Opens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Purchase reports</strong></td><td>The six purchase reports</td></tr>
+        <tr><td><strong>Stock reports</strong></td><td>Stock valuation, expiry and movements</td></tr>
+        <tr><td><strong>Finance reports (profit and loss, expenses)</strong></td><td>Profit and loss and the expenses report</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The purchase reports, supplier statement, payables ageing and profit and loss also need <strong>See purchase cost and stock value</strong>. Stock reports show cost columns only with it.</p>
+
+    <p>Plugins can add their own reports &mdash; the <a href="../admin/pos.html#pos-reports">POS</a> plugin adds eleven under <strong>POS → Reports</strong>.</p>
 
     <h2 id="timezone-and-currency">Timezone and currency</h2>
     <p>Report periods are evaluated against the <a href="../admin/countries.html">country's</a> timezone, and amounts in its currency.</p>

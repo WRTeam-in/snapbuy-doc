@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bills and Supplier Payments — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Bills and Supplier Payments</h1>
+
+    <p>Menu path: <strong>Purchases → Bills</strong> and <strong>Purchases → Supplier payments</strong></p>
+
+    <p>A <strong>bill</strong> is the supplier's invoice entered in SnapBuy: it records what you owe and fixes the cost of the stock it covers. A <strong>supplier payment</strong> records money paid against bills. Together they keep each supplier's balance, due dates and ageing right.</p>
+
+    <h2 id="bills">Bills</h2>
+
+    <img src="../images/panel/purchase-bills.png" alt="Bills">
+
+    <p>The list shows the bill number, supplier invoice, supplier, branch, due date, status, total and <strong>Balance due</strong>. Filter by status (open, paid, cancelled…), branch, paying party, supplier and date. <strong>Overdue</strong> marks bills past their due date; <strong>Pays for itself</strong> marks bills of a branch that pays its own suppliers.</p>
+
+    <h3 id="entering-a-bill">Entering a bill</h3>
+
+    <p><strong>Create bill</strong> on a stock receipt or purchase order fills the bill from what was received. <strong>New bill</strong> starts an empty one.</p>
+
+    <img src="../images/panel/purchase-bill-view.png" alt="A bill">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supplier invoice no.</strong> / <strong>Supplier invoice date</strong></td><td>From the supplier's invoice. The due date follows from the supplier's payment terms.</td></tr>
+        <tr><td><strong>Place of Supply</strong></td><td>Decides local or inter-state tax</td></tr>
+        <tr><td><strong>Prices</strong></td><td><strong>Exclude tax</strong> or <strong>Include tax</strong></td></tr>
+        <tr><td><strong>Add charges to item cost</strong></td><td>Spreads freight, packing and other charges over the items' cost</td></tr>
+        <tr><td><strong>Input tax</strong></td><td>Whether tax on this bill can be claimed back. When the branch cannot claim input tax, the tax is added to the item cost.</td></tr>
+        <tr><td>Lines</td><td><strong>Qty</strong>, <strong>Unit price</strong>, <strong>Discount</strong>, <strong>Tax %</strong>. Each line shows what was received and its <strong>Net cost</strong>. A price that differs from the order, or a quantity above what was received, is flagged.</td></tr>
+        <tr><td><strong>Bill discount</strong></td><td>Taken off the whole bill and shared across the items</td></tr>
+        <tr><td><strong>Round Off</strong></td><td>Leave empty to round the total to a whole amount</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The summary compares the bill with what was received at order prices and says if it is more or less.</p>
+
+    <p><strong>Save Draft</strong> keeps it as a draft (<strong>Draft #id</strong>). <strong>Save &amp; post</strong> gives it its number (<code>BILL-MUM-2627-0001</code>): the amount becomes owed to the supplier, and the item costs follow the bill &mdash; stock value, cost of goods sold and profit use the billed cost.</p>
+
+    <p>Attach the supplier's invoice under <strong>Files</strong> after saving.</p>
+
+    <p><strong>Cancel bill</strong>, with a reason, removes what is owed and returns item costs to the receipt's cost.</p>
+
+    <h2 id="supplier-payments">Supplier payments</h2>
+
+    <img src="../images/panel/supplier-payments.png" alt="Supplier payments">
+
+    <p>Every payment and refund: number, date, supplier, branch, method, amount, how much is <strong>Applied</strong> to bills, <strong>Advance left</strong> and status.</p>
+
+    <h3 id="recording-a-payment">Recording a payment</h3>
+
+    <p><strong>Record payment</strong> on a bill, on a supplier, or here.</p>
+
+    <img src="../images/panel/supplier-payment-form.png" alt="Recording a payment">
+
+    <ol>
+      <li>Choose the <strong>Branch</strong> (or <strong>Head office</strong>) and <strong>Supplier</strong>. The supplier's amount owed, unused credit and overdue amount show under it.</li>
+      <li><strong>Payment Type</strong>: <strong>Money paid</strong>, or <strong>Refund received</strong> when the supplier pays you back.</li>
+      <li>Enter the <strong>Amount</strong> and <strong>Payment Method</strong>: Cash, Bank transfer, UPI, Cheque (needs the cheque number and date), Card, Other, or <strong>Cash from POS drawer</strong>.</li>
+      <li>Add a <strong>Reference</strong> (UTR or payment ID) and note.</li>
+      <li>Under <strong>Apply to bills</strong>, the oldest bills are filled first. Change the amounts if you like. Anything not applied stays as an <strong>advance</strong> for later bills.</li>
+      <li><strong>Save payment</strong>. It gets a number like <code>PAY-MUM-2627-0001</code>.</li>
+    </ol>
+
+    <p>A refund must use up the same amount of unused credit (advances or debit notes).</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Cash from POS drawer</p>
+      <p>With the <a href="../admin/pos.html">POS</a> plugin, a branch payment can be taken from the cash drawer of a shift open at that branch. The cash-out is added to the shift and shows in its drawer count. If the shift has closed when the payment is cancelled, record the cash back on the register instead.</p>
+    </div>
+
+    <h3 id="applying-credit">Applying credit</h3>
+
+    <p><strong>Apply credit</strong> on a bill or supplier uses advances and debit notes against unpaid bills. An applied amount can be removed later; it becomes unused credit again.</p>
+
+    <p><strong>Cancel payment</strong>, with a reason, puts what it paid back on the bills as unpaid. This cannot be undone.</p>
+
+    <h2 id="who-pays">Who pays</h2>
+
+    <p>By default head office pays every supplier and holds all bills and balances. In <a href="../admin/purchase-settings.html#who-buys-and-pays">Purchase Settings</a>, a branch can be switched to <strong>Buys and pays for itself</strong>: it then sees and pays its own bills, and its supplier balances are kept apart from head office's. Branch logins of a branch that head office pays for do not see bills or payments.</p>
+
+    <h2 id="reminders">Reminders</h2>
+
+    <p>Admins get a daily email and push of bills due soon and overdue, once per country at 08:00. The window is <strong>Remind about bills due within (days)</strong> in Purchase Settings. The template is <strong>Supplier bills due and overdue (daily)</strong> in <a href="../admin/notification-templates.html">Notification Templates</a>.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>View purchase bills</strong> / <strong>Create purchase bills</strong> / <strong>Edit draft purchase bills</strong></td><td>Bills</td></tr>
+        <tr><td><strong>Cancel purchase bills</strong></td><td>Cancelling a posted bill</td></tr>
+        <tr><td><strong>View supplier payments</strong> / <strong>Record supplier payments</strong></td><td>Payments, refunds and applying credit</td></tr>
+        <tr><td><strong>Cancel supplier payments</strong></td><td>Cancelling a payment</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Head office pays for this branch's purchases…</strong></td><td>The branch does not pay for itself. Enter the bill or payment as head office, or switch the branch in Purchase Settings.</td></tr>
+        <tr><td><strong>Enter the supplier's invoice number</strong></td><td>Required before posting</td></tr>
+        <tr><td><strong>The amount is more than what is still due on the bill</strong></td><td>Lower the applied amount; the rest stays as an advance</td></tr>
+        <tr><td><strong>This branch has no open POS shift to take the cash from</strong></td><td>Open a shift on a register at that branch, or pick another method</td></tr>
+        <tr><td>A bill total differs from the receipt</td><td>The flags on each line show price or quantity differences from what was received</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/purchase-bills-payments.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

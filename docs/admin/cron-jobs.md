@@ -178,6 +178,9 @@ The Cron Jobs page reports queue status across the top and in the worker card:
 | **Pending jobs** | A small number that keeps changing is normal. A number that only grows means nothing is working the queue. |
 | **Failed jobs** | Should stay at zero. Anything here failed permanently. |
 | **Oldest pending job** | A timestamp more than a couple of minutes old is the giveaway. |
+| **Queue worker** | **Queue worker is running** (with when it was **Last seen**), **Queue worker is not running**, or **No queue worker seen yet**. A running worker checks in as it works, so this shows within a minute of starting it. |
+
+**Restart queue** asks the worker to finish its current job and start again with the latest code. The card then shows *Restart requested* until the worker comes back, and *Restarted at* once it has.
 
 ![Queue health panel](/images/panel/cron-queue-health.png)
 

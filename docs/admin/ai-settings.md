@@ -86,6 +86,10 @@ Switching from OpenAI to Gemini and back does not lose anything: each row stores
 "Ready" means a key (where the provider needs one) **and** a model. A row with a key but no model stays inactive, and the AI buttons will not appear.
 :::
 
+### Backup provider
+
+Below the providers, **Backup provider** picks a second ready provider that answers when the one in use is busy, over its limit or not reachable — so customers and staff still get a reply. Choose **None** to turn it off. Set up a second provider first; only ready ones are offered.
+
 ### Which model to pick
 
 Any model the provider lists will work. The jobs SnapBuy asks for are short, so a fast, cheap model is usually the right choice — the "flash", "mini" or "small" tier of whichever provider you chose. Model names change often, which is why **Load models** reads the live list instead of SnapBuy shipping a fixed one.

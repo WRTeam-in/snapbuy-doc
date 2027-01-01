@@ -8,7 +8,7 @@ sidebar_position: 40
 
 Menu path: **Reports**
 
-Twelve reports covering sales, operations, customers and tax.
+Twelve reports covering sales, operations, customers and tax, plus [purchase, stock and finance reports](#purchase-stock-and-finance-reports) under their own menus.
 
 ![Reports overview](/images/panel/reports-page.png)
 
@@ -145,6 +145,53 @@ Tax is a per-jurisdiction obligation. Reading a multi-country total mixes rates 
 :::tip Returns clustered on one product are a product problem
 A single item appearing repeatedly in the returns report usually means the listing is misleading — wrong size guidance, a photograph that does not match, or an inaccurate description. Fixing the listing is cheaper than processing the returns.
 :::
+
+## Purchase, stock and finance reports
+
+Two more menus sit beside **Reports**: **Purchase & stock reports** and **Finance reports**. They read from [purchases](/docs/admin/purchase-orders), [bills](/docs/admin/purchase-bills-payments), [stock](/docs/admin/stock-management) and [expenses](/docs/admin/expenses), one country at a time.
+
+| Report | Shows |
+| --- | --- |
+| **Purchase tax register** | Bills, debit notes and taxed expenses with their tax, by invoice date — for claiming input tax |
+| **Purchase HSN summary** | Purchased goods by HSN code and tax rate, less returns |
+| **Purchases by supplier** | What each supplier billed, less returns and debit notes |
+| **Purchases by product** | Quantities and cost bought per product, less returns |
+| **Supplier statement** | One supplier's bills, payments and returns with the running balance |
+| **Payables ageing** | What is owed to suppliers, by days past due |
+| **Stock valuation** | Units on hand and their value at batch cost, by branch and category |
+| **Stock expiry** | Batches expiring soon and expired stock still on hand |
+| **Stock movements** | Stock in and out by day, branch and movement type |
+| **Expenses report** | Expenses by category and month |
+| **Profit and loss** | Sales profit less promotions, delivery costs, expenses and stock losses |
+
+![Profit and loss](/images/panel/report-profit-loss.png)
+
+### How profit and loss is worked out
+
+| Line | From |
+| --- | --- |
+| Sales (net of returns, before tax) | Orders, less returns |
+| Cost of goods sold | The batch cost of what was sold — the billed cost once a bill is posted |
+| **Gross profit** | |
+| Discounts, cashback, spin-wheel prizes | Promotions you paid for |
+| **Profit after promotions** | |
+| Delivery income and other charges | What customers paid for delivery, packing, handling and platform fees |
+| Rider salaries, delivery and return commissions | Counted automatically from delivery boys |
+| Expenses, by category | From [Expenses](/docs/admin/expenses), net of claimable tax |
+| Stock written off (expired, damaged, lost), lost in transit, stock used, count differences | From stock movements, at cost |
+| **Net profit** | |
+
+![Stock valuation](/images/panel/report-stock-valuation.png)
+
+| Permission | Opens |
+| --- | --- |
+| **Purchase reports** | The six purchase reports |
+| **Stock reports** | Stock valuation, expiry and movements |
+| **Finance reports (profit and loss, expenses)** | Profit and loss and the expenses report |
+
+The purchase reports, supplier statement, payables ageing and profit and loss also need **See purchase cost and stock value**. Stock reports show cost columns only with it.
+
+Plugins can add their own reports — the [POS](/docs/admin/pos#pos-reports) plugin adds eleven under **POS → Reports**.
 
 ## Timezone and currency
 

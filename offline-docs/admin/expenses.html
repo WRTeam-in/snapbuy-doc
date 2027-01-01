@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Expenses — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Expenses</h1>
+
+    <p>Menu path: <strong>Expenses</strong></p>
+
+    <p>What the store spends besides stock: rent, salaries, electricity, fuel, repairs and more. Expenses feed the <strong>Profit and loss</strong> report, so net profit is real profit.</p>
+
+    <img src="../images/panel/expenses.png" alt="Expenses">
+
+    <p>The page has three tabs: <strong>Expenses</strong>, <strong>Recurring</strong> and <strong>Categories</strong>. At the top: the total for the filters, what is <strong>Unpaid</strong>, and the top categories. Filter by country, status, category, payee, branch, paying party and date.</p>
+
+    <h2 id="adding-an-expense">Adding an expense</h2>
+
+    <p><strong>Add expense</strong>:</p>
+
+    <img src="../images/panel/expense-form.png" alt="Adding an expense">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Section</th><th>Fields</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Details</strong></td><td><strong>Date</strong> (not in the future), <strong>Category</strong>, <strong>Branch</strong> (or <strong>Head office (no branch)</strong>), <strong>Country</strong>. <strong>Paid to</strong>: a supplier, or <strong>Someone else</strong> with a name (e.g. the landlord). <strong>Supplier invoice no.</strong> and <strong>date</strong> &mdash; needed to claim input tax. Note.</td></tr>
+        <tr><td><strong>Amount &amp; tax</strong></td><td><strong>Amount</strong>, <strong>Prices</strong> (exclude or include tax), <strong>Tax rate</strong> (from the country's rates, or <strong>Other rate</strong>), <strong>Supply type</strong> (local or inter-state). The <strong>Total</strong> box shows taxable value, tax and total.</td></tr>
+        <tr><td><strong>Payment</strong></td><td><strong>Paid now</strong> &mdash; paid date, <strong>Payment Method</strong> (Cash, Bank transfer, UPI, Cheque, Card, Other, or <strong>Cash from POS drawer</strong>), reference. Or <strong>Not paid yet</strong> with a <strong>Due date</strong>.</td></tr>
+        <tr><td><strong>Files</strong></td><td>Bills or receipts: PDF or images, up to 10 MB each</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Saving numbers it like <code>EXP-MUM-2627-0001</code> (or <code>EXP-HQ-…</code> for head office). <strong>Mark as Paid</strong> settles an unpaid one later.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Rider salaries</p>
+      <p>Delivery boy salaries and commissions are counted in the Profit and loss report automatically. Do not enter them under <strong>Staff salaries</strong>.</p>
+    </div>
+
+    <p><strong>Cash from POS drawer</strong> shows when a <a href="../admin/pos.html">POS</a> shift is open at the branch; the cash-out is added to that shift's drawer automatically.</p>
+
+    <p>A paid expense keeps its amount, tax, date, branch and payment. To change them, <strong>Cancel</strong> it with a reason and record it again.</p>
+
+    <h2 id="recurring-expenses">Recurring expenses</h2>
+
+    <p>Rent, salaries, subscriptions: set them once and they are created on their date.</p>
+
+    <img src="../images/panel/expenses-recurring.png" alt="Recurring expenses">
+
+    <p><strong>New recurring expense</strong> takes the same details as an expense plus a <strong>Schedule</strong>:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Repeats</strong></td><td><strong>Weekly</strong> (day of the week), <strong>Monthly</strong> (day of the month &mdash; in shorter months it is created on the last day) or <strong>Yearly</strong> (month and day)</td></tr>
+        <tr><td><strong>Starts</strong> / <strong>Ends</strong></td><td>The first date, and an optional last date</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Each one is created as <strong>unpaid</strong> on its date, for you to mark as paid. A job checks every hour and creates what is due in each country's own date; it runs with your <a href="../admin/cron-jobs.html">cron job</a>.</p>
+
+    <p><strong>Pause</strong> stops new expenses until you <strong>Resume</strong>; dates missed while paused are not created. <strong>Delete</strong> removes the template; expenses it already created stay.</p>
+
+    <h2 id="categories">Categories</h2>
+
+    <p>Ready-made categories: Rent, Staff salaries, Electricity, Internet &amp; phone, Fuel &amp; transport, Repairs &amp; maintenance, Marketing, Packaging, Bank charges, Office supplies and Other. <strong>Add Category</strong> for more. A category in use cannot be deleted; switch it off instead. Branch logins see the categories but only head office manages them.</p>
+
+    <h2 id="branch-logins">Branch logins</h2>
+
+    <p>A branch login sees its own branch's expenses. A branch that head office pays for records only paid cash expenses (cash or the POS drawer) &mdash; head office handles unpaid bills and recurring expenses for it. A branch that <a href="../admin/purchase-settings.html#who-buys-and-pays">buys and pays for itself</a> uses every method, unpaid expenses and recurring ones.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>View expenses</strong> / <strong>Add expenses</strong> / <strong>Edit expenses</strong></td><td>Expenses and recurring expenses</td></tr>
+        <tr><td><strong>Cancel expenses</strong></td><td>Cancelling and deleting</td></tr>
+        <tr><td><strong>Manage expense categories</strong></td><td>The Categories tab</td></tr>
+        <tr><td><strong>Finance reports (profit and loss, expenses)</strong></td><td>The Expenses and Profit and loss reports &mdash; see <a href="../admin/reports.html">Reports</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/expenses.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

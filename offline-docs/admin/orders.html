@@ -87,6 +87,18 @@
 
     <p>Cash on Delivery orders skip straight to <strong>Received</strong>.</p>
 
+    <h3 id="mark-as-paid">Mark as Paid</h3>
+
+    <p>When the money reached your account but the gateway never told SnapBuy, open the order: a <strong>Payment pending</strong> card offers <strong>Mark as Paid</strong>. Confirm the amount and method, and the order moves to <strong>Received</strong> and the customer is told it is placed. This cannot be undone, so check your gateway dashboard first. It needs the order update permission.</p>
+
+    <h3 id="bank-transfer-orders">Bank transfer orders</h3>
+
+    <p>An order paid by <a href="../admin/payment-gateway.html#bank-transfer">bank transfer</a> waits in Payment Pending until someone checks the customer&rsquo;s proof. The order page shows the <strong>Payment proof</strong> with <strong>Accept payment</strong> and <strong>Reject payment</strong>. Filter the list by the <strong>Bank transfer</strong> payment method to find them.</p>
+
+    <h3 id="needs-attention">Needs attention</h3>
+
+    <p>The dashboard&rsquo;s <strong>Needs attention</strong> cards &mdash; <strong>Orders to accept</strong>, <strong>Waiting for delivery boy</strong>, <strong>Late deliveries</strong> &mdash; open this list already filtered. The filter shows as a badge at the top; clear it to see every order.</p>
+
     <h2 id="assigning-a-delivery-boy">Assigning a delivery boy</h2>
 
     <p>Assign a rider from the order. On assignment:</p>
@@ -149,6 +161,10 @@
 
     <p>Full detail: <a href="../admin/self-pickup.html">Self Pickup</a>.</p>
 
+    <h2 id="pos-orders">POS orders</h2>
+
+    <p>Sales made at the counter with the <a href="../admin/pos.html">POS</a> plugin are orders too, marked with a <strong>POS</strong> chip, but they are kept on their own page: <strong>POS → Orders</strong>. Their status cannot be changed from the order page; voids and returns are done on the POS screen.</p>
+
     <h2 id="estimated-delivery-date">Estimated delivery date</h2>
 
     <p>eCommerce items carry a promised delivery date, set when the order is placed from the zone's <strong>eCommerce Delivery Days</strong>.</p>
@@ -183,7 +199,8 @@
     <table>
       <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>
-        <tr><td>Order stuck in Payment Pending</td><td>Gateway webhook not received</td><td>Register the webhook; check HTTPS reachability</td></tr>
+        <tr><td>Order stuck in Payment Pending</td><td>Gateway webhook not received</td><td>Register the webhook; check HTTPS reachability. If the money arrived, use <strong>Mark as Paid</strong>.</td></tr>
+        <tr><td><strong>Mark as Paid</strong> missing</td><td>Bank transfer order, POS order, or no order update permission</td><td>Bank transfers use Accept / Reject</td></tr>
         <tr><td>Rider not notified of assignment</td><td>Cron or Firebase not working</td><td>Check <a href="../admin/cron-jobs.html">Cron Jobs</a>, <a href="../admin/firebase-settings.html">Firebase</a></td></tr>
         <tr><td>Expected status missing</td><td>Wrong channel's flow</td><td>Quick and eCommerce use different statuses</td></tr>
         <tr><td>Rider cannot advance the status</td><td>Riders only get a restricted set</td><td>Move it from the panel</td></tr>

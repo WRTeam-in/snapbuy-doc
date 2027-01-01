@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reorder — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Reorder</h1>
+
+    <p>Menu path: <strong>Catalog → Reorder</strong> (also from <strong>Stock Management → Reorder</strong> and the <strong>Reorder</strong> button on a low-stock alert)</p>
+
+    <p>Lists everything at or below its reorder level, grouped by supplier and branch, with a suggested quantity &mdash; then turns the ticked lines into draft purchase orders in one click.</p>
+
+    <img src="../images/panel/stock-reorder.png" alt="Reorder">
+
+    <h2 id="what-it-uses">What it uses</h2>
+
+    <p>Each item's branch row on <a href="../admin/stock-management.html">Stock Management</a>:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Used as</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Min alert</strong></td><td>The reorder level. An item shows here when available is at or below it.</td></tr>
+        <tr><td><strong>Reorder quantity</strong></td><td>How many to order each time</td></tr>
+        <tr><td><strong>Preferred supplier</strong></td><td>Which group it falls in, and who the purchase order goes to</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Set them per row with <strong>Adjust</strong>, or for many rows at once with the <strong>Set stock levels</strong> and <strong>Set preferred supplier</strong> bulk actions.</p>
+
+    <h2 id="the-list">The list</h2>
+
+    <p>Groups are one supplier at one branch. Items without a preferred supplier sit in a <strong>No preferred supplier</strong> group per branch; choose a supplier there to order them.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Available</strong> / <strong>Min alert</strong></td><td>Stock now and the reorder level</td></tr>
+        <tr><td><strong>Reorder quantity</strong></td><td>From the branch row</td></tr>
+        <tr><td><strong>On order</strong></td><td>Units already on open purchase orders for this branch</td></tr>
+        <tr><td><strong>Suggested</strong></td><td>The reorder quantity, or twice the min alert less what is available &mdash; less what is already on order. Editable.</td></tr>
+        <tr><td><strong>Last cost</strong></td><td>What you last paid this supplier</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Filter by branch, supplier, category, or search a name or SKU. The page shows up to 500 items; narrow the filters for more.</p>
+
+    <h2 id="creating-the-orders">Creating the orders</h2>
+
+    <p>Tick the lines (all are ticked to start), adjust the suggested quantities, then <strong>Create purchase orders</strong>. One draft is made for each supplier and branch, and a message says how many. Lines with quantity 0 or no supplier are left out and counted in the message.</p>
+
+    <p>Open the drafts in <a href="../admin/purchase-orders.html">Purchase Orders</a> to check prices and send them.</p>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/reorder.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>POS — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>POS</h1>
+
+    <p>Plugin type: <strong>Feature</strong> · Menu path: <strong>POS</strong> (its own group in the side menu, right after <strong>Orders</strong>)</p>
+
+    <p>A full-screen counter for your branches. The cashier scans or searches, takes cash, card or UPI and prints the invoice. It sells the same products, at the same prices, from the same stock and with the same tax as your app and website, so a counter sale and an online order never disagree about what is left on the shelf.</p>
+
+    <p>Install it the way every plugin installs &mdash; see <a href="../admin/plugins.html">Plugins</a>.</p>
+
+    <img src="../images/panel/plugins-page.png" alt="POS on the Plugins page">
+
+    <h2 id="what-it-adds">What it adds</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>Selling screen</strong></td><td>Barcode scanning, search, categories, product options, add-ons, held bills and keyboard shortcuts</td></tr>
+        <tr><td><strong>Registers and shifts</strong></td><td>Each branch has its own tills, each with its own invoice numbers. A shift opens with a cash count and closes with an X and a Z report.</td></tr>
+        <tr><td><strong>Returns, voids and credit notes</strong></td><td>Take back all or part of a bill, refund the way it was paid, to the wallet or as a credit note</td></tr>
+        <tr><td><strong>Discount limits</strong></td><td>Above the limit, a manager approves with their PIN</td></tr>
+        <tr><td><strong>Payment methods per country</strong></td><td>Cash, card, UPI and other by hand, plus QR codes and card machines that confirm themselves</td></tr>
+        <tr><td><strong>Works offline</strong></td><td>When the internet drops, the counter goes on selling for cash and sends the bills later</td></tr>
+        <tr><td><strong>POS orders and reports</strong></td><td>Counter sales get their own order list and their own reports</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="before-you-install">Before you install</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>You need</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SnapBuy 1.8.0 or newer</strong></td><td>The plugin refuses to install on an older core. See <a href="../admin/system-updater.html">System Updater</a>.</td></tr>
+        <tr><td><strong>Your purchase code</strong></td><td>Entered once at install, like any plugin</td></tr>
+        <tr><td><strong>At least one active branch</strong></td><td>A sale always belongs to a branch: its price, stock and tax</td></tr>
+        <tr><td>A barcode scanner (optional)</td><td>Any USB or Bluetooth scanner that types like a keyboard works. No driver or setting is needed.</td></tr>
+        <tr><td>A receipt printer (optional)</td><td>POS prints through the browser's print window, on an 80 mm roll by default</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="installing">Installing</h2>
+
+    <ol>
+      <li>Buy the plugin and download its zip, untouched.</li>
+      <li><strong>Settings → Plugins → POS → Install</strong>, enter the purchase code, upload the zip.</li>
+      <li>A <strong>POS</strong> group appears in the side menu: <strong>New sale</strong>, <strong>Orders</strong>, <strong>Reports</strong> and <strong>Settings</strong>.</li>
+      <li>Work through <a href="#setting-it-up">Setting it up</a> below before the first sale.</li>
+    </ol>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Every product starts as sold in POS</p>
+      <p>Right after install, every published product is on sale at the counter of every branch that already lists it. Turn off the ones you never sell at the counter &mdash; see <a href="#which-products-the-counter-sells">Which products the counter sells</a>.</p>
+    </div>
+
+    <h2 id="setting-it-up">Setting it up</h2>
+
+    <p>Everything lives on one page, <strong>POS → Settings</strong>, in three tabs. The same page opens from the plugin's <strong>Settings</strong> button on the Plugins page.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tab</th><th>What you set</th><th>Who sees it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>General</strong></td><td>How the selling screen looks, stock and discount rules, held bills, screen lock, customer notifications</td><td>Main panel, and branch logins with <strong>POS settings</strong></td></tr>
+        <tr><td><strong>Registers</strong></td><td>The tills of each branch and their invoice numbers, plus card machines</td><td>Main panel, and branch logins with <strong>POS settings</strong></td></tr>
+        <tr><td><strong>Payments</strong></td><td>Which payment methods each country's counters take</td><td>Main panel only</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The printed invoice is set up with your other documents, in <strong>Settings → Invoice settings → POS invoice</strong> &mdash; see <a href="#the-pos-invoice">The POS invoice</a>.</p>
+
+    <h3 id="1-add-a-register">1. Add a register</h3>
+
+    <p>A register is one till: one screen with one cash drawer. A branch needs at least one before it can sell.</p>
+
+    <img src="../images/panel/pos-registers.png" alt="POS registers">
+
+    <p>Open <strong>Registers → Add register</strong>.</p>
+
+    <img src="../images/panel/pos-register-form.png" alt="Adding a register">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Branch</strong></td><td>Where the till stands. A branch login only sees its own branch.</td></tr>
+        <tr><td><strong>Register name</strong></td><td>Shown at the top of the selling screen and on the invoice, e.g. <strong>Counter 1</strong>. Unique within the branch.</td></tr>
+        <tr><td><strong>Invoice prefix</strong></td><td>The start of every invoice number this register gives, e.g. <code>MUM1-</code> gives <code>MUM1-00001</code>, <code>MUM1-00002</code>… Up to 8 characters: letters, digits, <code>-</code> and <code>/</code>. It may not end in a digit, and no two registers may share one.</td></tr>
+        <tr><td><strong>Active</strong></td><td>An inactive register is not offered on the selling screen. Its sales stay.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">Changing a prefix starts again at 1</p>
+      <p>A new prefix starts its numbers again at <code>00001</code>. Numbers already given are never used again, so no two bills ever share a number. Deleting a register keeps its sales and its invoice numbers.</p>
+    </div>
+
+    <p>Returns of a register are numbered on their own, with an <code>R</code>: <code>MUM1-R00001</code>.</p>
+
+    <h3 id="2-choose-the-payment-methods">2. Choose the payment methods</h3>
+
+    <p>Open <strong>Payments</strong>, pick the <strong>Country</strong>, then switch on the methods its counters take. The list is set per country and every branch of that country uses it &mdash; branches cannot change it. Drag the rows to set the order the cashier sees them in.</p>
+
+    <img src="../images/panel/pos-payments.png" alt="POS payment methods">
+
+    <p><strong>Marked paid by the cashier</strong> &mdash; nothing is checked automatically:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cash</strong></td><td>The cashier types the cash given, the screen shows the change. Counted when the shift closes.</td></tr>
+        <tr><td><strong>Card</strong></td><td>A card machine that is not linked to POS. The cashier checks the machine's slip.</td></tr>
+        <tr><td><strong>UPI</strong></td><td>Paid to the store's own QR or UPI ID. The cashier checks the payment on the store's phone. On by default only for India.</td></tr>
+        <tr><td><strong>Other</strong></td><td>Anything else, such as a bank transfer or a voucher</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Tick <strong>Reference number required</strong> beside Card, UPI or Other to make the cashier type the slip or transaction number before the bill can be paid. The same method then asks for a reference when money is given back through it.</p>
+
+    <p><strong>Confirmed by the payment company</strong> &mdash; the sale is made only when the company says the money arrived:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>Provider</th><th>Works in</th><th>Uses</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UPI QR</strong></td><td>Razorpay</td><td>Indian rupee countries</td><td>The country's Razorpay key and secret. Ask Razorpay to enable QR codes, and tick <code>qr_code.credited</code> in the Razorpay webhook.</td></tr>
+        <tr><td><strong>UPI QR</strong></td><td>Cashfree</td><td>Indian rupee countries</td><td>The country's Cashfree app ID and secret. Ask Cashfree to enable UPI QR (server to server).</td></tr>
+        <tr><td><strong>UPI QR</strong></td><td>PhonePe</td><td>Indian rupee countries</td><td>The country's PhonePe client ID and secret</td></tr>
+        <tr><td><strong>UPI QR</strong></td><td>PayU</td><td>Indian rupee countries</td><td>Only while the PayU India plugin is installed. Enter the merchant key and salt on this tab. Ask PayU to enable dynamic QR (DBQR).</td></tr>
+        <tr><td><strong>PayNow</strong></td><td>Stripe</td><td>Singapore dollar countries</td><td>The country's Stripe secret key. Turn PayNow on in the Stripe dashboard.</td></tr>
+        <tr><td><strong>WeChat Pay</strong></td><td>Stripe</td><td>Currencies Stripe takes for WeChat Pay</td><td>The country's Stripe secret key. Stripe turns it on only after reviewing your business.</td></tr>
+        <tr><td><strong>QRIS</strong></td><td>Midtrans</td><td>Indonesian rupiah countries</td><td>The country's Midtrans server key</td></tr>
+        <tr><td><strong>Card machine</strong></td><td>Stripe Terminal</td><td>Any</td><td>The country's Stripe secret key, and a machine paired with each register</td></tr>
+        <tr><td><strong>Card machine</strong></td><td>Razorpay POS</td><td>Indian rupee countries</td><td>The country's Razorpay key and secret, and a machine paired with each register</td></tr>
+        <tr><td><strong>Card machine</strong></td><td>Pine Labs (Plutus Cloud)</td><td>Indian rupee countries</td><td>The merchant ID and security token Pine Labs gave you, entered on this tab, and a machine paired with each register</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Most of these reuse the keys you already saved for the online gateway, in <strong>Settings → Payment Gateways</strong> (the same keys as on the country) &mdash; see <a href="../admin/payment-gateway.html">Payment Gateway</a>. A method whose keys are missing cannot be switched on; its row says what is missing. Methods that can never work in this country, such as a rupee-only provider abroad, are listed once at the bottom instead of as rows.</p>
+
+    <p>At least one method must stay on.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Card machines are paired per register</p>
+      <p>After you switch on a card machine method, open <strong>Registers</strong> and press the card icon on each register. Stripe Terminal asks for the pairing code the machine shows (type <code>simulated-wpe</code> to try it in test mode without a machine) and a location. Razorpay POS asks for the device ID and, if Razorpay gave you one, the store ID. Pine Labs asks for the client ID and store ID. One machine can be paired with one register only.</p>
+    </div>
+
+    <h3 id="3-set-how-the-counter-works">3. Set how the counter works</h3>
+
+    <p>Open <strong>General</strong>. <strong>Settings for</strong> picks what you are changing: <strong>Whole store (default)</strong> or one branch. A branch follows the store until you change a setting there; each changed setting then shows <strong>This branch</strong>, with <strong>Use store setting</strong> to undo it. A later change to the store value still reaches every branch that did not change it.</p>
+
+    <img src="../images/panel/pos-settings.png" alt="POS settings, selling screen">
+
+    <p><strong>Selling screen</strong></p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Show the product listing</strong></td><td>On</td><td>Off: no product cards, the bill fills the screen and the cashier scans. Search by name, SKU or barcode still works.</td></tr>
+        <tr><td><strong>Show stock on product cards</strong></td><td>On</td><td>The cashier sees how many are left at this branch</td></tr>
+        <tr><td><strong>Sound when an item is added</strong></td><td>On</td><td>A beep when an item goes on the bill, another sound for an unknown code</td></tr>
+        <tr><td><strong>Favourites</strong></td><td>None</td><td>Up to 60 products shown first on the selling screen, in the order you drag them to</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <img src="../images/panel/pos-settings-2.png" alt="POS settings, layout and discounts">
+
+    <p><strong>Layout</strong> (only while the product listing is shown)</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Choices</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bill side</strong></td><td><strong>Right</strong> (default) or <strong>Left</strong> of the products</td></tr>
+        <tr><td><strong>Categories</strong></td><td><strong>Side list</strong> (default), <strong>Row on top</strong>, or <strong>Hidden</strong></td></tr>
+        <tr><td><strong>Product card size</strong></td><td><strong>Small</strong>, <strong>Medium</strong> (default) or <strong>Large</strong>. Smaller cards fit more products on the screen.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Stock and discounts</strong></p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sell when stock is out</strong></td><td>Off</td><td>On: the counter may sell an item whose stock shows zero. Counter and online sales share one stock, so it can go below zero.</td></tr>
+        <tr><td><strong>Apply minimum quantity and step</strong></td><td>Off</td><td>On: the product's online minimum order quantity and quantity step also apply at the counter</td></tr>
+        <tr><td><strong>Discount limit on an item (%)</strong></td><td>10</td><td>A larger discount on one item needs a manager. <code>0</code>: every discount does.</td></tr>
+        <tr><td><strong>Discount limit on a bill (%)</strong></td><td>10</td><td>The same, for a discount on the whole bill</td></tr>
+        <tr><td><strong>Discount limits by role (%)</strong></td><td>Empty</td><td>A different item and bill limit for each role that may give discounts. Empty: the limits above.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <img src="../images/panel/pos-settings-3.png" alt="POS settings, bills and notifications">
+
+    <p><strong>Bills and cashier</strong></p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Default customer</strong></td><td>Walk-in customer</td><td>Put on every new bill. The cashier can change it.</td></tr>
+        <tr><td><strong>Remove held bills after (hours)</strong></td><td>24</td><td>Held bills older than this are removed. <code>0</code>: kept until someone removes them. Up to 720.</td></tr>
+        <tr><td><strong>Lock the screen after (minutes)</strong></td><td>0</td><td>Locks the selling screen when nobody uses it; the cashier unlocks it with their PIN. <code>0</code>: never.</td></tr>
+        <tr><td><strong>Count without seeing the expected cash</strong></td><td>Off</td><td>On: when closing a shift the cashier counts the drawer before seeing what it should hold. People who may manage every shift still see it.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Customer notifications</strong></p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Notify the customer about their bill</strong></td><td>On</td><td>A registered customer on the bill is told when it is paid, when items are returned and when the bill is cancelled. Walk-in bills and the default customer are never notified.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The three messages are <strong>POS purchase</strong>, <strong>POS return</strong> and <strong>POS bill cancelled</strong>. Pick push, email or SMS for each, and change their wording, in <strong>Settings → Notifications</strong> &mdash; see <a href="../admin/notification-templates.html">Notification Templates</a>.</p>
+
+    <h3 id="4-set-your-pin">4. Set your PIN</h3>
+
+    <p>Managers approve discounts, price changes and other actions with a 4 to 6 digit PIN, and cashiers unlock a locked screen with theirs. Set it from <strong>POS → Settings → Set your PIN</strong> (top right of the General tab), or from the cashier menu on the selling screen. It asks for your login password first.</p>
+
+    <p>A PIN may not be all one digit or a run such as <code>1234</code>. Five wrong PINs lock it for 5 minutes.</p>
+
+    <h2 id="which-products-the-counter-sells">Which products the counter sells</h2>
+
+    <p>Each product's <strong>Product Details</strong> step gets two switches.</p>
+
+    <img src="../images/panel/pos-product-switch.png" alt="Sell online and Sell in POS on a product">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Switch</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sell online</strong></td><td>Off: the product leaves the app and website but can still be sold at the counter</td></tr>
+        <tr><td><strong>Sell in POS</strong></td><td>Off: the counter cannot sell it</td></tr>
+        <tr><td><strong>Different for some branches</strong></td><td>Opens one choice per branch: as the store, or always sold, or never sold at that branch</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>A branch login sees <strong>Sell in POS at this branch</strong> instead. If both switches are off the form warns: <strong>This product is not sold anywhere now.</strong></p>
+
+    <p>The product list gets a <strong>Sell in POS</strong> filter, and <a href="../admin/bulk-upload.html">Bulk Upload</a> and Bulk Update get <strong>Sell Online</strong> and <strong>Sell In POS</strong> columns (Yes or No).</p>
+
+    <p>The counter only sells products that are published and listed at that branch. Items are found by name, SKU or barcode &mdash; give each variant a <strong>Barcode</strong> in the product's variants step so scanning finds it.</p>
+
+    <h2 id="selling">Selling</h2>
+
+    <p>Open <strong>POS → New sale</strong>. Branch logins also get a <strong>POS sale</strong> button in the panel header. The selling screen opens full-screen, outside the panel's frame.</p>
+
+    <p>The first time on a device, pick the register. The device keeps it until you change it. Then open the shift: count the cash in the drawer and type it in.</p>
+
+    <img src="../images/panel/pos-sell.png" alt="The POS selling screen">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part of the screen</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Top bar</strong></td><td>Country, branch, register and shift, connection state, the signed-in cashier, calculator, full screen and <strong>Exit POS</strong></td></tr>
+        <tr><td><strong>Search</strong></td><td>Type a name, SKU or barcode, or scan. Press <code>Enter</code> to add the highlighted match.</td></tr>
+        <tr><td><strong>Categories and products</strong></td><td>Tap a card to add it. A card with <strong>options</strong> or <strong>Add-ons</strong> asks for them first. The ⓘ on a card shows its details and stock by option.</td></tr>
+        <tr><td><strong>Bill</strong></td><td>The customer at the top, then each item with its quantity. Tap an item to change its price, discount or note.</td></tr>
+        <tr><td><strong>Totals</strong></td><td>Subtotal, discounts, promo code, tax (included, tap to see each tax), total</td></tr>
+        <tr><td><strong>Action bar</strong></td><td>New, Hold, Discount, Note, Held bills, Bills, Return, Drawer, Pay</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Scanning several at once</p>
+      <p>Type <code>5*</code> then scan to add five of that item. A scanner that sends a code while a window is open is ignored with a message, so nothing lands on the wrong bill.</p>
+    </div>
+
+    <h3 id="keyboard-shortcuts">Keyboard shortcuts</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Key</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><code>F1</code></td><td>New bill (clears the current one)</td></tr>
+        <tr><td><code>F2</code></td><td>Search or scan</td></tr>
+        <tr><td><code>F3</code></td><td>Customer</td></tr>
+        <tr><td><code>F4</code></td><td>Discount and promo code</td></tr>
+        <tr><td><code>F6</code></td><td>Hold the bill</td></tr>
+        <tr><td><code>F7</code></td><td>Held bills</td></tr>
+        <tr><td><code>F8</code></td><td>Note on the bill</td></tr>
+        <tr><td><code>F9</code></td><td>Pay</td></tr>
+        <tr><td><code>F10</code></td><td>Bills: earlier bills to reprint or void</td></tr>
+        <tr><td><code>Alt+R</code></td><td>Return</td></tr>
+        <tr><td><code>Alt+D</code></td><td>Drawer and shift</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="customer">Customer</h3>
+
+    <p>The bill starts with the default customer, usually <strong>Walk-in customer</strong>. Press <code>F3</code> to search a customer by name or mobile number, add a <strong>New customer</strong> (name and mobile), or tick <strong>Business bill</strong> to print the business name and tax number. A promo code needs a customer on the bill. A branch login only finds customers who bought at that branch, or were added at its counter.</p>
+
+    <h3 id="discounts-and-manager-approval">Discounts and manager approval</h3>
+
+    <p>A discount goes on one item (tap the item) or on the whole bill (<code>F4</code>), as a percent or an amount. The bill discount window also takes a <strong>promo code</strong>. When a discount is above the cashier's limit, or the cashier may not give discounts or change prices at all, the bill shows <strong>Ask a manager</strong>. A manager picks their name and types their PIN; the approval covers exactly that bill as it stands, and anything more asks again.</p>
+
+    <h3 id="holding-a-bill">Holding a bill</h3>
+
+    <p><strong>Hold</strong> (<code>F6</code>) parks the bill under an optional name so the next customer can be served. <strong>Held bills</strong> (<code>F7</code>) lists them; <strong>Resume</strong> brings one back. Finish or hold the current bill first.</p>
+
+    <h3 id="taking-payment">Taking payment</h3>
+
+    <p>Press <strong>Pay</strong> (<code>F9</code>).</p>
+
+    <img src="../images/panel/pos-pay.png" alt="Taking a payment">
+
+    <ul>
+      <li>Pick the method. For cash, type the amount given or tap a quick amount; the change shows at the bottom.</li>
+      <li><strong>Split payment</strong> takes part of the bill one way and the rest another.</li>
+      <li>A <strong>credit note</strong> from an earlier return pays all or part of the bill: type or scan its code.</li>
+      <li>A QR method shows a code for the exact amount; the sale completes by itself once the provider confirms. A card machine method sends the amount to the register's machine.</li>
+      <li><strong>Complete sale</strong> saves the bill. Pressing it twice never saves the bill twice.</li>
+    </ul>
+
+    <p>Turn on <strong>Print after payment</strong> in the POS invoice settings to open the print window straight away.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Payments to check</p>
+      <p>If a QR or card payment arrives but no bill was made (the cashier cancelled, the connection dropped), the top bar shows <strong>Payments to check</strong>. From there, <strong>Use for this bill</strong> puts the money on the current bill, or <strong>Give back</strong> refunds it through the provider.</p>
+    </div>
+
+    <h2 id="bills-voids-and-returns">Bills, voids and returns</h2>
+
+    <p><strong>Bills</strong> (<code>F10</code>) lists the register's bills with <strong>Print</strong> and, while allowed, <strong>Void</strong>.</p>
+
+    <img src="../images/panel/pos-bills.png" alt="Earlier bills">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>When</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Void</strong></td><td>The bill's shift is still open and nothing of it was returned</td><td>The whole bill is cancelled, the money goes back the way it came, the stock comes back and the tax is reversed. The invoice keeps its number and prints as <strong>VOID</strong>.</td></tr>
+        <tr><td><strong>Return</strong></td><td>Any completed, non-voided bill</td><td>Part or all of it comes back &mdash; see below</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Return</strong> (<code>Alt+R</code>) asks for the bill: type or scan its invoice number, or pick it from the list.</p>
+
+    <img src="../images/panel/pos-return-find.png" alt="Finding the bill to return">
+
+    <p>Choose what comes back and why (<strong>Damaged</strong>, <strong>Wrong item</strong>, <strong>Not wanted</strong>, <strong>Wrong size</strong>), whether it goes <strong>Back to stock</strong>, and how the money goes back:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Way</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>As it was paid</strong></td><td>The same methods, in the same amounts</td></tr>
+        <tr><td><strong>Cash</strong></td><td>From this shift's drawer</td></tr>
+        <tr><td><strong>Customer wallet</strong></td><td>Into the customer's SnapBuy wallet</td></tr>
+        <tr><td><strong>Credit note</strong></td><td>A code the customer spends on a later bill of the same country, or is paid out in cash later</td></tr>
+        <tr><td><strong>Exchange</strong></td><td>The amount goes on the current bill, so the customer pays only the difference</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>A promo code's cashback paid into the wallet is taken back with the goods. Card and UPI money given back by hand must be returned on the machine or app yourself &mdash; POS only records it.</p>
+
+    <h2 id="shifts-and-the-cash-drawer">Shifts and the cash drawer</h2>
+
+    <p>A register sells only while a shift is open on it, and only on one device at a time. <strong>Drawer</strong> (<code>Alt+D</code>) shows the running <strong>X report</strong> of the open shift.</p>
+
+    <img src="../images/panel/pos-drawer.png" alt="The shift and its X report">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cash in</strong> / <strong>Cash out</strong></td><td>Records money put into or taken out of the drawer, with a reason</td></tr>
+        <tr><td><strong>Drawer opened</strong></td><td>Records that the drawer was opened without a sale</td></tr>
+        <tr><td><strong>Earlier shifts</strong></td><td>Closed shifts and their Z reports</td></tr>
+        <tr><td><strong>Print</strong></td><td>Prints the X report</td></tr>
+        <tr><td><strong>Close shift</strong></td><td>The cashier counts the drawer. The <strong>Z report</strong> shows the expected cash, the counted cash and the difference (<strong>Short</strong>, <strong>Over</strong> or <strong>Matches</strong>). A closed shift cannot be opened again.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Only the person who opened a shift, or someone allowed to <strong>manage every shift of the branch</strong>, can count or close it.</p>
+
+    <p>When the POS plugin is active, <a href="../admin/purchase-bills-payments.html">supplier payments</a> and <a href="../admin/expenses.html">expenses</a> can be paid with <strong>Cash from POS drawer</strong>. The drawer's cash out is recorded for you; cancelling the payment puts the cash back while that shift is still open.</p>
+
+    <h2 id="working-without-internet">Working without internet</h2>
+
+    <p>If the connection drops, the top bar turns to <strong>No connection</strong> and the counter goes on selling &mdash; for <strong>cash only</strong> &mdash; using the products and prices last downloaded to the device. Holding bills and printing also work. Card, UPI and QR payments, returns, new customers, promo codes, credit notes and closing the shift wait for the internet.</p>
+
+    <p>Bills made offline are kept on the device and sent by themselves when the connection is back. The menu shows <strong>Sales not sent yet</strong> with a count, and signing out warns while any are waiting.</p>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">Check what was sold offline</p>
+      <p>A device cannot know a price changed or a product stopped selling while it was offline. <strong>POS → Reports → Offline</strong> lists every bill made offline with <strong>What to check</strong>: price, discount or tax differences, stock that went below zero, or a bill that arrived after its shift closed. Press <strong>Mark as checked</strong> once you have looked.</p>
+    </div>
+
+    <h2 id="the-pos-invoice">The POS invoice</h2>
+
+    <p>The counter's invoice is one design for the whole store. Set it in <strong>Settings → Invoice settings → POS invoice</strong>, beside the online invoice and the delivery receipt, with a live preview on the right.</p>
+
+    <img src="../images/panel/pos-invoice.png" alt="POS invoice settings">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Group</th><th>Settings</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Paper and text</strong></td><td>Paper size (80 mm roll by default; custom width and height), font size, bold text for faint thermal printers</td></tr>
+        <tr><td><strong>Header</strong></td><td>Logo for the counter (black and white prints best, up to 1 MB; empty uses the invoice logo), logo height, branch address, branch phone, branch tax number, header note</td></tr>
+        <tr><td><strong>Show on the invoice</strong></td><td>Customer name and mobile, cashier, register, product code (HSN), add-ons, tax summary, what the customer saved, payments, cash received and change, barcode of the bill number</td></tr>
+        <tr><td><strong>Footer</strong></td><td>Thank-you text, return policy, footer note, signature and the text under it</td></tr>
+        <tr><td><strong>Printing</strong></td><td><strong>Print after payment</strong> (opens the print window by itself) and the number of <strong>Copies</strong> of the first print</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>A business buyer's name and tax number always print. A bill from a branch with a tax number prints as <strong>TAX INVOICE</strong>.</p>
+
+    <h2 id="pos-orders">POS orders</h2>
+
+    <p>Counter sales have their own list, <strong>POS → Orders</strong>. The main <a href="../admin/orders.html">Orders</a> page shows online orders only.</p>
+
+    <img src="../images/panel/pos-orders.png" alt="POS orders">
+
+    <p>Each row shows the order number, the customer (or <strong>Walk-in Customer</strong>), the items and branch, the payment method (<strong>Cash</strong>, <strong>Card</strong>, <strong>Credit note</strong>, <strong>Split</strong>…), the amount and the status. Open one with the eye icon for the full order. A sale is stored as an order with the delivery type <strong>POS</strong>, so stock, tax, invoices and the sales reports include it.</p>
+
+    <h2 id="pos-reports">POS reports</h2>
+
+    <p><strong>POS → Reports</strong> has one entry per report. Each picks a country, a period, a branch, and where it applies a register or cashier. <strong>Export</strong> downloads what is on screen.</p>
+
+    <img src="../images/panel/pos-reports.png" alt="POS sales report">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Report</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sales</strong></td><td>Bills by day. Voided bills are left out; returns are taken off the bill they belong to.</td></tr>
+        <tr><td><strong>Registers</strong></td><td>What each register sold</td></tr>
+        <tr><td><strong>Cashiers</strong></td><td>What each cashier sold, with voided bills</td></tr>
+        <tr><td><strong>Hours</strong></td><td>When the counter is busy</td></tr>
+        <tr><td><strong>Payments</strong></td><td>Money taken and given back in the period, by method</td></tr>
+        <tr><td><strong>Products</strong></td><td>What was sold, after discounts and returns, with cost and profit</td></tr>
+        <tr><td><strong>Categories</strong></td><td>Counter sales by product category</td></tr>
+        <tr><td><strong>Shifts</strong></td><td>Shifts opened in the period and their cash differences</td></tr>
+        <tr><td><strong>Activity</strong></td><td>Discounts, price changes, voids, refunds, reprints, drawer openings, cash in and out, and who approved each</td></tr>
+        <tr><td><strong>Offline</strong></td><td>Bills made without a connection and what to check on them</td></tr>
+        <tr><td><strong>Credit notes</strong></td><td>What is left on each, where it was spent, and <strong>New code</strong> for a lost one (the old code stops working)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <p>The plugin adds a <strong>POS (counter sales)</strong> group to <a href="../admin/roles-permissions.html">Roles &amp; Permissions</a>. Super Admin has all of them.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sell at the counter</strong></td><td>Open the selling screen, sell, hold bills, add customers</td></tr>
+        <tr><td><strong>See POS orders</strong></td><td>The <strong>POS → Orders</strong> list. The normal order permissions do not reach counter sales.</td></tr>
+        <tr><td><strong>Give discounts</strong></td><td>Item and bill discounts up to the role's limit</td></tr>
+        <tr><td><strong>Change prices on a bill</strong></td><td>Type another price for an item</td></tr>
+        <tr><td><strong>Void bills</strong></td><td>Void a bill while its shift is open</td></tr>
+        <tr><td><strong>Returns and refunds</strong></td><td>Take goods back and give money back</td></tr>
+        <tr><td><strong>Open and close own shifts</strong></td><td>Open a shift, count and close the ones they opened</td></tr>
+        <tr><td><strong>Manage every shift of the branch</strong></td><td>Count and close anyone's shift, see the expected cash in a blind close</td></tr>
+        <tr><td><strong>POS settings</strong></td><td>The General and Registers tabs, and the POS invoice</td></tr>
+        <tr><td><strong>POS reports</strong></td><td>Every POS report</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>New branch roles start with <strong>Sell at the counter</strong>, <strong>See POS orders</strong>, <strong>Void bills</strong>, <strong>Returns and refunds</strong>, <strong>Open and close own shifts</strong> and <strong>POS reports</strong>. Whoever may do something themselves at a branch can also approve it for a cashier with their PIN.</p>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>This branch has no active register</strong></td><td>Add one in <strong>POS → Settings → Registers</strong>, or switch an existing one to active</td></tr>
+        <tr><td><strong>Open a shift on this register first</strong></td><td>Open the shift with the drawer count. If you may not, ask a manager to open it.</td></tr>
+        <tr><td><strong>This shift is open on another device</strong></td><td>Only one device sells on a register at a time. <strong>Use it here</strong> moves it to this device; if the other device was offline, let it send its sales first.</td></tr>
+        <tr><td><strong>No product with the code …</strong></td><td>No variant has that barcode or SKU at this branch. Add the barcode to the variant, or check the product is listed and sold in POS there.</td></tr>
+        <tr><td><strong>This product is not sold at this branch</strong></td><td>Turn on <strong>Sell in POS</strong> for that branch on the product</td></tr>
+        <tr><td>A card shows <strong>out of stock</strong></td><td>Add stock, or turn on <strong>Sell when stock is out</strong></td></tr>
+        <tr><td><strong>Only expired stock is recorded for this item</strong></td><td>Every batch on the shelf has passed its expiry. Check the date before selling &mdash; see <a href="../admin/stock-management.html">Stock Management</a>.</td></tr>
+        <tr><td><strong>A discount above 10% needs a manager</strong></td><td>A manager approves with their PIN, or raise the limit for that role</td></tr>
+        <tr><td><strong>Nobody here can approve this</strong></td><td>A manager must set a PIN first</td></tr>
+        <tr><td><strong>Choose a customer to use a promo code</strong></td><td>Promo codes need a registered customer on the bill</td></tr>
+        <tr><td><strong>This register's invoice numbers are used up</strong></td><td>Give the register a new prefix</td></tr>
+        <tr><td>A QR or card method cannot be switched on</td><td>Its keys are missing for that country, or its currency does not match. The row says which.</td></tr>
+        <tr><td><strong>Sales not sent yet</strong> stays above zero</td><td>The device is still offline. Keep the browser open until the internet is back; do not clear the browser's data.</td></tr>
+        <tr><td><strong>Its shift is closed, so it can no longer be voided</strong></td><td>Take the goods back as a return instead</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="checklist">Checklist</h2>
+
+    <ul class="contains-task-list">
+      <li class="task-item"><input type="checkbox" disabled> Plugin installed and active on <strong>Settings → Plugins</strong></li>
+      <li class="task-item"><input type="checkbox" disabled> A register added for each till, with its own prefix</li>
+      <li class="task-item"><input type="checkbox" disabled> Payment methods switched on for each country</li>
+      <li class="task-item"><input type="checkbox" disabled> Card machines paired with their registers, if you use them</li>
+      <li class="task-item"><input type="checkbox" disabled> Discount limits and the default customer set</li>
+      <li class="task-item"><input type="checkbox" disabled> Every manager has set a PIN</li>
+      <li class="task-item"><input type="checkbox" disabled> POS invoice designed and a test print checked on the real printer</li>
+      <li class="task-item"><input type="checkbox" disabled> Barcodes on the variants you scan</li>
+      <li class="task-item"><input type="checkbox" disabled> <strong>Sell in POS</strong> turned off for products you never sell at the counter</li>
+      <li class="task-item"><input type="checkbox" disabled> POS permissions given to cashier and manager roles</li>
+    </ul>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/pos.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

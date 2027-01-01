@@ -81,6 +81,22 @@ For a flat VAT, a single component is enough:
 
 The rate charged is the **sum of the components**.
 
+### Charging by price
+
+Some taxes depend on the price — for example 5% on clothing up to 2,500 a piece and 12% above. Turn on **Charge by price** on the rule:
+
+![A tax rule with price slabs](/images/panel/tax-rule-slabs.png)
+
+| Field | Meaning |
+| --- | --- |
+| **Unit price from … up to** | One price range, with its own tax components |
+| **Unit price above** | The last range, with no upper limit. Required. |
+| **Add price slab** | Adds another range. Each limit must be higher than the one before it. |
+
+The price checked is the price of **one unit before tax**, after discounts (including a promo code's share), with add-ons included. Each line of an order is taxed by its own unit price, so one order can have lines in different slabs. When the price includes tax, SnapBuy works out the slab from the price without tax.
+
+Intra-state and inter-state rules for the same category must use the same price limits and add up to the same rate in each slab.
+
 ### Place of supply
 
 This is what makes split taxes work, and it compares the **seller's** region with the **buyer's**.
@@ -133,7 +149,11 @@ Because rules are scored rather than filtered, you can set one national rule and
 
 ## Step 3 — Assign a category to products
 
-On the product form, set **Tax Category**. Leave it as **No tax** for anything exempt.
+On the product form, set **Tax Category** on each branch card in the **Variants** step. It applies to every variant of the product at that branch. Leave it as **No tax** (the first option in the list) for anything not taxed at that branch, or pick **No tax** again to clear a category chosen earlier — so the same product can be taxed at one branch and exempt at another.
+
+:::info Updating from an older version
+In older versions the tax category was set once per product. On update, each product's category was copied to every branch it is stocked at, so nothing changes until you edit it.
+:::
 
 Whether the price you typed already includes tax is a separate switch, set **per branch** on the variant:
 
@@ -182,7 +202,7 @@ The branch is the seller for tax purposes. An installation with outlets in two s
 2. **Rules**, both for India, both on that category:
    - Place of supply **Intra-state** → components `CGST 9` + `SGST 9`
    - Place of supply **Inter-state** → component `IGST 18`
-3. **Products**: set Tax Category to `Standard 18`
+3. **Products**: set Tax Category to `Standard 18` on each branch
 4. **Delivery charge**: Is taxable ON, Tax category `Standard 18`
 
 A customer in the same state as the branch is charged CGST 9% + SGST 9%. A customer in another state is charged IGST 18%. Both totals are 18%, so the cart figure never changes at checkout.
@@ -191,9 +211,11 @@ A customer in the same state as the branch is charged CGST 9% + SGST 9%. A custo
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| No tax on any order | Products have no tax category | Assign one on the product |
+| No tax on any order | Products have no tax category at that branch | Assign one on the product's branch card |
 | No tax on delivery | Charge not marked taxable, or no category on it | Enable **Is taxable** and pick a category |
 | Tax changes between cart and checkout | Intra and inter rules total different percentages | Make both add up to the same rate |
+| **Add a last price slab with no limit…** | A rule charging by price has no top range | Add **Unit price above** |
+| Intra and inter rules have different price slabs | The two rules' limits or slab rates differ | Use the same limits and totals in both |
 | Wrong rate applied | A more specific regional rule exists, or two rules tie | Check the region and place of supply on each rule |
 | Tax appears twice in the price | Price marked inclusive but tax also added | Check **Price includes tax** on the branch's price row |
 | Rule saved but never used | Rule inactive, or its category is inactive | Activate both |
@@ -205,7 +227,7 @@ A customer in the same state as the branch is charged CGST 9% + SGST 9%. A custo
 - [ ] A rule exists for every country you sell in
 - [ ] Intra and inter rules total the same percentage
 - [ ] Regions added where a state-level rate differs
-- [ ] Every taxable product has a tax category
+- [ ] Every taxable product has a tax category at each branch
 - [ ] **Price includes tax** set correctly per branch
 - [ ] Delivery, surge and additional charges marked taxable and categorised
 - [ ] Branch tax number and registration type filled in

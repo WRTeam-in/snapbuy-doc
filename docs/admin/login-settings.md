@@ -40,7 +40,7 @@ With **Phone Login** on, choose how the verification code is delivered:
 | Option | Sends OTP via |
 | --- | --- |
 | **Firebase Authentication** | Google Firebase |
-| **Custom SMS Gateway (OTP based)** | Your own SMS provider — Twilio or 2Factor |
+| **Custom SMS Gateway (OTP based)** | Your own SMS provider — Twilio, MSG91, Fast2SMS or 2Factor |
 
 :::danger One of the two is required
 Enabling phone login with **both** disabled fails validation: *"When phone login is enabled, either Firebase Authentication or Custom SMS Gateway OTP Based must be enabled."*
@@ -52,13 +52,13 @@ If you disable Firebase Authentication, configure [SMS Settings](/docs/admin/sms
 
 | | Firebase | Custom SMS gateway |
 | --- | --- | --- |
-| Setup | Already done if you followed [Firebase Settings](/docs/admin/firebase-settings) | Twilio or 2Factor account needed |
+| Setup | Already done if you followed [Firebase Settings](/docs/admin/firebase-settings) | A Twilio, MSG91, Fast2SMS or 2Factor account |
 | Cost | Free allowance, then per-verification on the Blaze plan | Per-SMS at your provider's rate |
 | Sender ID | Google's | Your own branded sender |
 | Delivery in India | Sometimes unreliable | Usually better with a local provider |
 
 :::tip High signup volume in India? Use a local gateway
-2Factor and similar Indian providers generally deliver faster and cheaper than Firebase for Indian numbers, and let you use a branded sender ID.
+MSG91, Fast2SMS, 2Factor and similar Indian providers generally deliver faster and cheaper than Firebase for Indian numbers, and let you use a branded sender ID.
 :::
 
 ## Phone authentication mode
@@ -103,16 +103,19 @@ Someone who used to sign in by phone OTP to an account created with Google now v
 
 ## Two-factor authentication for the panel
 
-**Panel Login Settings** protects the admin panel itself, not the shop. With it on, a correct password is no longer enough: a six-digit code is emailed to the user's own address, and only that code finishes the login.
+**Panel Login Settings** protects the admin panel itself, not the shop. With it on, a correct password is no longer enough: the user must also enter a six-digit code — emailed to their own address, or shown in an authenticator app on their phone.
 
 ![Panel two-factor settings](/images/panel/login-panel-two-factor.png)
 
 | Field | Meaning |
 | --- | --- |
-| **Two-Factor Authentication (Email OTP)** | Master switch for panel logins |
+| **Two-Factor Authentication** | Master switch for panel logins |
+| **Verification method** | **Email code** (default): a code is emailed at every login. **Authenticator app**: Google Authenticator, Microsoft Authenticator or a similar app. Each user sets it up at their next login, after an emailed code. |
 | *(who can change this)* | The panel-login block is **super admin only**. Other roles see it, with a note saying so, but cannot change it. |
-| **Also apply to store panel users** | On by default. Turn it off to require the code from admins only, leaving branch users on a one-step login. |
+| **Also apply to branch panel users** | On by default. Turn it off to require the code from admins only, leaving branch users on a one-step login. |
 | **Code validity (minutes)** | How long an emailed code stays usable. Between `1` and `60`; `10` when left empty. |
+
+Switching the method back to **Email code** keeps users' authenticator apps stored but unused, so switching again later does not ask them to set it up again.
 
 :::warning Delivery boys are always exempt
 A rider's app is built against the one-step login and reads a reply with no access token as a failure. Riders are skipped whatever these switches say — turning 2FA on cannot lock your fleet out.
@@ -120,10 +123,39 @@ A rider's app is built against the one-step login and reads a reply with no acce
 
 ### What the user sees
 
+With **Email code**:
+
 1. Email and password as usual.
 2. The panel asks for a **6-digit code** instead of signing them in.
 3. The code arrives by email from your SMTP server, worded by the `two_factor_code_admin` template.
 4. Typing it correctly completes the login and issues the session.
+
+With **Authenticator app**, the first login sets it up:
+
+1. Email and password, then the **emailed code** — this proves the account before anything else.
+2. **Set up your authenticator app**: scan the QR code with the app (or type the key), then enter the 6-digit code it shows.
+3. **Save your backup codes**: 8 one-time codes, shown once. Each signs in once if the phone is lost. Tick **I have saved my backup codes** and continue.
+
+Every later login asks for the code from the app. **Use a backup code** signs in with one of the backup codes instead. App codes are single use and allow 30 seconds of clock difference either way.
+
+### Managing authenticator apps
+
+| Where | What |
+| --- | --- |
+| **Account Settings** (own account) | **Replace authenticator app** (password plus a code from the new app), and **New backup codes** (the old ones stop working). Shows how many backup codes are left. |
+| **System Users** | A super admin can **Reset authenticator app** for any user; they set it up again at their next login, after an emailed code |
+| **Branches → Edit Branch** | Reset the branch owner's authenticator app |
+| **Branch panel → Branch Users** | A branch owner resets their own branch users |
+
+:::tip Locked-out super admin
+If the super admin loses both the phone and the backup codes, run this on the server:
+
+```bash
+php artisan panel:reset-authenticator admin@example.com
+```
+
+The account then sets up the app again at its next login, after an emailed code.
+:::
 
 ### Limits built into the challenge
 
@@ -197,6 +229,8 @@ Enabling a toggle here does not configure the provider — it only exposes the b
 | Real numbers rejected | Country min/max mobile length wrong | Fix it on the [country](/docs/admin/countries) |
 | Customers cannot set a password | Policy too strict | Relax the requirements |
 | Cannot enable panel 2FA | The SMTP check failed | Fix [SMTP Mail Settings](/docs/admin/smtp-settings), then save again |
+| Authenticator codes are always refused | The phone's clock is wrong | Set the phone to automatic time; codes allow only 30 seconds of difference |
+| A user lost their phone | — | Sign in with a backup code, or have an admin **Reset authenticator app** |
 | Admin never gets the login code | Mail queued but not sent, or wrong address on the account | Check the cron is running ([Cron Jobs](/docs/admin/cron-jobs)) and the address on **System Users** |
 | *"Resend limit reached. Please sign in again."* | Three codes already emailed for this attempt | Start the login over from the password screen |
 | *"Too many incorrect codes. Please sign in again."* | Five wrong codes | Start over; nothing is locked permanently |

@@ -66,6 +66,18 @@ Check this before assuming the customer did not pay — you may be about to canc
 
 Cash on Delivery orders skip straight to **Received**.
 
+### Mark as Paid
+
+When the money reached your account but the gateway never told SnapBuy, open the order: a **Payment pending** card offers **Mark as Paid**. Confirm the amount and method, and the order moves to **Received** and the customer is told it is placed. This cannot be undone, so check your gateway dashboard first. It needs the order update permission.
+
+### Bank transfer orders
+
+An order paid by [bank transfer](/docs/admin/payment-gateway#bank-transfer) waits in Payment Pending until someone checks the customer's proof. The order page shows the **Payment proof** with **Accept payment** and **Reject payment**. Filter the list by the **Bank transfer** payment method to find them.
+
+### Needs attention
+
+The dashboard's **Needs attention** cards — **Orders to accept**, **Waiting for delivery boy**, **Late deliveries** — open this list already filtered. The filter shows as a badge at the top; clear it to see every order.
+
 ## Assigning a delivery boy
 
 Assign a rider from the order. On assignment:
@@ -123,6 +135,10 @@ A self-pickup order is collected by the customer at the branch, so it walks a sh
 
 Full detail: [Self Pickup](/docs/admin/self-pickup).
 
+## POS orders
+
+Sales made at the counter with the [POS](/docs/admin/pos) plugin are orders too, marked with a **POS** chip, but they are kept on their own page: **POS → Orders**. Their status cannot be changed from the order page; voids and returns are done on the POS screen.
+
 ## Estimated delivery date
 
 eCommerce items carry a promised delivery date, set when the order is placed from the zone's **eCommerce Delivery Days**.
@@ -149,7 +165,8 @@ Changing the prefix later does not renumber existing invoices. Set it during ini
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Order stuck in Payment Pending | Gateway webhook not received | Register the webhook; check HTTPS reachability |
+| Order stuck in Payment Pending | Gateway webhook not received | Register the webhook; check HTTPS reachability. If the money arrived, use **Mark as Paid**. |
+| **Mark as Paid** missing | Bank transfer order, POS order, or no order update permission | Bank transfers use Accept / Reject |
 | Rider not notified of assignment | Cron or Firebase not working | Check [Cron Jobs](/docs/admin/cron-jobs), [Firebase](/docs/admin/firebase-settings) |
 | Expected status missing | Wrong channel's flow | Quick and eCommerce use different statuses |
 | Rider cannot advance the status | Riders only get a restricted set | Move it from the panel |

@@ -129,6 +129,27 @@
 
     <p>The rate charged is the <strong>sum of the components</strong>.</p>
 
+    <h3 id="charging-by-price">Charging by price</h3>
+
+    <p>Some taxes depend on the price &mdash; for example 5% on clothing up to 2,500 a piece and 12% above. Turn on <strong>Charge by price</strong> on the rule:</p>
+
+    <img src="../images/panel/tax-rule-slabs.png" alt="A tax rule with price slabs">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Unit price from … up to</strong></td><td>One price range, with its own tax components</td></tr>
+        <tr><td><strong>Unit price above</strong></td><td>The last range, with no upper limit. Required.</td></tr>
+        <tr><td><strong>Add price slab</strong></td><td>Adds another range. Each limit must be higher than the one before it.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The price checked is the price of <strong>one unit before tax</strong>, after discounts (including a promo code&rsquo;s share), with add-ons included. Each line of an order is taxed by its own unit price, so one order can have lines in different slabs. When the price includes tax, SnapBuy works out the slab from the price without tax.</p>
+
+    <p>Intra-state and inter-state rules for the same category must use the same price limits and add up to the same rate in each slab.</p>
+
     <h3 id="place-of-supply">Place of supply</h3>
 
     <p>This is what makes split taxes work, and it compares the <strong>seller's</strong> region with the <strong>buyer's</strong>.</p>
@@ -199,7 +220,12 @@
 
     <h2 id="step-3--assign-a-category-to-products">Step 3 — Assign a category to products</h2>
 
-    <p>On the product form, set <strong>Tax Category</strong>. Leave it as <strong>No tax</strong> for anything exempt.</p>
+    <p>On the product form, set <strong>Tax Category</strong> on each branch card in the <strong>Variants</strong> step. It applies to every variant of the product at that branch. Leave it as <strong>No tax</strong> (the first option in the list) for anything not taxed at that branch, or pick <strong>No tax</strong> again to clear a category chosen earlier &mdash; so the same product can be taxed at one branch and exempt at another.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Updating from an older version</p>
+      <p>In older versions the tax category was set once per product. On update, each product&rsquo;s category was copied to every branch it is stocked at, so nothing changes until you edit it.</p>
+    </div>
 
     <p>Whether the price you typed already includes tax is a separate switch, set <strong>per branch</strong> on the variant:</p>
 
@@ -267,7 +293,7 @@
           <li>Place of supply <strong>Inter-state</strong> → component <code>IGST 18</code></li>
         </ul>
       </li>
-      <li><strong>Products</strong>: set Tax Category to <code>Standard 18</code></li>
+      <li><strong>Products</strong>: set Tax Category to <code>Standard 18</code> on each branch</li>
       <li><strong>Delivery charge</strong>: Is taxable ON, Tax category <code>Standard 18</code></li>
     </ol>
 
@@ -279,9 +305,11 @@
     <table>
       <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>
-        <tr><td>No tax on any order</td><td>Products have no tax category</td><td>Assign one on the product</td></tr>
+        <tr><td>No tax on any order</td><td>Products have no tax category at that branch</td><td>Assign one on the product&rsquo;s branch card</td></tr>
         <tr><td>No tax on delivery</td><td>Charge not marked taxable, or no category on it</td><td>Enable <strong>Is taxable</strong> and pick a category</td></tr>
         <tr><td>Tax changes between cart and checkout</td><td>Intra and inter rules total different percentages</td><td>Make both add up to the same rate</td></tr>
+        <tr><td><strong>Add a last price slab with no limit…</strong></td><td>A rule charging by price has no top range</td><td>Add <strong>Unit price above</strong></td></tr>
+        <tr><td>Intra and inter rules have different price slabs</td><td>The two rules&rsquo; limits or slab rates differ</td><td>Use the same limits and totals in both</td></tr>
         <tr><td>Wrong rate applied</td><td>A more specific regional rule exists, or two rules tie</td><td>Check the region and place of supply on each rule</td></tr>
         <tr><td>Tax appears twice in the price</td><td>Price marked inclusive but tax also added</td><td>Check <strong>Price includes tax</strong> on the branch's price row</td></tr>
         <tr><td>Rule saved but never used</td><td>Rule inactive, or its category is inactive</td><td>Activate both</td></tr>
@@ -297,7 +325,7 @@
       <li class="task-item"><input type="checkbox" disabled> A rule exists for every country you sell in</li>
       <li class="task-item"><input type="checkbox" disabled> Intra and inter rules total the same percentage</li>
       <li class="task-item"><input type="checkbox" disabled> Regions added where a state-level rate differs</li>
-      <li class="task-item"><input type="checkbox" disabled> Every taxable product has a tax category</li>
+      <li class="task-item"><input type="checkbox" disabled> Every taxable product has a tax category at each branch</li>
       <li class="task-item"><input type="checkbox" disabled> <strong>Price includes tax</strong> set correctly per branch</li>
       <li class="task-item"><input type="checkbox" disabled> Delivery, surge and additional charges marked taxable and categorised</li>
       <li class="task-item"><input type="checkbox" disabled> Branch tax number and registration type filled in</li>

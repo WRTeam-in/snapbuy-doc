@@ -77,57 +77,43 @@
 
     <p>If the category has no attributes, add them under <strong>Categories → Attributes</strong> before creating the product.</p>
 
+    <h3 id="how-attribute-values-look-in-the-app">How attribute values look in the app</h3>
+
+    <p>Each attribute has a <strong>Display Type</strong> under <strong>Categories → Attributes</strong>:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Display Type</th><th>The customer picks from</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Text</strong></td><td>Plain buttons with the value&rsquo;s name &mdash; sizes, pack weights</td></tr>
+        <tr><td><strong>Colour</strong></td><td>Colour dots. Give each value a <strong>Colour Code</strong>, and a <strong>Second colour</strong> for two-tone items.</td></tr>
+        <tr><td><strong>Image</strong></td><td>Small pictures &mdash; a fabric or pattern. Upload a <strong>Swatch Image</strong> per value.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Category <strong>custom fields</strong> can now also be of type <strong>Image</strong>, so each product can carry a picture as one of its details.</p>
+
     <h2 id="step-2--product-details">Step 2 &mdash; Product Details</h2>
+
+    <p>The step is split into sections. <strong>Basic Info</strong> and <strong>More details</strong> have a tab per language. The other sections belong to the product as a whole, so they show on the default language tab only.</p>
 
     <img src="../images/panel/product-step-details.png" alt="Product details">
 
-    <h3 id="identity">Identity</h3>
+    <h3 id="basic-info">Basic Info</h3>
 
     <div class="table-wrap">
     <table>
       <thead><tr><th>Field</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><strong>Product Name</strong></td><td>Shown everywhere. Translatable &mdash; one name per language.</td></tr>
-        <tr><td><strong>Brand</strong></td><td>Optional. Powers brand pages and the Top Brands section in <a href="../admin/home-builder.html">Home Builder</a>.</td></tr>
-        <tr><td><strong>Tax Category</strong></td><td>One classification for the product. The <strong>rate</strong> comes from each country&rsquo;s <a href="../admin/tax-settings.html">tax rules</a>, so the same category is taxed differently by a branch in India and one in the UAE.</td></tr>
+        <tr><td><strong>Brand</strong></td><td>Optional. Powers brand pages and the Top Brands section in <a href="../admin/home-builder.html">Home Builder</a>. <strong>Add Brand</strong> creates one without leaving the form.</td></tr>
         <tr><td><strong>Product Type</strong></td><td><code>None</code>, <code>Veg</code>, <code>Non-veg</code>, <code>Chemical</code>, <code>Eggetarian</code>, <code>Medical</code> &mdash; the diet or handling marker shown on the product card</td></tr>
-        <tr><td><strong>Is this a food item?</strong></td><td>Made to order, with <a href="../admin/food-items-addons.html">addons</a></td></tr>
-        <tr><td><strong>Is this sold only as an addon?</strong></td><td>Attachable to a dish, never listed on its own</td></tr>
-        <tr><td><strong>Prescription Required</strong></td><td>Shown for a <strong>Medical</strong> product. The customer must upload a prescription (image or PDF) before the order can be placed.</td></tr>
-        <tr><td><strong>Manufacturer</strong></td><td>Free text, printed on the product page</td></tr>
-        <tr><td><strong>Made In</strong></td><td>Country of origin</td></tr>
-        <tr><td><strong>Tags</strong></td><td>Comma-separated. They feed search and related-product matching.</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h3 id="selling-rules">Selling rules</h3>
-
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Sales channel</strong></td><td><code>Quick commerce</code>, <code>eCommerce</code> or <code>Both</code>. Only branches matching this channel are offered for inventory in step 3.</td></tr>
-        <tr><td><strong>Total Allowed Quantity in Cart</strong></td><td>The most of this product one cart may hold. <code>0</code> means no limit.</td></tr>
+        <tr><td><strong>Sales channel</strong></td><td><code>Quick commerce</code>, <code>eCommerce</code> or <code>Both</code>. Only branches matching this channel are offered for inventory in step 3. A product sold only at the POS counter shows <strong>Not sold online</strong>.</td></tr>
         <tr><td><strong>Status</strong></td><td>Inactive products disappear from the apps immediately</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="admonition admonition--warning">
-      <p class="admonition__title">The sales channel decides which branches you can stock</p>
-      <p>Set it before step 3. Switching it afterwards drops the branches that no longer match, and their pricing with them.</p>
-    </div>
-
-    <h3 id="descriptions">Descriptions</h3>
-
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Short Description</strong></td><td>One or two lines under the product name</td></tr>
+        <tr><td><strong>Prescription Required</strong></td><td>Shown for a <strong>Medical</strong> product. The customer must upload a prescription (image or PDF) before the order can be placed.</td></tr>
+        <tr><td><strong>Short Description</strong></td><td>Optional. One or two lines under the product name.</td></tr>
         <tr><td><strong>Description</strong></td><td>The full rich-text description</td></tr>
-        <tr><td><strong>Custom Sections</strong></td><td>Extra structured blocks the category defines &mdash; nutrition, storage, FSSAI licence, disclaimers</td></tr>
       </tbody>
     </table>
     </div>
@@ -137,6 +123,74 @@
     <div class="admonition admonition--tip">
       <p class="admonition__title">Fill most of this step from the product name</p>
       <p><strong>Suggest with AI</strong> on this step fills short description, description, tags, manufacturer, country of origin and brand in one go, from the name you typed. It only offers your own brands; when it recognises a brand you do not stock, it tells you rather than inventing one. Needs <a href="../admin/ai-settings.html">AI Settings</a> set up.</p>
+    </div>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">The sales channel decides which branches you can stock</p>
+      <p>Set it before step 3. Switching it afterwards drops the branches that no longer match, and their pricing with them.</p>
+    </div>
+
+    <h3 id="more-details">More details</h3>
+
+    <p>Optional. Each one is shown on the product page only when filled.</p>
+
+    <img src="../images/panel/product-step-details-more.png" alt="More details, order rules, batches and food sections">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Manufacturer</strong></td><td>Free text, printed on the product page</td></tr>
+        <tr><td><strong>Made In</strong></td><td>Country of origin</td></tr>
+        <tr><td><strong>Tags</strong></td><td>Comma-separated. They feed search and related-product matching.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="order-rules">Order rules</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Minimum Order Quantity</strong></td><td>The smallest quantity a customer can add to the cart. Default <code>1</code>.</td></tr>
+        <tr><td><strong>Quantity Step</strong></td><td>The quantity goes up and down by this amount &mdash; <code>6</code> for a pack of 6. The minimum order quantity must be a multiple of it.</td></tr>
+        <tr><td><strong>Total Allowed Quantity in Cart</strong></td><td>The most of this product one cart may hold. <code>0</code> means no limit; otherwise at least the minimum order quantity.</td></tr>
+        <tr><td><strong>COD Available</strong></td><td>Whether cash on delivery may be used for this product. Used when the country&rsquo;s COD mode is <strong>Product wise</strong> &mdash; see <a href="../admin/payment-gateway.html#cash-on-delivery-credentials">Payment Gateways</a>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="batches--expiry">Batches &amp; expiry</h3>
+
+    <p>For products with lot numbers or a use-by date, such as food, medicine or cosmetics.</p>
+
+    <img src="../images/panel/product-batches-expiry.png" alt="Batches &amp; expiry">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Track batches / lot numbers</strong></td><td>Each delivery gets a batch number, so you can trace and recall it</td></tr>
+        <tr><td><strong>Track expiry dates</strong></td><td>Each batch has its own expiry date. Expired stock stops selling automatically.</td></tr>
+        <tr><td><strong>Shelf life (days)</strong></td><td>Pre-fills the expiry date when receiving: receiving date + shelf life</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>See <a href="../admin/stock-management.html#batches--expiry">Stock Management</a> for how batches are sold, held, recalled and written off.</p>
+
+    <h3 id="food--addons">Food &amp; addons</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Is this a food item?</strong></td><td>Made to order, with <a href="../admin/food-items-addons.html">addons</a></td></tr>
+        <tr><td><strong>Set addons for this product</strong></td><td>Shown for a food item. <strong>Addons</strong> opens the addon groups and options for this dish.</td></tr>
+        <tr><td><strong>Is this sold only as an addon?</strong></td><td>Attachable to a dish, never listed on its own</td></tr>
+      </tbody>
+    </table>
     </div>
 
     <h3 id="return-and-cancellation-policy">Return and cancellation policy</h3>
@@ -149,7 +203,6 @@
         <tr><td><strong>Return Days</strong></td><td>How many days after delivery a return may be raised. Shown only when returnable.</td></tr>
         <tr><td><strong>Cancelable</strong></td><td>Whether the customer may cancel at all</td></tr>
         <tr><td><strong>Cancellable Till</strong></td><td>The order status up to which cancelling is allowed. A product sold on both channels gets one setting for <strong>Quick</strong> and one for <strong>eCommerce</strong>, because the two move at different speeds.</td></tr>
-        <tr><td><strong>COD Available</strong></td><td>Whether cash on delivery may be used for this product</td></tr>
       </tbody>
     </table>
     </div>
@@ -158,6 +211,25 @@
       <p class="admonition__title">These beat the global settings for this product alone</p>
       <p>A shop-wide return window is a default. What you set here is what the customer actually gets for this product.</p>
     </div>
+
+    <h3 id="where-it-sells">Where it sells</h3>
+
+    <p>Shown when the <a href="../admin/pos.html">POS</a> plugin is installed.</p>
+
+    <img src="../images/panel/product-step-where-sells.png" alt="Where it sells">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sell online</strong></td><td>On: sold in the app and on the website. Turn it off to keep a product off the app and website but still sell it at the counter.</td></tr>
+        <tr><td><strong>Sell in POS</strong></td><td>On: the counter can sell it</td></tr>
+        <tr><td><strong>Different for some branches</strong></td><td>Sets both switches per branch instead of for every branch</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>See <a href="../admin/pos.html#which-products-the-counter-sells">Which products the counter sells</a>.</p>
 
     <h2 id="step-3--variants">Step 3 &mdash; Variants</h2>
 
@@ -184,11 +256,13 @@
       <tbody>
         <tr><td><strong>Variant Name</strong></td><td>Shown in the variant picker &mdash; <em>Red / 0-1 yr</em></td></tr>
         <tr><td><strong>SKU</strong></td><td>Your own stock code. Required, and the key the bulk sheets match on.</td></tr>
+        <tr><td><strong>Barcode</strong></td><td>The code printed on the pack (EAN, UPC or your own). Scan it or type it; leave empty if there is none. The <a href="../admin/pos.html">POS</a> counter, stock scanning and <a href="../admin/product-labels.html">labels</a> use it.</td></tr>
         <tr><td><strong>HSN Code</strong></td><td>The internationally standardised goods code used for GST and invoicing &mdash; <code>6109</code> for T-shirts. Printed on invoices when set.</td></tr>
         <tr><td><strong>Weight (kg)</strong></td><td>Dead weight of one unit. Courier integrations quote and label from it.</td></tr>
         <tr><td><strong>Package Size (cm)</strong></td><td>Length &times; breadth &times; height of one packed unit, used for volumetric weight</td></tr>
         <tr><td><strong>Main Image</strong></td><td>The picture used on cards and listings. Recommended 800&times;800px.</td></tr>
         <tr><td><strong>Other Images</strong></td><td>The gallery on the product page. JPG, PNG, GIF, WEBP, SVG &mdash; and <strong>MP4 video</strong>, which plays in the gallery.</td></tr>
+        <tr><td><strong>Custom Sections</strong></td><td>Extra structured blocks the category defines &mdash; nutrition, storage, FSSAI licence, disclaimers. Shown only when the category has them.</td></tr>
       </tbody>
     </table>
     </div>
@@ -215,14 +289,18 @@
         <tr><td><strong>Selling Price</strong></td><td>The normal price, in that branch&rsquo;s currency</td></tr>
         <tr><td><strong>Discounted Price</strong></td><td>The offer price. Leave empty for none.</td></tr>
         <tr><td><strong>Customer Price</strong></td><td>Read-only &mdash; what the shopper actually sees, tax included if tax is added</td></tr>
-        <tr><td><strong>Price includes tax</strong></td><td>On when the price you typed already has tax in it</td></tr>
+        <tr><td><strong>Tax Category</strong></td><td>The product&rsquo;s tax category at this branch, the same for every variant. The <strong>rate</strong> comes from the country&rsquo;s <a href="../admin/tax-settings.html">tax rules</a>. Choose <strong>No tax</strong> (the first option) to stop taxing it at this branch.</td></tr>
+        <tr><td><strong>Price includes tax</strong></td><td>Shown beside the tax category once one is chosen. On when the price you typed already has tax in it.</td></tr>
         <tr><td><strong>Estimated margin</strong></td><td>Read-only &mdash; selling minus purchase, as an amount and a percentage</td></tr>
         <tr><td><strong>Quantity-based slab pricing</strong></td><td>Optional cheaper price per quantity band: <em>Min Qty</em>, <em>Max Qty</em>, <em>Price</em>. Leave the last row&rsquo;s Max Qty blank to mean &ldquo;and above&rdquo;. The base selling price applies when no slab matches.</td></tr>
         <tr><td><strong>Stock Limit Type</strong></td><td><code>Limited</code> tracks quantities; <code>Unlimited</code> never runs out</td></tr>
         <tr><td><strong>Stock status</strong></td><td>Customer-facing <em>In stock</em> / <em>Out of stock</em>, independent of the numbers &mdash; use it for a manual sell-out</td></tr>
-        <tr><td><strong>Available</strong></td><td>Units you can sell right now, not yet tied to open orders</td></tr>
+        <tr><td><strong>Opening stock</strong> / <strong>Available</strong></td><td>On a new branch row, type the opening stock (with its batch number and expiry date when the product tracks them). After saving, <strong>Available</strong> is read-only: change stock on <a href="../admin/stock-management.html">Stock Management</a> with <strong>Adjust</strong>, so every change has a reason and a record. <strong>Batches</strong> opens the row&rsquo;s batches.</td></tr>
         <tr><td><strong>Reserved</strong></td><td>Units held in carts and pending orders. Managed automatically &mdash; not editable.</td></tr>
         <tr><td><strong>Min alert</strong></td><td>Low-stock threshold for this branch, used for replenishment alerts and reporting</td></tr>
+        <tr><td><strong>Reorder quantity</strong></td><td>How many to order when stock runs low &mdash; used by <a href="../admin/reorder.html">Reorder</a></td></tr>
+        <tr><td><strong>Shelf location</strong></td><td>Where it sits in the branch, e.g. <code>A3-2</code>. Used by stock counts and labels.</td></tr>
+        <tr><td><strong>Preferred supplier</strong></td><td>Who it is usually bought from &mdash; used by Reorder and <strong>Create purchase orders</strong></td></tr>
       </tbody>
     </table>
     </div>

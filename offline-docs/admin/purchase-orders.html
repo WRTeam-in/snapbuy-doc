@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Purchase Orders and Receiving Stock — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Purchase Orders and Receiving Stock</h1>
+
+    <p>Menu path: <strong>Purchases → Purchase orders</strong> and <strong>Purchases → Stock receipts</strong></p>
+
+    <p>A purchase order tells a supplier what to deliver. When the delivery arrives, you <strong>receive stock</strong> against it: the units go on the shelf as new batches at the cost you paid. You can also receive stock directly, without an order.</p>
+
+    <h2 id="purchase-orders">Purchase orders</h2>
+
+    <img src="../images/panel/purchase-orders.png" alt="Purchase orders">
+
+    <p>The list shows the PO number, supplier, branch, order date, expected date, how much has been received, status and total. Filter by status, branch, supplier and date; an <strong>Overdue</strong> badge marks orders past their expected date.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Draft</strong></td><td>Saved, not placed. Has no number yet.</td></tr>
+        <tr><td><strong>Ordered</strong></td><td>Placed and numbered, e.g. <code>PO-MUM-2627-0001</code></td></tr>
+        <tr><td><strong>Partly received</strong> / <strong>Received</strong></td><td>Some or all units have arrived</td></tr>
+        <tr><td><strong>Closed</strong></td><td>Closed early because the rest is not coming; what was received stays</td></tr>
+        <tr><td><strong>Cancelled</strong></td><td>Cancelled before anything arrived. Keeps its number.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="raising-an-order">Raising an order</h3>
+
+    <p><strong>New purchase order</strong>:</p>
+
+    <img src="../images/panel/purchase-order-form.png" alt="A purchase order">
+
+    <ol>
+      <li>Choose the <strong>Branch</strong> and <strong>Supplier</strong>, the <strong>Order Date</strong>, <strong>Expected by</strong> and an optional <strong>Reference</strong> (their quote or your own).</li>
+      <li>Pick <strong>Prices</strong>: <strong>Exclude tax</strong> or <strong>Include tax</strong>. The default is set in <a href="../admin/purchase-settings.html">Purchase Settings</a>.</li>
+      <li>Add products by search or scan. Each line shows how many are in stock and what you last paid. Set <strong>Qty</strong>, <strong>Unit cost</strong>, <strong>Discount</strong> (percent or amount) and <strong>Tax %</strong>. The tax rate comes from the product's tax rule; the supplier's state decides local or inter-state supply.</li>
+      <li>Add <strong>Notes for the supplier</strong> and <strong>Terms</strong> if needed.</li>
+      <li><strong>Save Draft</strong>, or <strong>Place Order</strong> to give it its number.</li>
+    </ol>
+
+    <p>After placing, <strong>PDF</strong> prints it and <strong>Email</strong> sends the PDF to the supplier's email. <strong>Duplicate</strong> copies it as a new draft.</p>
+
+    <p>An order can be edited until stock is received against it. After that, its lines are locked: <strong>Close order</strong> when nothing more is coming, with a reason.</p>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Tip</p>
+      <p><a href="../admin/reorder.html">Reorder</a> and the <strong>Create purchase orders</strong> bulk action on <a href="../admin/stock-management.html#bulk-actions">Stock Management</a> make draft orders for you.</p>
+    </div>
+
+    <h2 id="receiving-stock">Receiving stock</h2>
+
+    <p><strong>Receive stock</strong> on an order, or <strong>Purchases → Stock receipts → Receive stock</strong> for a delivery without one.</p>
+
+    <img src="../images/panel/receive-stock.png" alt="Receiving stock">
+
+    <ol>
+      <li>Choose the <strong>Branch</strong> and <strong>Supplier</strong>, then a <strong>Purchase order</strong> &mdash; or <strong>Direct (no purchase order)</strong>. Choosing an order fills in its lines.</li>
+      <li>Fill in the <strong>Received date</strong>, <strong>Supplier invoice no.</strong> and notes.</li>
+      <li>Scan or search products. For each, enter <strong>Received</strong>, any <strong>Rejected</strong> units with a <strong>Reject Reason</strong> (damaged, wrong item, expired), the <strong>Unit cost</strong> and the <strong>Shelf location</strong>.</li>
+      <li>For batch-tracked products, <strong>Add batch or expiry</strong> asks for the batch number, made-on date and expiry date. <strong>Another batch</strong> splits one line across batches. An empty expiry date is filled from the product's shelf life.</li>
+      <li>Tick <strong>Print Labels</strong> to print shelf labels for the received units afterwards.</li>
+      <li><strong>Post receipt</strong>.</li>
+    </ol>
+
+    <p>Posting puts the accepted units on the shelf at once, as new batches at the received cost, and fills any units <strong>Waiting for stock</strong> first. The receipt gets its number, e.g. <code>GRN-MUM-2627-0001</code>.</p>
+
+    <p>When the cost differs from the last one, a strip shows the old and new cost, selling price and margin. <strong>Update selling price</strong> suggests a price that keeps your current margin.</p>
+
+    <p>The form remembers your work: leaving and coming back picks up where you left off, until you post or <strong>Start over</strong>.</p>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">Receiving more than ordered</p>
+      <p>By default a receipt cannot be more than what is still to come on its order. Turn on <strong>Allow receiving more than ordered</strong> in <a href="../admin/purchase-settings.html">Purchase Settings</a> to allow it.</p>
+    </div>
+
+    <h2 id="stock-receipts">Stock receipts</h2>
+
+    <img src="../images/panel/stock-receipts.png" alt="Stock receipts">
+
+    <p>Every delivery received: receipt number, supplier, branch, purchase order (or <strong>Direct</strong>), received date, supplier invoice, units (and how many rejected), status and value.</p>
+
+    <img src="../images/panel/stock-receipt-view.png" alt="A stock receipt">
+
+    <p>The receipt shows each product and batch with accepted and rejected units and cost. From here:</p>
+
+    <ul>
+      <li><strong>Create bill</strong> &mdash; turns the receipt into a supplier bill, see <a href="../admin/purchase-bills-payments.html">Bills and Supplier Payments</a></li>
+      <li><strong>Print labels (N)</strong> &mdash; labels for the received units</li>
+      <li><strong>Cancel receipt</strong> &mdash; takes the units back out of stock, with a reason. This works only while none of them has been sold, moved or adjusted.</li>
+    </ul>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>View purchase orders</strong> / <strong>Create purchase orders</strong> / <strong>Edit purchase orders</strong></td><td>Orders</td></tr>
+        <tr><td><strong>Close or cancel purchase orders</strong></td><td>Closing and cancelling</td></tr>
+        <tr><td><strong>View stock receipts</strong> / <strong>Receive stock</strong></td><td>Receipts and receiving</td></tr>
+        <tr><td><strong>Cancel stock receipts</strong></td><td>Cancelling a receipt</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>More than is still to come on the purchase order</strong></td><td>Lower the quantity, receive the extra directly, or allow over-receipt in Purchase Settings</td></tr>
+        <tr><td><strong>This product has unlimited stock at this branch</strong></td><td>Unlimited items are not received. Turn off unlimited stock for the branch first.</td></tr>
+        <tr><td><strong>No product with code … at this branch</strong></td><td>The barcode is not on any variant at this branch</td></tr>
+        <tr><td><strong>Give a reason for the rejected units</strong></td><td>Fill in the reject reason</td></tr>
+        <tr><td>The supplier is missing from the list</td><td>The supplier is inactive, or does not supply this branch</td></tr>
+        <tr><td>An order cannot be edited</td><td>Stock has been received against it; close it and raise a new one</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/purchase-orders.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ Anything that touches live data — prices, stock, promo codes, order steps, pus
 
 | You need | Why |
 | --- | --- |
-| **SnapBuy 1.7.0 or newer** | The plugin refuses to install on an older core. See [System Updater](/docs/admin/system-updater). |
+| **SnapBuy 1.8.0 or newer** | The plugin refuses to install on an older core. See [System Updater](/docs/admin/system-updater). |
 | **AI turned on**, with a ready provider | The assistants use the same provider, model and key as every other AI feature — see [AI Settings](/docs/admin/ai-settings) |
 | **Your purchase code** | Entered once at install, like any plugin |
 | Outbound HTTPS from your server | For the licence check, and for every call to the AI provider |
@@ -417,7 +417,7 @@ Whoever holds it can install code that runs on your server. Keep it with the peo
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Not compatible with this core version | The panel is older than 1.7.0 | Update SnapBuy, then install the plugin |
+| Not compatible with this core version | The panel is older than 1.8.0 | Update SnapBuy, then install the plugin |
 | **Set up and turn on an AI provider first** | The AI master switch is off, or the active provider has no key and model | Fill both in [AI Settings](/docs/admin/ai-settings), check the **Ready** badge |
 | No **Settings** tab on the page | The login lacks `manage_api_credentials` | Grant it, or ask someone who has it |
 | **You do not have access to the AI assistant** | The login lacks the `ai_assistant` permission, or it is a branch or delivery-boy login | Grant the permission; branch logins cannot use the team assistant |
@@ -434,7 +434,7 @@ Whoever holds it can install code that runs on your server. Keep it with the peo
 
 ## Checklist
 
-- [ ] SnapBuy is 1.7.0 or newer; plugin installed, enabled, licence valid
+- [ ] SnapBuy is 1.8.0 or newer; plugin installed, enabled, licence valid
 - [ ] AI master switch on, active provider **Ready**, **Test assistant** passed
 - [ ] Team assistant turned on deliberately, with its create and change switches set to what you want
 - [ ] Shopping assistant named, pictured and given suggested questions before it is switched on

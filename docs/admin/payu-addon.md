@@ -6,14 +6,14 @@ sidebar_position: 52
 
 # PayU India
 
-Plugin type: **Payment** · Configured at **Countries → edit a country → Payment Gateways**
+Plugin type: **Payment** · Configured at **Settings → Payment Gateways** (or **Countries → edit a country → Payment Gateways**)
 
 Adds PayU as a payment method for Indian customers. It uses PayU's **Payment Links** product: SnapBuy asks PayU for a hosted checkout URL and the customer pays on PayU's own page, so no card details ever reach your server.
 
 Install it the way every plugin installs — see [Plugins](/docs/admin/plugins).
 
 :::danger PayU is configured on the country, not on the plugin
-Gateway credentials are per country in SnapBuy, exactly like Stripe and Razorpay. The Plugins page shows **no Settings button** for PayU, and its settings page tells you the same. Open **Countries → edit the country → Payment Gateways**.
+Gateway credentials are per country in SnapBuy, exactly like Stripe and Razorpay. The Plugins page shows **no Settings button** for PayU, and its settings page tells you the same. Open **Settings → Payment Gateways** and pick the country, or **Countries → edit the country → Payment Gateways**.
 :::
 
 ## Before you start

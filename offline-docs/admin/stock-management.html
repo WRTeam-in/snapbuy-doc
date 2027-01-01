@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stock Management — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Stock Management</h1>
+
+    <p>Menu path: <strong>Catalog → Stock Management</strong></p>
+
+    <p>One page for every unit of stock at every branch: how much is on the shelf, where it sits, which batch it came from, when it expires and every change ever made to it. From here you adjust stock, scan deliveries in, hold or write off batches and trace a batch to the customers who bought it.</p>
+
+    <img src="../images/panel/stock-overview.png" alt="Stock Management overview">
+
+    <h2 id="how-stock-works">How stock works</h2>
+
+    <p>Every change to stock now goes through one place and leaves a record.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Idea</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Batches</strong></td><td>Stock is kept in batches. Every delivery is a batch with its own cost, and, when the product tracks them, its own batch number and expiry date. Stock that was already on the shelf when you upgraded sits in an opening batch with no number and no expiry.</td></tr>
+        <tr><td><strong>Selling order</strong></td><td>Sales take stock from the batch that expires first. Batches without an expiry come after the dated ones, oldest received first.</td></tr>
+        <tr><td><strong>Movements</strong></td><td>Every sale, return, delivery, transfer, count and adjustment writes a movement: who, when, how many, from which batch, at what cost and why. Nothing changes stock silently.</td></tr>
+        <tr><td><strong>Expiry</strong></td><td>A batch stops selling the day after its expiry date &mdash; or earlier, if you set <strong>Stop selling before expiry</strong>. Expired stock stays on the shelf but cannot be sold until you write it off or return it.</td></tr>
+        <tr><td><strong>Cost</strong></td><td>Each batch keeps the cost it came in at, so stock value, cost of goods sold and profit use real purchase costs.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Products with <strong>unlimited stock</strong> have no batches and no movements; they are left as they are.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Stock never goes wrong silently</p>
+      <p>A sale that has already been paid, or handed over at the counter, always goes through. If no batch has the units &mdash; because stock showed zero, or the only stock left had expired &mdash; the units are recorded as <strong>Waiting for stock</strong> on the Alerts tab. The next stock that comes in for that item settles them first.</p>
+    </div>
+
+    <h2 id="the-top-of-the-page">The top of the page</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Country</strong> and <strong>Zone</strong></td><td>Every figure on the page is for one country, in its currency</td></tr>
+        <tr><td><strong>Scan to update stock</strong></td><td>Opens the scanning screen &mdash; see <a href="#scan-to-update-stock">Scan to update stock</a></td></tr>
+        <tr><td><strong>Stock transfers</strong></td><td>Opens <a href="../admin/stock-transfers.html">Stock Transfers</a>. The badge counts transfers waiting to be received.</td></tr>
+        <tr><td><strong>Stock counts</strong></td><td>Opens <a href="../admin/stock-counts.html">Stock Counts</a></td></tr>
+        <tr><td><strong>Reorder</strong></td><td>Opens <a href="../admin/reorder.html">Reorder</a></td></tr>
+        <tr><td><strong>N items need attention</strong></td><td>Jumps to the Alerts tab</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The page has five tabs: <strong>Overview</strong>, <strong>Inventory</strong>, <strong>Batches &amp; expiry</strong>, <strong>History</strong> and <strong>Alerts</strong>. Filters are kept in the address bar, so a filtered view can be bookmarked or shared.</p>
+
+    <h2 id="overview">Overview</h2>
+
+    <p>Tiles for the whole country: total SKUs, in stock, out of stock, low stock, listed SKUs, total units, inventory value at selling price, active branches, <strong>Expiring soon</strong> (count and value within the near-expiry window), <strong>Expired</strong> (count and value) and <strong>Stock value at cost</strong>. Below them, a card per branch shows its in-stock, out, low and unit counts.</p>
+
+    <p>The cost tiles show only to people allowed to <strong>See purchase cost and stock value</strong>.</p>
+
+    <h2 id="inventory">Inventory</h2>
+
+    <p>One row per variant per branch.</p>
+
+    <img src="../images/panel/stock-inventory.png" alt="The Inventory tab">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Product</strong> / <strong>Variant</strong></td><td>Name, SKU, image, and an <strong>Inactive</strong> badge when the product is switched off</td></tr>
+        <tr><td><strong>Branch</strong></td><td>Where this stock is</td></tr>
+        <tr><td><strong>Shelf location</strong></td><td>Where inside the branch, e.g. <code>Aisle 3 · Rack B</code></td></tr>
+        <tr><td><strong>Preferred supplier</strong></td><td>Used by <a href="../admin/reorder.html">Reorder</a> and <strong>Create purchase orders</strong></td></tr>
+        <tr><td><strong>Available</strong> / <strong>Reserved</strong></td><td>Units that can be sold, and units held in carts and unpaid orders</td></tr>
+        <tr><td><strong>Next expiry</strong></td><td>The earliest expiry among the batches on the shelf, with <strong>Expired</strong>, <strong>Expires today</strong> or <strong>in N days</strong></td></tr>
+        <tr><td><strong>Unit cost</strong> / <strong>Stock Value</strong></td><td>Batch cost and value. Only with the cost permission.</td></tr>
+        <tr><td><strong>Min alert</strong> / <strong>Reorder quantity</strong></td><td>The low-stock level and how many to order when it is reached</td></tr>
+        <tr><td><strong>In stock</strong> / <strong>Listed</strong></td><td>Whether it shows as in stock, and whether the branch sells it</td></tr>
+        <tr><td><strong>Actions</strong></td><td><strong>± Adjust</strong>, the history of this row, and its batches</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Branch View</strong> lists each branch row; <strong>Product View</strong> groups the branches under each product.</p>
+
+    <h3 id="filters">Filters</h3>
+
+    <p>Search by name, SKU, barcode or batch number, then narrow by branch, stock level (in stock, out of stock, low stock, unlimited, unlisted) and expiry (expiring soon, expired, expiry not set, on hold). <strong>More filters</strong> adds product status, listing, category, brand, supplier and shelf location. Each active filter shows as a chip; <strong>Clear All</strong> removes them. The count of matching rows is on the right.</p>
+
+    <p>Sort by newest first, name, least or most available, expiring first, or highest value.</p>
+
+    <h3 id="bulk-actions">Bulk actions</h3>
+
+    <p>Tick rows, tick the page, or <strong>Select all N matching rows</strong> to act on everything the filters found. A bar appears with the actions.</p>
+
+    <img src="../images/panel/stock-bulk.png" alt="Bulk actions on the Inventory tab">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Adjust Stock</strong></td><td>Add a quantity to, or set a count on, every selected row, with a reason. Batch-tracked rows are left out &mdash; add their stock with <strong>Adjust</strong>, where you can enter the batch.</td></tr>
+        <tr><td><strong>Set stock levels</strong></td><td>Low-stock level (min alert) and reorder quantity. Leave a field empty to keep it.</td></tr>
+        <tr><td><strong>Set shelf location</strong></td><td>One location for all of them. Empty clears it.</td></tr>
+        <tr><td><strong>Write off expired</strong></td><td>Takes every expired unit off the shelf as a loss, at cost</td></tr>
+        <tr><td><strong>List in store</strong> / <strong>Unlist from store</strong></td><td>Whether these branches sell them</td></tr>
+        <tr><td><strong>Activate products</strong> / <strong>Deactivate products</strong></td><td>Switches the whole product, every variant and every branch</td></tr>
+        <tr><td><strong>Set preferred supplier</strong></td><td>The supplier must supply the branches of the chosen products</td></tr>
+        <tr><td><strong>Create purchase orders</strong></td><td>One draft order per branch and supplier &mdash; see <a href="../admin/purchase-orders.html">Purchase Orders</a></td></tr>
+        <tr><td><strong>Hold expiring batches</strong> / <strong>Release held batches</strong></td><td>Takes batches expiring within the given days off sale, or puts held ones back</td></tr>
+        <tr><td><strong>Print Labels</strong></td><td>Opens <a href="../admin/product-labels.html">Product Labels</a> with the selected items</td></tr>
+        <tr><td><strong>Export selection (Excel)</strong></td><td>Downloads the selected rows</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Every bulk action asks for confirmation with the number of rows it will touch. Unlimited-stock rows are always left as they are.</p>
+
+    <h2 id="adjusting-stock">Adjusting stock</h2>
+
+    <p><strong>± Adjust</strong> on a row opens the adjust window.</p>
+
+    <img src="../images/panel/stock-adjust.png" alt="Adjusting a batch-tracked product">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Add</strong></td><td>Puts units on the shelf</td></tr>
+        <tr><td><strong>Remove</strong></td><td>Takes units off the shelf. For a batch-tracked product, <strong>Remove from</strong> picks a batch; the default is the selling order (earliest expiry first).</td></tr>
+        <tr><td><strong>Set to</strong></td><td>Type what you counted on the shelf. The window shows what should be there &mdash; available, in carts, in open orders, owed to orders sold before stock, and expired or held units &mdash; so you count against the right number.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Every change needs a <strong>Reason</strong>: Damaged, Expired, Lost, Found, Own use, Sample, Correction or Other (Other needs a note). The window shows the stock after saving, and warns if it will be out of stock or still below its min alert.</p>
+
+    <p>When the product tracks batches or expiry, <strong>Add</strong> asks for a <strong>New batch</strong> (batch number, expiry date, made-on date and unit cost) or an <strong>Existing batch</strong>. An empty expiry date is filled from the product's shelf life.</p>
+
+    <p>Each save is one stock adjustment document, numbered like <code>ADJ-MUM-2627-0001</code>.</p>
+
+    <h2 id="scan-to-update-stock">Scan to update stock</h2>
+
+    <p><strong>Scan to update stock</strong> opens a screen built for a tablet or a barcode scanner.</p>
+
+    <img src="../images/panel/stock-scan.png" alt="Scan to update stock">
+
+    <ol>
+      <li>Pick the <strong>Branch</strong>, the <strong>Action</strong> (<strong>Add</strong>, <strong>Remove</strong> or <strong>Set to</strong>) and the <strong>Reason</strong>. Add a note if you like.</li>
+      <li>Scan. Each scan adds one; scanning the same item again adds one more. Type <code>5*</code> before a code to add five. The camera button scans with the device's camera where the browser allows it.</li>
+      <li>Change any quantity by hand, or remove a row with ✕.</li>
+      <li><strong>Save to stock</strong> saves every row as one adjustment.</li>
+    </ol>
+
+    <p>A code that matches nothing beeps and shows a message, and nothing is added. Inactive products and unlimited-stock products are shown with a note and skipped. Nothing changes until <strong>Save to stock</strong>, and a refresh does not lose the list. USB, Bluetooth and Mac scanners that type Alt codes all work.</p>
+
+    <h2 id="batches--expiry">Batches &amp; expiry</h2>
+
+    <p>Every batch on every shelf.</p>
+
+    <img src="../images/panel/stock-batches.png" alt="The Batches &amp; expiry tab">
+
+    <p>Each row shows the product, branch, batch number, expiry date (with the made-on date), units on hand, status (<strong>Active</strong>, <strong>Expired</strong>, <strong>On hold</strong>, <strong>Sold out</strong>), where it came from (opening stock, stock receipt, transfer, count, adjustment) with the date it was received, and its value at cost.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Action</th><th>Who</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hold batch</strong></td><td>Manage batches</td><td>Takes the batch off sale without removing it &mdash; for a quality check, a supplier query or a recall</td></tr>
+        <tr><td><strong>Release batch</strong></td><td>Manage batches</td><td>Puts a held batch back on sale. If its expiry date has passed meanwhile, it becomes expired instead.</td></tr>
+        <tr><td><strong>Edit batch</strong></td><td>Manage batches</td><td>Corrects the batch number, expiry date or made-on date. A past date expires it at once; a corrected later date puts expired units back on sale.</td></tr>
+        <tr><td><strong>Write off batch</strong></td><td>Stock Management</td><td>Removes units as a loss: expired, damaged, lost or other</td></tr>
+        <tr><td><strong>Batch recall</strong></td><td>Manage batches</td><td>Opens the recall view, below</td></tr>
+        <tr><td><strong>Return to supplier</strong></td><td>Purchase returns</td><td>Starts a <a href="../admin/supplier-returns.html">return to the supplier</a> with this batch</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="turning-batches-on-for-a-product">Turning batches on for a product</h3>
+
+    <p>Batches and expiry dates are switched on per product, on the <strong>Product Details</strong> step of the product form, in the <strong>Batches &amp; expiry</strong> card.</p>
+
+    <img src="../images/panel/product-batches-expiry.png" alt="Batches &amp; expiry on the product form">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Track batches / lot numbers</strong></td><td>Each delivery needs a batch number, so you can trace and recall it</td></tr>
+        <tr><td><strong>Track expiry dates</strong></td><td>Each batch needs an expiry date, and stops selling when it passes</td></tr>
+        <tr><td><strong>Shelf life (days)</strong></td><td>Pre-fills the expiry date when receiving: receiving date + shelf life. Each batch keeps its own expiry.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Turning tracking on for a product that already has stock keeps that stock in its opening batch, shown as <strong>Expiry not set</strong>, with <strong>Set expiry</strong> to fill it in. Turning it off keeps the batches; new deliveries just stop asking.</p>
+
+    <h3 id="expiry-settings">Expiry settings</h3>
+
+    <p>Set in <strong>Settings → Purchases &amp; stock settings</strong> &mdash; see <a href="../admin/purchase-settings.html">Purchase Settings</a>.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Near-expiry window (days)</strong></td><td>7</td><td>Stock expiring within this many days shows as <strong>Expiring soon</strong></td></tr>
+        <tr><td><strong>Stop selling before expiry (days)</strong></td><td>0</td><td>Stock stops being sold this many days before its expiry. <code>0</code> sells until the expiry date.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>A job checks every hour and expires batches as each branch's country reaches its new day. It runs with your <a href="../admin/cron-jobs.html">cron job</a>, like every scheduled task.</p>
+
+    <h3 id="batch-recall">Batch recall</h3>
+
+    <p>The recall view lists the batch, every copy of it moved to another branch, and every batch of the product with the same batch number &mdash; then <strong>Who bought it</strong>: each online order and POS bill that took units from them, with date, channel, customer, phone, branch, quantity and units returned.</p>
+
+    <img src="../images/panel/stock-recall.png" alt="Batch recall">
+
+    <p><strong>Hold batch</strong> takes them all off sale in one go. Export the list to contact the customers. Nothing is sent to customers automatically.</p>
+
+    <h2 id="history">History</h2>
+
+    <p>Every stock movement, newest first.</p>
+
+    <img src="../images/panel/stock-history.png" alt="The History tab">
+
+    <p>Each row shows the date, product, branch, movement (received from supplier, sold online, sold at POS, returned, sent to another branch, counted, written off…), the quantity (+ or −), the reference (order, transfer, receipt or document number, as a link), the reason, who did it and the unit cost. Filter by order or document number, branch, movement, reason and date.</p>
+
+    <h2 id="alerts">Alerts</h2>
+
+    <p>Everything that needs someone to act.</p>
+
+    <img src="../images/panel/stock-alerts.png" alt="The Alerts tab">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Alert</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Out of Stock</strong></td><td><strong>Restock</strong> opens the adjust window</td></tr>
+        <tr><td><strong>Low Stock</strong></td><td>At or below its min alert. <strong>Reorder</strong> opens <a href="../admin/reorder.html">Reorder</a>; <strong>Restock</strong> adjusts it.</td></tr>
+        <tr><td><strong>Expiring soon</strong></td><td>Within the near-expiry window. Sell it first, hold it, or write it off when it expires.</td></tr>
+        <tr><td><strong>Waiting for stock</strong></td><td>Units sold when no batch had them. The next delivery settles them; check the shelf if it was a miscount.</td></tr>
+        <tr><td><strong>Sold without a stock record</strong></td><td>Units left the shelf without a stock record; check the count</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The order page also flags a line that was sold while waiting for stock, so staff can check what was handed over.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Stock Management</strong></td><td>The Stock Management page, adjust, scan and write off</td></tr>
+        <tr><td><strong>Manage batches (hold, edit, recall)</strong></td><td>Hold, release and edit batches, and the recall view</td></tr>
+        <tr><td><strong>See purchase cost and stock value</strong></td><td>Unit cost, stock value and the cost tiles, here and everywhere else, exports included</td></tr>
+        <tr><td><strong>Stock reports</strong></td><td>Stock valuation, expiry and movement reports &mdash; see <a href="../admin/reports.html">Reports</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>When you update from an older version, every role that could already see costs (product edit, inventory, sales or product reports) was given <strong>See purchase cost and stock value</strong>, so nobody lost what they saw before. Branch logins see and change only their own branch.</p>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Adjust</strong> is missing on a row</td><td>The row has unlimited stock. Turn that off on the product's branch step first.</td></tr>
+        <tr><td><strong>This product needs a batch number</strong> / <strong>an expiry date</strong></td><td>The product tracks batches or expiry. Fill them in, or turn tracking off on the product.</td></tr>
+        <tr><td><strong>The made-on date must be before the expiry date</strong></td><td>Check the two dates</td></tr>
+        <tr><td><strong>Only N of M units were there to remove</strong></td><td>The batch or row had fewer units than you asked to remove; the rest was not removed</td></tr>
+        <tr><td>Expired stock still shows on the shelf</td><td>It stays until you <strong>Write off</strong> or return it to the supplier. It is not sold meanwhile.</td></tr>
+        <tr><td>A batch did not expire at midnight</td><td>The expiry job runs hourly with the cron job. Check <a href="../admin/cron-jobs.html">Cron Jobs</a> is running.</td></tr>
+        <tr><td>Cost columns are missing</td><td>Your role lacks <strong>See purchase cost and stock value</strong></td></tr>
+        <tr><td>A bulk action left rows out</td><td>Unlimited rows are skipped; batch-tracked rows need <strong>Adjust</strong> per row; <strong>Create purchase orders</strong> leaves out rows with no preferred supplier</td></tr>
+        <tr><td><strong>Nothing to save</strong></td><td>No row has a quantity yet</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="checklist">Checklist</h2>
+
+    <ul class="contains-task-list">
+      <li class="task-item"><input type="checkbox" disabled> Batches and expiry switched on for products with lot numbers or use-by dates</li>
+      <li class="task-item"><input type="checkbox" disabled> Shelf life set on those products</li>
+      <li class="task-item"><input type="checkbox" disabled> Near-expiry window and stop-selling days set in Purchases &amp; stock settings</li>
+      <li class="task-item"><input type="checkbox" disabled> Opening stock of tracked products given its expiry (<strong>Set expiry</strong>)</li>
+      <li class="task-item"><input type="checkbox" disabled> Shelf locations, min alerts and reorder quantities filled in</li>
+      <li class="task-item"><input type="checkbox" disabled> Preferred suppliers set, for Reorder</li>
+      <li class="task-item"><input type="checkbox" disabled> Cost permission given only to roles that should see purchase costs</li>
+      <li class="task-item"><input type="checkbox" disabled> Cron job running, so batches expire on time</li>
+    </ul>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/stock-management.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

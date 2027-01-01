@@ -63,6 +63,8 @@
         <tr><td><code>order_item_delivery_estimate_customer</code></td><td>Customer — the promised delivery date changed</td></tr>
         <tr><td><code>order_status_ready_for_pickup_customer</code></td><td>Customer — a <a href="../admin/self-pickup.html">self pickup</a> order is waiting at the branch</td></tr>
         <tr><td><code>payment_failed_customer</code></td><td>Customer — payment failed</td></tr>
+        <tr><td><code>bank_transfer_submitted_admin</code></td><td>Admin — a customer uploaded <a href="../admin/payment-gateway.html#bank-transfer">bank transfer</a> proof to check</td></tr>
+        <tr><td><code>bank_transfer_rejected_customer</code></td><td>Customer — their bank transfer was rejected, with the reason</td></tr>
       </tbody>
     </table>
     </div>
@@ -153,6 +155,26 @@
       </tbody>
     </table>
     </div>
+
+    <h3 id="purchases-and-stock">Purchases and stock</h3>
+
+    <p>Admin only, email and push.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>Audience</th></tr></thead>
+      <tbody>
+        <tr><td><code>purchase_bills_due_admin</code></td><td>Admin &mdash; daily list of supplier bills due soon and overdue. See <a href="../admin/purchase-bills-payments.html#reminders">Bills and Supplier Payments</a>.</td></tr>
+        <tr><td><code>stock_expiry_digest_admin</code></td><td>Admin &mdash; daily list of batches expired today and expiring soon, per branch</td></tr>
+        <tr><td><code>stock_transfer_incoming_admin</code></td><td>Admin &mdash; a <a href="../admin/stock-transfers.html">stock transfer</a> is on its way to their branch</td></tr>
+        <tr><td><code>recurring_expense_created_admin</code></td><td>Admin &mdash; a <a href="../admin/expenses.html#recurring-expenses">recurring expense</a> was created and is due</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The two daily lists go out at 08:00 in each country, once a day.</p>
+
+    <p>The <a href="../admin/pos.html">POS</a> plugin adds three customer messages: <strong>POS purchase</strong>, <strong>POS return</strong> and <strong>POS bill cancelled</strong>.</p>
 
     <h3 id="chat">Chat</h3>
 

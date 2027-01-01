@@ -6,27 +6,26 @@ sidebar_position: 21
 
 # Payment Gateways
 
-Configured **per country**, on the [country](/docs/admin/countries) record — not on a global settings page.
+Configured **per country**. Open **Settings → Payment Gateways**, pick the country at the top, and turn on the methods its customers can use. The same gateways are also on the [country](/docs/admin/countries) form, step 2.
 
 :::danger This is the thing people get wrong
-There is no single "Payment Gateways" settings screen. Every gateway's credentials and its on/off switch live on the **country** it applies to.
+Every gateway's credentials and its on/off switch belong to **one country**. Setting up Stripe for India does nothing for customers in the UAE.
 
-If a gateway "is configured but customers cannot see it", you are almost certainly looking at the wrong place — open **Countries → edit the country → Payment Gateways**.
+If a gateway "is configured but customers cannot see it", check the customer's country: choose it in **Select country** on **Settings → Payment Gateways** and see whether the gateway is on there.
 :::
 
-![Payment gateway configuration on a country](/images/panel/payment-gateway-page.png)
+![Settings → Payment Gateways](/images/panel/payment-gateway-settings.png)
 
 ## Why per country
 
 Different regions need different processors. A branch selling in India and the UAE cannot use one gateway for both — Razorpay settles in INR, PayTabs serves the Gulf. Attaching gateways to countries lets each region use what actually works there, in the right currency.
-
-The **Payment Method Settings** master switch on the country turns online payment on or off for that country as a whole.
 
 ## Supported gateways
 
 | Gateway | Credentials needed |
 | --- | --- |
 | **Cash on Delivery** | None — just enable it |
+| **Bank transfer** | None — your bank details as text |
 | **Razorpay** | Key, Secret Key |
 | **Stripe** | Publishable Key, Secret Key, Webhook Secret, Currency Code, Mode |
 | **PayPal** | Client ID, Client Secret, Webhook ID, Currency Code, Mode |
@@ -39,7 +38,7 @@ The **Payment Method Settings** master switch on the country turns online paymen
 Installation enables **Cash on Delivery** only. Everything else starts disabled and blank.
 
 :::info Plugins add more gateways to this same step
-A payment [plugin](/docs/admin/plugins) — [PayU India](/docs/admin/payu-addon), for instance — adds its own card to a country's Payment Gateways step, with its own switch and credential fields. It is configured here, per country, not on the plugin's own page.
+A payment [plugin](/docs/admin/plugins) — [PayU India](/docs/admin/payu-addon), for instance — adds its own card to this page and to a country's Payment Gateways step, with its own switch and credential fields. It is configured here, per country, not on the plugin's own page.
 :::
 
 ## Getting the credentials for each gateway
@@ -189,14 +188,35 @@ Register the callback URL under **Developers → Webhooks**.
 
 ## Where to enter them
 
-Credentials are stored **per country**, not globally:
+Credentials are stored **per country**, not globally. There are two places to enter them, and both save to the same country.
+
+### Settings → Payment Gateways
+
+The quickest way when you only need to change payments.
+
+1. Open **Settings → Payment Gateways** (in the **General** group).
+2. Choose the country in **Select country**. The default country opens first.
+3. Turn on the gateway and fill its fields.
+4. Click **Update**.
+
+This page changes the gateways and nothing else on the country. The **currency** is not here: click **Edit Country** to open the full country form. Picking another country with unsaved changes asks whether to save them first.
+
+Secret keys come back masked after saving. Leave a masked field as it is to keep the stored key; type a new value only to replace it.
+
+### On the country form
 
 1. Open **Countries** and edit the country you sell in.
 2. Go to step 2 of the wizard, **Payment Gateways**.
 3. Turn on the gateway and fill its fields.
 4. Save.
 
-The **Payment Method Settings** master switch on the same step enables online payment for that country as a whole.
+Use this when you are setting up a new country, or changing its currency together with its gateways.
+
+:::info Who can open it
+The page needs the **update country** permission, the same as editing a country. A role without it does not see the card on the Settings page.
+:::
+
+On either page, at least one payment method must stay on, and **Bank Transfer** cannot be saved with empty bank details.
 
 Repeat for every country you sell in. A gateway configured on India is not offered to customers in the UAE.
 
@@ -272,6 +292,29 @@ COD needs no credentials. Its **mode** setting controls where it is offered.
 COD carries real cost — failed deliveries, cash handling, reconciliation. If you offer it, pair it with a delivery OTP (see [App Settings](/docs/admin/app-settings#otp-generation)) so handovers are provable.
 :::
 
+## Bank transfer
+
+For customers who pay straight into your bank account. There is no gateway: the customer pays you themselves and uploads proof, and someone on your team checks the bank and accepts or rejects it.
+
+![Bank transfer card](/images/panel/payment-bank-transfer.png)
+
+In **Settings → Payment Gateways** (or the country's **Payment Gateways** step), turn on **Bank Transfer** and fill in **Bank details and instructions** — account name, number, bank code, and anything the customer should write as the reference. The text is shown in the app and on the website exactly as written (one text for every language). Bank transfer cannot be switched on with empty details.
+
+### How a bank transfer order works
+
+1. The customer picks **Bank transfer** and places the order. It waits as **Payment Pending**, so the total and the stock are held.
+2. The app shows the bank details, the exact amount and the order number. The customer pays and uploads proof — JPG, PNG, WEBP or PDF, up to 5 MB — right away or later from the order page.
+3. Admins are notified that a proof is waiting. The order page shows the **Payment proof**.
+4. Check your bank account, then **Accept payment** (the order becomes **Received** and goes on as normal) or **Reject payment** with a reason (the order is cancelled, the stock freed, and the customer sees the reason).
+
+If no proof arrives in time, the order is cancelled by **Cancel unpaid orders after (minutes)** in [Cart Settings](/docs/admin/cart-settings), the same limit as other unpaid online orders.
+
+:::danger SnapBuy cannot see your bank
+Accepting, rejecting, cancelling or refunding a bank transfer order always warns you to check your bank account first. Accept only when the money is really there. If you reject or cancel after the money arrived, send it back to the customer yourself; refunds from SnapBuy go to the customer's wallet.
+:::
+
+Bank transfer is for online orders only: not at the [POS](/docs/admin/pos) counter, not for wallet top-ups, and not together with wallet balance. Accepting and rejecting need the order update permission; a branch login can do it only for an order wholly of its branch.
+
 ## Refunds
 
 Refunds are issued from the order and flow back through the original gateway, or to the customer's [wallet](/docs/admin/wallet-withdrawals) depending on how the refund is processed.
@@ -314,7 +357,7 @@ Anyone with access to this screen can read your live gateway credentials.
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Gateway not visible to customers | Not enabled on the customer's country | Enable it on that country |
-| No online payment options at all | Payment Method Settings master switch off | Turn it on for that country |
+| No online payment options at all | Every online gateway is off for the customer's country | Turn one on in **Settings → Payment Gateways** for that country |
 | Every payment declined | Test keys in live mode, or account not activated | Check mode and keys; confirm KYC with the provider |
 | Money taken, order unpaid | Webhook not registered or unreachable | Register the URL; confirm HTTPS access |
 | Stripe webhook rejected | Missing or wrong webhook secret | Copy `whsec_…` from the Stripe dashboard |

@@ -166,6 +166,28 @@ A row filtered down to "Top selling phones under ₹30,000" should not open a Vi
 "Top Selling, only Electronics" and "Top Selling, everything except Electronics" give you a featured row and a general row without a single manual pick, and both stay fresh on their own.
 :::
 
+## Product section style and card design
+
+Every product section has a **Style** — how the products are arranged inside its layout — and a **Card design**.
+
+![Product section style and card design](/images/panel/home-builder-product-style.png)
+
+| Layout | Styles |
+| --- | --- |
+| **Horizontal** | **Classic**, **Featured**, **Cards on banner** (cards rise over a banner), **Banner first** (a banner tile, then the cards) |
+| **Grid** | **Classic**, **Banner + grid** |
+| **List** | **Simple**, **Numbered**, **Swipe columns**, **Panel** |
+
+| Setting | What it does |
+| --- | --- |
+| **Rows** | Rows of cards that scroll sideways together |
+| **Banner** | For banner styles: image or colour with optional title and subtitle, and a link. **Cards over banner** sets how far the cards rise, per platform; **Banner movement** scrolls the banner away with the cards or keeps it still. |
+| **Show a View all tile** | The last cell opens the full list instead of a product |
+| **Rows per column** / **Column width** | For swipe columns |
+| **Card design** | Which [Product Card Builder](/docs/admin/card-builder) design the cards use. **Change** picks another; empty uses the default. **Manage designs** opens the Card Builder. |
+
+The same settings appear in the [Page Builder](/docs/admin/page-builder) and [Category Builder](/docs/admin/category-builder).
+
 ## Search suggestions
 
 The hints that rotate inside the app's search bar are set per layout, under **Search Suggestions**.

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stock Transfers — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Stock Transfers</h1>
+
+    <p>Menu path: <strong>Catalog → Stock transfers</strong> (also from <strong>Stock Management → Stock transfers</strong>)</p>
+
+    <p>Moves stock from one branch to another &mdash; a warehouse topping up a store, or a store sending back what it cannot sell. The stock leaves one branch when the transfer is sent and arrives at the other when it is received, batch by batch, with its batch number, expiry date and cost.</p>
+
+    <img src="../images/panel/stock-transfers.png" alt="Stock transfers">
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Same country only</p>
+      <p>Both branches must be in the same country. Branches in different countries use different currencies and tax, so stock cannot move between them.</p>
+    </div>
+
+    <h2 id="the-list">The list</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Transfer no.</strong></td><td><code>TRF-MUM-2627-0001</code>: prefix, the sending branch's document code, the financial year and a number. A draft shows as <strong>Draft #id</strong> until it is sent.</td></tr>
+        <tr><td><strong>From</strong> / <strong>To</strong></td><td>The two branches</td></tr>
+        <tr><td><strong>Status</strong></td><td><strong>Draft</strong>, <strong>Sent</strong>, <strong>Received</strong> or <strong>Cancelled</strong></td></tr>
+        <tr><td><strong>Products</strong></td><td>How many lines</td></tr>
+        <tr><td><strong>Sent / received</strong></td><td>Units sent and units that arrived. Red when some were lost on the way.</td></tr>
+        <tr><td><strong>Sent on</strong> / <strong>Value</strong></td><td>When it left, and its value at cost</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Filter by status, sending and receiving branch, and date. <strong>N to receive</strong> at the top lists the transfers waiting at your branches. Branch logins see their own branch's transfers, incoming and outgoing.</p>
+
+    <h2 id="sending-a-transfer">Sending a transfer</h2>
+
+    <ol>
+      <li><strong>New transfer</strong>, choose <strong>From</strong> and <strong>To</strong>.</li>
+      <li>Search or scan the products. Each line shows what is <strong>Available at source</strong>.</li>
+      <li>Type the quantity. For batch-tracked products, <strong>Batches</strong> shows which batches go &mdash; earliest expiry first unless you <strong>Choose batches</strong> yourself. The chosen batches must add up to the quantity.</li>
+      <li>Add a <strong>Note</strong> if you like, then <strong>Save Draft</strong> to finish later, or <strong>Send transfer</strong>.</li>
+    </ol>
+
+    <p>Sending takes the stock out of the source branch at once. The receiving branch's admins are notified that a transfer is on its way. A <strong>PDF</strong> transfer note can go with the goods.</p>
+
+    <p>Products with unlimited stock cannot be transferred.</p>
+
+    <h2 id="receiving-a-transfer">Receiving a transfer</h2>
+
+    <p>Open the transfer at the receiving branch.</p>
+
+    <img src="../images/panel/stock-transfer-view.png" alt="Receiving a transfer">
+
+    <p>Under <strong>Receive transfer</strong>, type what arrived from each batch. Anything less than sent is recorded as <strong>Lost in transit</strong>, at cost; a <strong>Receive note</strong> saying what happened is then required. <strong>Receive transfer</strong> puts the units on the shelf at the receiving branch as new batches with the same batch number, dates and cost.</p>
+
+    <h2 id="cancelling">Cancelling</h2>
+
+    <p>A sent transfer can be cancelled until it is received; the units go back into their batches at the sending branch. A draft can simply be deleted. A received transfer cannot be changed &mdash; send another transfer back if needed.</p>
+
+    <p>Every transfer keeps a <strong>History</strong> of who created, sent, received or cancelled it.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Create and send stock transfers</strong></td><td>Draft and send</td></tr>
+        <tr><td><strong>Receive stock transfers</strong></td><td>Receive at the destination</td></tr>
+        <tr><td><strong>Cancel stock transfers</strong></td><td>Cancel a sent transfer</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Any one of the three opens the list.</p>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>No other active branch in this country to send to</strong></td><td>Add or activate the second branch in the same country</td></tr>
+        <tr><td><strong>More than available</strong></td><td>The source has fewer units than the quantity. Lower it, or receive stock first.</td></tr>
+        <tr><td><strong>The chosen batches of … must add up to its quantity</strong></td><td>Adjust the batch quantities or use <strong>Use earliest expiry first</strong></td></tr>
+        <tr><td><strong>No batch can be sent right now</strong></td><td>Every batch of that item is expired or on hold</td></tr>
+        <tr><td><strong>Some units did not arrive: say what happened</strong></td><td>Fill in the receive note</td></tr>
+        <tr><td>The branch cannot be changed</td><td>Remove the products first; the branch is locked while lines are on the transfer</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/stock-transfers.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

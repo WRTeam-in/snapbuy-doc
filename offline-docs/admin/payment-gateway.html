@@ -24,21 +24,19 @@
   <main class="content">
     <h1>Payment Gateways</h1>
 
-    <p>Configured <strong>per country</strong>, on the <a href="../admin/countries.html">country</a> record — not on a global settings page.</p>
+    <p>Configured <strong>per country</strong>. Open <strong>Settings → Payment Gateways</strong>, pick the country at the top, and turn on the methods its customers can use. The same gateways are also on the <a href="../admin/countries.html">country</a> form, step 2.</p>
 
     <div class="admonition admonition--danger">
       <p class="admonition__title">This is the thing people get wrong</p>
-      <p>There is no single "Payment Gateways" settings screen. Every gateway's credentials and its on/off switch live on the <strong>country</strong> it applies to.</p>
-      <p>If a gateway "is configured but customers cannot see it", you are almost certainly looking at the wrong place — open <strong>Countries → edit the country → Payment Gateways</strong>.</p>
+      <p>Every gateway's credentials and its on/off switch belong to <strong>one country</strong>. Setting up Stripe for India does nothing for customers in the UAE.</p>
+      <p>If a gateway "is configured but customers cannot see it", check the customer's country: choose it in <strong>Select country</strong> on <strong>Settings → Payment Gateways</strong> and see whether the gateway is on there.</p>
     </div>
 
-    <img src="../images/panel/payment-gateway-page.png" alt="Payment gateway configuration on a country">
+    <img src="../images/panel/payment-gateway-settings.png" alt="Settings → Payment Gateways">
 
     <h2 id="why-per-country">Why per country</h2>
 
     <p>Different regions need different processors. A branch selling in India and the UAE cannot use one gateway for both — Razorpay settles in INR, PayTabs serves the Gulf. Attaching gateways to countries lets each region use what actually works there, in the right currency.</p>
-
-    <p>The <strong>Payment Method Settings</strong> master switch on the country turns online payment on or off for that country as a whole.</p>
 
     <h2 id="supported-gateways">Supported gateways</h2>
 
@@ -47,6 +45,7 @@
       <thead><tr><th>Gateway</th><th>Credentials needed</th></tr></thead>
       <tbody>
         <tr><td><strong>Cash on Delivery</strong></td><td>None — just enable it</td></tr>
+        <tr><td><strong>Bank transfer</strong></td><td>None — your bank details as text</td></tr>
         <tr><td><strong>Razorpay</strong></td><td>Key, Secret Key</td></tr>
         <tr><td><strong>Stripe</strong></td><td>Publishable Key, Secret Key, Webhook Secret, Currency Code, Mode</td></tr>
         <tr><td><strong>PayPal</strong></td><td>Client ID, Client Secret, Webhook ID, Currency Code, Mode</td></tr>
@@ -63,7 +62,7 @@
 
     <div class="admonition admonition--info">
       <p class="admonition__title">Plugins add more gateways to this same step</p>
-      <p>A payment <a href="../admin/plugins.html">plugin</a> — <a href="../admin/payu-addon.html">PayU India</a>, for instance — adds its own card to a country's Payment Gateways step, with its own switch and credential fields. It is configured here, per country, not on the plugin's own page.</p>
+      <p>A payment <a href="../admin/plugins.html">plugin</a> — <a href="../admin/payu-addon.html">PayU India</a>, for instance — adds its own card to this page and to a country's Payment Gateways step, with its own switch and credential fields. It is configured here, per country, not on the plugin's own page.</p>
     </div>
 
     <h2 id="getting-the-credentials-for-each-gateway">Getting the credentials for each gateway</h2>
@@ -276,7 +275,24 @@
 
     <h2 id="where-to-enter-them">Where to enter them</h2>
 
-    <p>Credentials are stored <strong>per country</strong>, not globally:</p>
+    <p>Credentials are stored <strong>per country</strong>, not globally. There are two places to enter them, and both save to the same country.</p>
+
+    <h3 id="settings--payment-gateways">Settings → Payment Gateways</h3>
+
+    <p>The quickest way when you only need to change payments.</p>
+
+    <ol>
+      <li>Open <strong>Settings → Payment Gateways</strong> (in the <strong>General</strong> group).</li>
+      <li>Choose the country in <strong>Select country</strong>. The default country opens first.</li>
+      <li>Turn on the gateway and fill its fields.</li>
+      <li>Click <strong>Update</strong>.</li>
+    </ol>
+
+    <p>This page changes the gateways and nothing else on the country. The <strong>currency</strong> is not here: click <strong>Edit Country</strong> to open the full country form. Picking another country with unsaved changes asks whether to save them first.</p>
+
+    <p>Secret keys come back masked after saving. Leave a masked field as it is to keep the stored key; type a new value only to replace it.</p>
+
+    <h3 id="on-the-country-form">On the country form</h3>
 
     <ol>
       <li>Open <strong>Countries</strong> and edit the country you sell in.</li>
@@ -285,7 +301,14 @@
       <li>Save.</li>
     </ol>
 
-    <p>The <strong>Payment Method Settings</strong> master switch on the same step enables online payment for that country as a whole.</p>
+    <p>Use this when you are setting up a new country, or changing its currency together with its gateways.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Who can open it</p>
+      <p>The page needs the <strong>update country</strong> permission, the same as editing a country. A role without it does not see the card on the Settings page.</p>
+    </div>
+
+    <p>On either page, at least one payment method must stay on, and <strong>Bank Transfer</strong> cannot be saved with empty bank details.</p>
 
     <p>Repeat for every country you sell in. A gateway configured on India is not offered to customers in the UAE.</p>
 
@@ -372,6 +395,32 @@
       <p>COD carries real cost — failed deliveries, cash handling, reconciliation. If you offer it, pair it with a delivery OTP (see <a href="../admin/app-settings.html#otp-generation">App Settings</a>) so handovers are provable.</p>
     </div>
 
+    <h2 id="bank-transfer">Bank transfer</h2>
+
+    <p>For customers who pay straight into your bank account. There is no gateway: the customer pays you themselves and uploads proof, and someone on your team checks the bank and accepts or rejects it.</p>
+
+    <img src="../images/panel/payment-bank-transfer.png" alt="Bank transfer card">
+
+    <p>In <strong>Settings → Payment Gateways</strong> (or the country&rsquo;s <strong>Payment Gateways</strong> step), turn on <strong>Bank Transfer</strong> and fill in <strong>Bank details and instructions</strong> &mdash; account name, number, bank code, and anything the customer should write as the reference. The text is shown in the app and on the website exactly as written (one text for every language). Bank transfer cannot be switched on with empty details.</p>
+
+    <h3 id="how-a-bank-transfer-order-works">How a bank transfer order works</h3>
+
+    <ol>
+      <li>The customer picks <strong>Bank transfer</strong> and places the order. It waits as <strong>Payment Pending</strong>, so the total and the stock are held.</li>
+      <li>The app shows the bank details, the exact amount and the order number. The customer pays and uploads proof &mdash; JPG, PNG, WEBP or PDF, up to 5 MB &mdash; right away or later from the order page.</li>
+      <li>Admins are notified that a proof is waiting. The order page shows the <strong>Payment proof</strong>.</li>
+      <li>Check your bank account, then <strong>Accept payment</strong> (the order becomes <strong>Received</strong> and goes on as normal) or <strong>Reject payment</strong> with a reason (the order is cancelled, the stock freed, and the customer sees the reason).</li>
+    </ol>
+
+    <p>If no proof arrives in time, the order is cancelled by <strong>Cancel unpaid orders after (minutes)</strong> in <a href="../admin/cart-settings.html">Cart Settings</a>, the same limit as other unpaid online orders.</p>
+
+    <div class="admonition admonition--danger">
+      <p class="admonition__title">SnapBuy cannot see your bank</p>
+      <p>Accepting, rejecting, cancelling or refunding a bank transfer order always warns you to check your bank account first. Accept only when the money is really there. If you reject or cancel after the money arrived, send it back to the customer yourself; refunds from SnapBuy go to the customer&rsquo;s wallet.</p>
+    </div>
+
+    <p>Bank transfer is for online orders only: not at the <a href="../admin/pos.html">POS</a> counter, not for wallet top-ups, and not together with wallet balance. Accepting and rejecting need the order update permission; a branch login can do it only for an order wholly of its branch.</p>
+
     <h2 id="refunds">Refunds</h2>
 
     <p>Refunds are issued from the order and flow back through the original gateway, or to the customer's <a href="../admin/wallet-withdrawals.html">wallet</a> depending on how the refund is processed.</p>
@@ -426,7 +475,7 @@
       <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>
         <tr><td>Gateway not visible to customers</td><td>Not enabled on the customer's country</td><td>Enable it on that country</td></tr>
-        <tr><td>No online payment options at all</td><td>Payment Method Settings master switch off</td><td>Turn it on for that country</td></tr>
+        <tr><td>No online payment options at all</td><td>Every online gateway is off for the customer's country</td><td>Turn one on in <strong>Settings → Payment Gateways</strong> for that country</td></tr>
         <tr><td>Every payment declined</td><td>Test keys in live mode, or account not activated</td><td>Check mode and keys; confirm KYC with the provider</td></tr>
         <tr><td>Money taken, order unpaid</td><td>Webhook not registered or unreachable</td><td>Register the URL; confirm HTTPS access</td></tr>
         <tr><td>Stripe webhook rejected</td><td>Missing or wrong webhook secret</td><td>Copy <code>whsec_…</code> from the Stripe dashboard</td></tr>

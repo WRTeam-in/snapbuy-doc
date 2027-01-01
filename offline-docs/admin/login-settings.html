@@ -68,7 +68,7 @@
       <thead><tr><th>Option</th><th>Sends OTP via</th></tr></thead>
       <tbody>
         <tr><td><strong>Firebase Authentication</strong></td><td>Google Firebase</td></tr>
-        <tr><td><strong>Custom SMS Gateway (OTP based)</strong></td><td>Your own SMS provider — Twilio or 2Factor</td></tr>
+        <tr><td><strong>Custom SMS Gateway (OTP based)</strong></td><td>Your own SMS provider — Twilio, MSG91, Fast2SMS or 2Factor</td></tr>
       </tbody>
     </table>
     </div>
@@ -85,7 +85,7 @@
     <table>
       <thead><tr><th></th><th>Firebase</th><th>Custom SMS gateway</th></tr></thead>
       <tbody>
-        <tr><td>Setup</td><td>Already done if you followed <a href="../admin/firebase-settings.html">Firebase Settings</a></td><td>Twilio or 2Factor account needed</td></tr>
+        <tr><td>Setup</td><td>Already done if you followed <a href="../admin/firebase-settings.html">Firebase Settings</a></td><td>A Twilio, MSG91, Fast2SMS or 2Factor account</td></tr>
         <tr><td>Cost</td><td>Free allowance, then per-verification on the Blaze plan</td><td>Per-SMS at your provider's rate</td></tr>
         <tr><td>Sender ID</td><td>Google's</td><td>Your own branded sender</td></tr>
         <tr><td>Delivery in India</td><td>Sometimes unreliable</td><td>Usually better with a local provider</td></tr>
@@ -95,7 +95,7 @@
 
     <div class="admonition admonition--tip">
       <p class="admonition__title">High signup volume in India? Use a local gateway</p>
-      <p>2Factor and similar Indian providers generally deliver faster and cheaper than Firebase for Indian numbers, and let you use a branded sender ID.</p>
+      <p>MSG91, Fast2SMS, 2Factor and similar Indian providers generally deliver faster and cheaper than Firebase for Indian numbers, and let you use a branded sender ID.</p>
     </div>
 
     <h2 id="phone-authentication-mode">Phone authentication mode</h2>
@@ -157,7 +157,7 @@
 
     <h2 id="two-factor-authentication-for-the-panel">Two-factor authentication for the panel</h2>
 
-    <p><strong>Panel Login Settings</strong> protects the admin panel itself, not the shop. With it on, a correct password is no longer enough: a six-digit code is emailed to the user&rsquo;s own address, and only that code finishes the login.</p>
+    <p><strong>Panel Login Settings</strong> protects the admin panel itself, not the shop. With it on, a correct password is no longer enough: the user must also enter a six-digit code &mdash; emailed to their own address, or shown in an authenticator app on their phone.</p>
 
     <img src="../images/panel/login-panel-two-factor.png" alt="Panel two-factor settings">
 
@@ -165,13 +165,16 @@
     <table>
       <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><strong>Two-Factor Authentication (Email OTP)</strong></td><td>Master switch for panel logins</td></tr>
+        <tr><td><strong>Two-Factor Authentication</strong></td><td>Master switch for panel logins</td></tr>
+        <tr><td><strong>Verification method</strong></td><td><strong>Email code</strong> (default): a code is emailed at every login. <strong>Authenticator app</strong>: Google Authenticator, Microsoft Authenticator or a similar app. Each user sets it up at their next login, after an emailed code.</td></tr>
         <tr><td><em>(who can change this)</em></td><td>The panel-login block is <strong>super admin only</strong>. Other roles see it, with a note saying so, but cannot change it.</td></tr>
-        <tr><td><strong>Also apply to store panel users</strong></td><td>On by default. Turn it off to require the code from admins only, leaving branch users on a one-step login.</td></tr>
+        <tr><td><strong>Also apply to branch panel users</strong></td><td>On by default. Turn it off to require the code from admins only, leaving branch users on a one-step login.</td></tr>
         <tr><td><strong>Code validity (minutes)</strong></td><td>How long an emailed code stays usable. Between <code>1</code> and <code>60</code>; <code>10</code> when left empty.</td></tr>
       </tbody>
     </table>
     </div>
+
+    <p>Switching the method back to <strong>Email code</strong> keeps users&rsquo; authenticator apps stored but unused, so switching again later does not ask them to set it up again.</p>
 
     <div class="admonition admonition--warning">
       <p class="admonition__title">Delivery boys are always exempt</p>
@@ -180,12 +183,45 @@
 
     <h3 id="what-the-user-sees">What the user sees</h3>
 
+    <p>With <strong>Email code</strong>:</p>
+
     <ol>
       <li>Email and password as usual.</li>
       <li>The panel asks for a <strong>6-digit code</strong> instead of signing them in.</li>
       <li>The code arrives by email from your SMTP server, worded by the <code>two_factor_code_admin</code> template.</li>
       <li>Typing it correctly completes the login and issues the session.</li>
     </ol>
+
+    <p>With <strong>Authenticator app</strong>, the first login sets it up:</p>
+
+    <ol>
+      <li>Email and password, then the <strong>emailed code</strong> &mdash; this proves the account before anything else.</li>
+      <li><strong>Set up your authenticator app</strong>: scan the QR code with the app (or type the key), then enter the 6-digit code it shows.</li>
+      <li><strong>Save your backup codes</strong>: 8 one-time codes, shown once. Each signs in once if the phone is lost. Tick <strong>I have saved my backup codes</strong> and continue.</li>
+    </ol>
+
+    <p>Every later login asks for the code from the app. <strong>Use a backup code</strong> signs in with one of the backup codes instead. App codes are single use and allow 30 seconds of clock difference either way.</p>
+
+    <h3 id="managing-authenticator-apps">Managing authenticator apps</h3>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Where</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Account Settings</strong> (own account)</td><td><strong>Replace authenticator app</strong> (password plus a code from the new app), and <strong>New backup codes</strong> (the old ones stop working). Shows how many backup codes are left.</td></tr>
+        <tr><td><strong>System Users</strong></td><td>A super admin can <strong>Reset authenticator app</strong> for any user; they set it up again at their next login, after an emailed code</td></tr>
+        <tr><td><strong>Branches → Edit Branch</strong></td><td>Reset the branch owner&rsquo;s authenticator app</td></tr>
+        <tr><td><strong>Branch panel → Branch Users</strong></td><td>A branch owner resets their own branch users</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Locked-out super admin</p>
+      <p>If the super admin loses both the phone and the backup codes, run this on the server:</p>
+      <pre><code>php artisan panel:reset-authenticator admin@example.com</code></pre>
+      <p>The account then sets up the app again at its next login, after an emailed code.</p>
+    </div>
 
     <h3 id="limits-built-into-the-challenge">Limits built into the challenge</h3>
 
@@ -281,6 +317,8 @@
         <tr><td>Real numbers rejected</td><td>Country min/max mobile length wrong</td><td>Fix it on the <a href="../admin/countries.html">country</a></td></tr>
         <tr><td>Customers cannot set a password</td><td>Policy too strict</td><td>Relax the requirements</td></tr>
         <tr><td>Cannot enable panel 2FA</td><td>The SMTP check failed</td><td>Fix <a href="../admin/smtp-settings.html">SMTP Mail Settings</a>, then save again</td></tr>
+        <tr><td>Authenticator codes are always refused</td><td>The phone&rsquo;s clock is wrong</td><td>Set the phone to automatic time; codes allow only 30 seconds of difference</td></tr>
+        <tr><td>A user lost their phone</td><td>&mdash;</td><td>Sign in with a backup code, or have an admin <strong>Reset authenticator app</strong></td></tr>
         <tr><td>Admin never gets the login code</td><td>Mail queued but not sent, or wrong address on the account</td><td>Check the cron is running (<a href="../admin/cron-jobs.html">Cron Jobs</a>) and the address on <strong>System Users</strong></td></tr>
         <tr><td><em>&ldquo;Resend limit reached. Please sign in again.&rdquo;</em></td><td>Three codes already emailed for this attempt</td><td>Start the login over from the password screen</td></tr>
         <tr><td><em>&ldquo;Too many incorrect codes. Please sign in again.&rdquo;</em></td><td>Five wrong codes</td><td>Start over; nothing is locked permanently</td></tr>

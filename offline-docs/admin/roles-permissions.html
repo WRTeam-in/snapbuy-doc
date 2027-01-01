@@ -75,6 +75,36 @@
       <p>Grant it only to people you would trust with your bank login. A warehouse supervisor who needs stock access does not need Settings.</p>
     </div>
 
+    <h2 id="stock-purchase-and-finance-permissions">Stock, purchase and finance permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Permissions</th><th>Page</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Stock</strong></td><td>Stock Management; Manage batches (hold, edit, recall); <strong>See purchase cost and stock value</strong></td><td><a href="../admin/stock-management.html">Stock Management</a></td></tr>
+        <tr><td><strong>Stock transfers</strong></td><td>Create and send; Receive; Cancel</td><td><a href="../admin/stock-transfers.html">Stock Transfers</a></td></tr>
+        <tr><td><strong>Stock counts</strong></td><td>Count stock; Review and post stock counts</td><td><a href="../admin/stock-counts.html">Stock Counts</a></td></tr>
+        <tr><td><strong>Suppliers</strong></td><td>View; Add; Edit; Delete</td><td><a href="../admin/suppliers.html">Suppliers</a></td></tr>
+        <tr><td><strong>Purchase orders</strong></td><td>View; Create; Edit; Close or cancel</td><td><a href="../admin/purchase-orders.html">Purchase Orders</a></td></tr>
+        <tr><td><strong>Stock receipts</strong></td><td>View; Receive stock; Cancel</td><td><a href="../admin/purchase-orders.html#receiving-stock">Purchase Orders</a></td></tr>
+        <tr><td><strong>Bills</strong></td><td>View; Create; Edit drafts; Cancel</td><td><a href="../admin/purchase-bills-payments.html">Bills and Supplier Payments</a></td></tr>
+        <tr><td><strong>Supplier payments</strong></td><td>View; Record; Cancel</td><td><a href="../admin/purchase-bills-payments.html#supplier-payments">Bills and Supplier Payments</a></td></tr>
+        <tr><td><strong>Returns and debit notes</strong></td><td>View; Create; Cancel</td><td><a href="../admin/supplier-returns.html">Returns and Debit Notes</a></td></tr>
+        <tr><td><strong>Expenses</strong></td><td>View; Add; Edit; Cancel; Manage expense categories</td><td><a href="../admin/expenses.html">Expenses</a></td></tr>
+        <tr><td><strong>Reports</strong></td><td>Purchase reports; Stock reports; Finance reports</td><td><a href="../admin/reports.html#purchase-stock-and-finance-reports">Reports</a></td></tr>
+        <tr><td><strong>Settings</strong></td><td>Purchases &amp; stock settings</td><td><a href="../admin/purchase-settings.html">Purchase Settings</a></td></tr>
+        <tr><td><strong>Card builder</strong></td><td>List; Create; Update; Delete</td><td><a href="../admin/card-builder.html">Product Card Builder</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Plugins add their own permissions when installed &mdash; the <a href="../admin/pos.html#permissions">POS</a> plugin adds ten.</p>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">Cost prices are a permission of their own</p>
+      <p><strong>See purchase cost and stock value</strong> controls purchase prices, batch costs, stock value and margins everywhere in the panel, exports included. On upgrade, every role that could already see costs kept them. Untick it for staff who should not know your buying prices.</p>
+    </div>
+
     <h2 id="creating-a-role">Creating a role</h2>
     <p><strong>Role → Add Role</strong>, name it, then tick the permissions.</p>
 

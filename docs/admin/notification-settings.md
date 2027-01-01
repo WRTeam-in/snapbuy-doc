@@ -38,6 +38,8 @@ Grouped by area. The same underlying event often exists separately per audience 
 | `order_item_delivery_estimate_customer` | Customer — the promised delivery date changed |
 | `order_status_ready_for_pickup_customer` | Customer — a [self pickup](/docs/admin/self-pickup) order is waiting at the branch |
 | `payment_failed_customer` | Customer — payment failed |
+| `bank_transfer_submitted_admin` | Admin — a customer uploaded [bank transfer](/docs/admin/payment-gateway#bank-transfer) proof to check |
+| `bank_transfer_rejected_customer` | Customer — their bank transfer was rejected, with the reason |
 
 #### Estimated delivery date
 
@@ -99,6 +101,21 @@ The template has the old date as well as the new one. "Now expected by 18 Mar, w
 | `new_blog_customer` | Customer |
 | `cart_reminder_first_customer` | Customer — see [Cart Settings](/docs/admin/cart-settings) |
 | `cart_reminder_interval_customer` | Customer |
+
+### Purchases and stock
+
+Admin only, email and push.
+
+| Event | Audience |
+| --- | --- |
+| `purchase_bills_due_admin` | Admin — daily list of supplier bills due soon and overdue. See [Bills and Supplier Payments](/docs/admin/purchase-bills-payments#reminders). |
+| `stock_expiry_digest_admin` | Admin — daily list of batches expired today and expiring soon, per branch |
+| `stock_transfer_incoming_admin` | Admin — a [stock transfer](/docs/admin/stock-transfers) is on its way to their branch |
+| `recurring_expense_created_admin` | Admin — a [recurring expense](/docs/admin/expenses#recurring-expenses) was created and is due |
+
+The two daily lists go out at 08:00 in each country, once a day.
+
+The [POS](/docs/admin/pos) plugin adds three customer messages: **POS purchase**, **POS return** and **POS bill cancelled**.
 
 ### Chat
 

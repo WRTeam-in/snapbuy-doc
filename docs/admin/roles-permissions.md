@@ -48,6 +48,30 @@ The **Settings** permission covers payment gateway credentials, SMTP passwords, 
 Grant it only to people you would trust with your bank login. A warehouse supervisor who needs stock access does not need Settings.
 :::
 
+## Stock, purchase and finance permissions
+
+| Area | Permissions | Page |
+| --- | --- | --- |
+| **Stock** | Stock Management; Manage batches (hold, edit, recall); **See purchase cost and stock value** | [Stock Management](/docs/admin/stock-management) |
+| **Stock transfers** | Create and send; Receive; Cancel | [Stock Transfers](/docs/admin/stock-transfers) |
+| **Stock counts** | Count stock; Review and post stock counts | [Stock Counts](/docs/admin/stock-counts) |
+| **Suppliers** | View; Add; Edit; Delete | [Suppliers](/docs/admin/suppliers) |
+| **Purchase orders** | View; Create; Edit; Close or cancel | [Purchase Orders](/docs/admin/purchase-orders) |
+| **Stock receipts** | View; Receive stock; Cancel | [Purchase Orders](/docs/admin/purchase-orders#receiving-stock) |
+| **Bills** | View; Create; Edit drafts; Cancel | [Bills and Supplier Payments](/docs/admin/purchase-bills-payments) |
+| **Supplier payments** | View; Record; Cancel | [Bills and Supplier Payments](/docs/admin/purchase-bills-payments#supplier-payments) |
+| **Returns and debit notes** | View; Create; Cancel | [Returns and Debit Notes](/docs/admin/supplier-returns) |
+| **Expenses** | View; Add; Edit; Cancel; Manage expense categories | [Expenses](/docs/admin/expenses) |
+| **Reports** | Purchase reports; Stock reports; Finance reports | [Reports](/docs/admin/reports#purchase-stock-and-finance-reports) |
+| **Settings** | Purchases & stock settings | [Purchase Settings](/docs/admin/purchase-settings) |
+| **Card builder** | List; Create; Update; Delete | [Product Card Builder](/docs/admin/card-builder) |
+
+Plugins add their own permissions when installed — the [POS](/docs/admin/pos#permissions) plugin adds ten.
+
+:::warning Cost prices are a permission of their own
+**See purchase cost and stock value** controls purchase prices, batch costs, stock value and margins everywhere in the panel, exports included. On upgrade, every role that could already see costs kept them. Untick it for staff who should not know your buying prices.
+:::
+
 ## Creating a role
 
 **Role → Add Role**, name it, then tick the permissions.

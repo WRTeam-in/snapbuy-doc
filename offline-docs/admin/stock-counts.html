@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stock Counts — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Stock Counts</h1>
+
+    <p>Menu path: <strong>Catalog → Stock counts</strong> (also from <strong>Stock Management → Stock counts</strong>)</p>
+
+    <p>A stock count checks what is really on the shelves and corrects the records. Count a whole branch, one category, one shelf or a handful of items &mdash; by typing or by scanning &mdash; then review the differences and post them.</p>
+
+    <img src="../images/panel/stock-counts.png" alt="Stock counts">
+
+    <p>The list shows the count number (<code>CNT-MUM-2627-0001</code> once posted), the branch, <strong>What is counted</strong>, how many lines are counted, units found and missing, the status (<strong>In progress</strong>, <strong>Posted</strong>, <strong>Cancelled</strong>) and the dates. A <strong>Blind</strong> badge marks a blind count.</p>
+
+    <h2 id="starting-a-count">Starting a count</h2>
+
+    <p><strong>New count</strong>:</p>
+
+    <img src="../images/panel/stock-count-new.png" alt="Starting a count">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Branch</strong></td><td>Where you are counting</td></tr>
+        <tr><td><strong>What to count</strong></td><td><strong>All items</strong> (every limited-stock item at the branch, inactive products included), <strong>A category</strong> (its sub-categories too), <strong>A shelf location</strong> (items whose shelf location contains the text you type), or <strong>Chosen items</strong> (search or scan them)</td></tr>
+        <tr><td><strong>Blind count</strong></td><td>Counters do not see the system quantity, so they count what they see rather than confirm a number</td></tr>
+        <tr><td><strong>Note</strong></td><td>Optional</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>Start count</strong> takes a snapshot of the system quantity for every line.</p>
+
+    <h2 id="counting">Counting</h2>
+
+    <img src="../images/panel/stock-count-sheet.png" alt="Counting">
+
+    <ul>
+      <li>Scan an item to add one to its count (<code>5*CODE</code> adds five), or type the number, or use <strong>One less</strong> / <strong>One more</strong>.</li>
+      <li>For batch-tracked items, each batch has its own line. Scanning asks which batch, and <strong>Add batch</strong> adds one you found that is not on the sheet.</li>
+      <li>Scanning an item that is not in the count asks whether to add it.</li>
+      <li>Filter by <strong>All lines</strong>, <strong>Not counted yet</strong> or <strong>Counted lines</strong>. The count saves as you go, so it can be left and picked up later.</li>
+    </ul>
+
+    <p>Beside the system quantity, a line shows units <strong>in open orders</strong> (placed but not yet handed over, so still on the shelf) and units <strong>sold with no stock on record</strong>, so you count against what should really be there.</p>
+
+    <h2 id="review-and-post">Review and post</h2>
+
+    <p><strong>Review</strong> shows the <strong>Differences</strong> &mdash; units found and missing, and their value.</p>
+
+    <p>If stock moved on a line after it was counted (a sale, a delivery or a transfer), the line shows <strong>Moved</strong>. <strong>Recount</strong> it, or <strong>Accept the count</strong> as what is on the shelf now; <strong>Accept all moved</strong> does every one. <strong>New batches since the count started</strong> lists deliveries that arrived during the count, with <strong>Add to count</strong>.</p>
+
+    <p><strong>Post count</strong> writes the differences as count gains and losses against the stock at that moment. Losses come out in selling order; gains go to the counted batch. A posted count cannot be changed.</p>
+
+    <p><strong>Cancel count</strong> posts nothing; what was counted is kept with the cancelled count.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Count stock</strong></td><td>Start a count and enter counts</td></tr>
+        <tr><td><strong>Review and post stock counts</strong></td><td>Post the differences</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Either one opens the list.</p>
+
+    <p>Give them to different people so the person who counts is not the one who posts.</p>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>No product with code … at this branch</strong></td><td>The barcode or SKU is not on any variant at this branch</td></tr>
+        <tr><td><strong>Products with unlimited stock are not counted</strong></td><td>They have no stock record to correct</td></tr>
+        <tr><td><strong>Enter the shelf location to count</strong></td><td>Type part of the shelf location for a shelf count</td></tr>
+        <tr><td><strong>Posting stopped before it finished</strong></td><td>Post again; it carries on from where it stopped</td></tr>
+        <tr><td><strong>Some lines moved less than counted</strong></td><td>Stock left those lines while posting; the summary shows how much moved on each</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/stock-counts.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

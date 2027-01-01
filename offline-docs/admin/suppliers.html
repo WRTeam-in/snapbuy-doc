@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Suppliers — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Suppliers</h1>
+
+    <p>Menu path: <strong>Purchases → Suppliers</strong></p>
+
+    <p>The people and companies you buy stock from. A supplier record holds their contact and tax details, payment terms, bank details and files, and shows everything you have ordered, received, been billed, paid and returned &mdash; with the balance you owe.</p>
+
+    <img src="../images/panel/suppliers.png" alt="Suppliers">
+
+    <p>The list shows each supplier's contact, tax number, location, payment terms, last purchase, <strong>Balance due</strong>, <strong>Overdue</strong> and opening balance. Filter by status, country and balance (owed, overdue, in credit).</p>
+
+    <h2 id="adding-a-supplier">Adding a supplier</h2>
+
+    <p><strong>Add supplier</strong>:</p>
+
+    <img src="../images/panel/supplier-form.png" alt="Adding a supplier">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Section</th><th>Fields</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supplier details</strong></td><td><strong>Name</strong> (the name your team knows them by), <strong>Legal name</strong> (as on their tax registration), contact person, phone, <strong>Email</strong> (purchase orders are emailed here), <strong>Status</strong></td></tr>
+        <tr><td><strong>Tax details</strong></td><td><strong>Country</strong>, <strong>State / Province / Region</strong> and <strong>Tax registration</strong>. The supplier's state against your branch's decides local or inter-state tax on purchases. A registered supplier needs a tax number, checked against the country's format. Leave it empty for an unregistered supplier.</td></tr>
+        <tr><td><strong>Address</strong></td><td>Address, city, postal code</td></tr>
+        <tr><td><strong>Payment and bank</strong></td><td><strong>Payment terms (days)</strong> &mdash; bills are due this many days after the invoice date, <code>0</code> means due on receipt. <strong>Bank details</strong> (account holder, account number, bank / branch code, payment ID), stored encrypted and shown only to people who handle payments.</td></tr>
+        <tr><td><strong>Opening Balance</strong></td><td>What was unpaid before you started using purchases here, and the date (<strong>As of</strong>). Negative if they owe you.</td></tr>
+        <tr><td><strong>Branches</strong></td><td><strong>All branches in</strong> the country, or <strong>Only chosen branches</strong></td></tr>
+        <tr><td><strong>Notes and files</strong></td><td>Notes, plus contracts, licences or price lists &mdash; PDF or image, up to 10 MB each</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>An <strong>Inactive</strong> supplier keeps its history but cannot get new purchase orders.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Branch suppliers</p>
+      <p>A branch that buys and pays for itself can add its own suppliers; only that branch and head office see them unless head office shares them with other branches. Other branch logins use the suppliers head office gives them. See <a href="../admin/purchase-settings.html#who-buys-and-pays">Purchase Settings</a>.</p>
+    </div>
+
+    <h2 id="the-supplier-page">The supplier page</h2>
+
+    <img src="../images/panel/supplier-view.png" alt="A supplier">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Balance</strong></td><td>What you owe now, what is due and overdue, and an ageing bar: not yet due, 1–30, 31–60, 61–90 and over 90 days late. <strong>Record payment</strong> and <strong>Apply credit</strong> start from here.</td></tr>
+        <tr><td><strong>Opening Balance</strong>, <strong>Bank details</strong>, <strong>Files</strong></td><td>Bank details are masked until you press <strong>Show</strong></td></tr>
+        <tr><td>Tabs</td><td><strong>Purchase orders</strong>, <strong>Stock receipts</strong>, <strong>Bills</strong>, <strong>Payments</strong>, <strong>Returns &amp; debit notes</strong>, <strong>Statement</strong> and <strong>Products bought</strong> (total received, last received date, last cost)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The <strong>Statement</strong> lists every bill, payment, return and refund for a period with a running balance, from the balance brought forward to the closing balance. When branches pay for themselves, pick the paying party to see its own statement.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>View suppliers</strong></td><td>The list and supplier pages</td></tr>
+        <tr><td><strong>Add suppliers</strong> / <strong>Edit suppliers</strong> / <strong>Delete suppliers</strong></td><td>Changing them. A supplier used on purchase orders or receipts cannot be deleted; set it inactive instead.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/suppliers.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

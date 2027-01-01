@@ -120,6 +120,10 @@ That is the standard shipping-label stock. The rolls suit a counter receipt prin
 The item list on the slip is what a customer and a rider check against at the door. Hiding it saves paper and loses the one piece of evidence that both sides saw at hand-over.
 :::
 
+## POS invoice
+
+With the [POS](/docs/admin/pos) plugin installed, a third tab, **POS invoice**, sets the receipt printed at the counter: paper size (an 80 mm roll by default), font size, bold text, logo, branch address, tax lines, footer and signature, with its own live preview. See [The POS invoice](/docs/admin/pos#the-pos-invoice).
+
 ## Where these documents are printed
 
 | Document | Printed from |

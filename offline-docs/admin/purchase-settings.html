@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Purchases &amp; Stock Settings — SnapBuy Documentation</title>
+<link rel="icon" href="../images/favicon.png" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<header class="navbar">
+  <a class="navbar__brand" href="../index.html">
+    <img src="../images/logo.png" alt="SnapBuy" />
+    <span>SnapBuy Docs</span>
+  </a>
+  <div class="navbar__spacer"></div>
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar-nav"></nav>
+
+  <main class="content">
+    <h1>Purchases &amp; Stock Settings</h1>
+
+    <p>Menu path: <strong>Settings → Purchases &amp; stock settings</strong></p>
+
+    <p>Document numbers, purchasing defaults, expiry rules, purchase tax and who pays for each branch's purchases.</p>
+
+    <h2 id="document-numbering">Document numbering</h2>
+
+    <img src="../images/panel/purchase-settings.png" alt="Document numbering">
+
+    <p>Every purchase and stock document is numbered <strong>prefix-branch code-financial year-number</strong>, e.g. <code>PO-MUM-2627-0001</code>. The number restarts at 0001 each financial year.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Prefixes</td><td>One per document: <strong>Purchase order</strong> (PO), <strong>Stock receipt</strong> (GRN), <strong>Purchase bill</strong> (BILL), <strong>Supplier payment</strong> (PAY), <strong>Debit note</strong> (DN), <strong>Expense</strong> (EXP), <strong>Stock transfer</strong> (TRF), <strong>Stock count</strong> (CNT), <strong>Stock adjustment</strong> (ADJ)</td></tr>
+        <tr><td><strong>Document code</strong></td><td>2–6 letters or digits per branch, different for each. Changing one starts that branch's numbers again at 0001. Head office documents use <code>HQ</code>.</td></tr>
+        <tr><td><strong>Financial year starts in</strong></td><td>Per country. Numbers carry the financial year &mdash; <code>2627</code> for April 2026 to March 2027, or <code>2026</code> for a year starting in January.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="purchasing-and-expiry">Purchasing and expiry</h2>
+
+    <img src="../images/panel/purchase-settings-2.png" alt="Purchasing and expiry">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Default payment terms (days)</strong></td><td>30</td><td>Pre-filled on new suppliers. 0 means due on receipt.</td></tr>
+        <tr><td><strong>Purchase order prices</strong></td><td>Exclude tax</td><td>Whether new purchase orders are entered with or without tax</td></tr>
+        <tr><td><strong>Allow receiving more than ordered</strong></td><td>Off</td><td>When off, a receipt cannot be more than what is still to come on its purchase order</td></tr>
+        <tr><td><strong>Near-expiry window (days)</strong></td><td>7</td><td>Stock expiring within this many days shows as expiring soon</td></tr>
+        <tr><td><strong>Remind about bills due within (days)</strong></td><td>3</td><td>Admins get a daily email and push with bills due soon and overdue</td></tr>
+        <tr><td><strong>Stop selling before expiry (days)</strong></td><td>0</td><td>Stock stops being sold this many days before its expiry. 0 sells until the expiry date.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="purchase-tax">Purchase tax</h2>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Purchases carry tax</strong></td><td>Per country. Turn off where goods bought for resale are not taxed; purchase lines then start at 0 %.</td></tr>
+        <tr><td><strong>Can claim input tax</strong></td><td>Per branch. Off for composition or unregistered branches: purchase tax is added to stock cost instead of being claimed back.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Press <strong>Update</strong> to save the sections above.</p>
+
+    <h2 id="who-buys-and-pays">Who buys and pays</h2>
+
+    <img src="../images/panel/purchase-settings-3.png" alt="Who buys and pays">
+
+    <p>One switch per branch, saved as you flip it:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Head office pays</strong> (off)</td><td>Head office pays this branch's suppliers. Bills, payments and supplier balances are kept at head office. The branch can still receive stock and record cash expenses.</td></tr>
+        <tr><td><strong>Buys and pays for itself</strong> (on)</td><td>The branch sees its own bills, payments and supplier balances, adds its own suppliers and records its own recurring expenses</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Switching asks for confirmation. If the branch still has open bills, unused credit or advances under the current party, you are asked to settle those first.</p>
+
+    <h2 id="permissions">Permissions</h2>
+
+    <p><strong>Purchases &amp; stock settings</strong> permission opens this page.</p>
+  </main>
+</div>
+
+<footer class="site-footer">SnapBuy Documentation — offline copy. &copy; SnapBuy.</footer>
+
+<script>
+  window.SB_BASE = "../";
+  window.SB_PAGE = "admin/purchase-settings.html";
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

@@ -48,7 +48,25 @@
       <p>The columns are generated dynamically. A spreadsheet from another installation, or from an older version of yours, will have the wrong branch columns and the wrong language columns. Download a fresh sample every time.</p>
     </div>
 
-    <p>The sample includes example rows and a notes sheet explaining each column, plus dropdown validation on the cells that accept fixed values.</p>
+    <p>The sample includes example rows and a notes sheet explaining each column, plus dropdown validation on the cells that accept fixed values. <strong>Instructions</strong> at the top of the page lists the rules for every cell, with a search box.</p>
+
+    <h3 id="what-the-sample-is-built-from">What the sample is built from</h3>
+
+    <p>On <strong>Bulk Upload</strong>, step 1 decides the columns:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Choice</th><th>What it adds</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sales channel</strong></td><td>Which branches are offered below</td></tr>
+        <tr><td><strong>Category</strong></td><td>A category with no sub-categories. Its attributes and custom fields become columns.</td></tr>
+        <tr><td><strong>Branches</strong></td><td>One group of price, stock and tax columns per branch you tick</td></tr>
+        <tr><td><strong>Batches &amp; expiry</strong></td><td><strong>Track batches / lot numbers</strong> and <strong>Track expiry dates</strong> apply to every product in the file. Turning one on adds opening batch columns &mdash; see <a href="#batches-and-expiry">Batches and expiry</a>.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Change any of these and download a fresh sample.</p>
 
     <h2 id="file-requirements">File requirements</h2>
     <div class="table-wrap">
@@ -67,11 +85,11 @@
     </div>
 
     <h2 id="how-rows-become-products">How rows become products</h2>
-    <p>Rows are grouped by a <strong>handle</strong> — a shared identifier that ties multiple rows into one product with several variants.</p>
+    <p>One row is one <strong>variant</strong>. Rows with the same <strong>Product Name</strong> become one product with several variants. Every variant of a product must use the same attributes, each combination must be different, and SKU must be unique across the whole catalogue.</p>
 
     <div class="admonition admonition--tip">
       <p class="admonition__title">One product, many rows</p>
-      <p>A t-shirt in three sizes is <strong>three rows sharing one handle</strong>, not three products. Get this wrong and you create three separate products that customers see as unrelated items.</p>
+      <p>A t-shirt in three sizes is <strong>three rows sharing one Product Name</strong>, not three products. Get this wrong and you create three separate products that customers see as unrelated items.</p>
     </div>
 
     <h2 id="per-branch-columns">Per-branch columns</h2>
@@ -83,14 +101,22 @@
         <tr><td><strong>Listed</strong></td><td>Whether the product is sold at this branch</td></tr>
         <tr><td><strong>Price</strong></td><td>Selling price at this branch</td></tr>
         <tr><td><strong>Discounted Price</strong></td><td>Offer price at this branch</td></tr>
-        <tr><td><strong>Purchase Price</strong></td><td>Your cost at this branch</td></tr>
+        <tr><td><strong>Purchase Price</strong></td><td>Your cost at this branch. Only in the file for admins allowed to see cost; without that permission a new product&rsquo;s cost starts at <code>0</code> and stored costs are kept on update.</td></tr>
+        <tr><td><strong>Qty Slabs</strong></td><td>Optional quantity-based slab prices</td></tr>
         <tr><td><strong>Stock Status</strong></td><td>In stock / out of stock</td></tr>
-        <tr><td><strong>Available Qty</strong></td><td>Units on hand</td></tr>
+        <tr><td><strong>Available Qty</strong></td><td>On upload, the opening stock. On update, a new number is saved as a stock adjustment for the difference.</td></tr>
         <tr><td><strong>Min Alert</strong></td><td>Low-stock threshold</td></tr>
         <tr><td><strong>Unlimited Stock</strong></td><td>Skip stock counting here</td></tr>
+        <tr><td><strong>Tax Category</strong></td><td>The product&rsquo;s tax category at this branch. On upload blank means not taxed there; on update blank keeps it and <code>None</code> removes it.</td></tr>
+        <tr><td><strong>Price Includes Tax</strong></td><td>Only used where the product is taxed</td></tr>
+        <tr><td><strong>Reorder Qty</strong></td><td>How many to order when stock runs low &mdash; see <a href="../admin/reorder.html">Reorder</a></td></tr>
+        <tr><td><strong>Preferred Supplier</strong></td><td>An active supplier of that branch, chosen by name from the dropdown</td></tr>
+        <tr><td><strong>Shelf Location</strong></td><td>Where it sits in the branch, up to 60 characters</td></tr>
       </tbody>
     </table>
     </div>
+
+    <p>On update, a blank <strong>Reorder Qty</strong>, <strong>Preferred Supplier</strong> or <strong>Shelf Location</strong> keeps the stored value.</p>
 
     <img src="../images/panel/bulk-upload-branch-columns.png" alt="Per-branch columns in the bulk sheet">
 
@@ -102,6 +128,32 @@
     <div class="admonition admonition--warning">
       <p class="admonition__title">Adding a branch changes the sheet</p>
       <p>Create a new <a href="../admin/branches.html">branch</a> and the sample gains a new column group. An older file will not contain it, so the new branch gets nothing. Re-download after any branch change.</p>
+    </div>
+
+    <h2 id="batches-and-expiry">Batches and expiry</h2>
+
+    <p>For products that track lot numbers or expiry dates. See <a href="../admin/stock-management.html#batches--expiry">Stock Management</a>.</p>
+
+    <p><strong>On Bulk Upload</strong>, turn on <strong>Track batches / lot numbers</strong> or <strong>Track expiry dates</strong> in step 1 <em>before</em> downloading the sample. Every product in that file then tracks them, and each branch gets extra columns:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>When it is needed</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Opening Batch No</strong></td><td>With <strong>Track batches</strong> on: required on every row that has opening stock</td></tr>
+        <tr><td><strong>Opening Expiry Date</strong></td><td>With <strong>Track expiry</strong> on: required on every row that has opening stock, unless <strong>Shelf Life (days)</strong> is filled</td></tr>
+        <tr><td><strong>Opening Mfg Date</strong></td><td>Optional</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Dates are written as <code>YYYY-MM-DD</code>, for example <code>2027-06-30</code>. A row without opening stock leaves these blank.</p>
+
+    <p><strong>On Bulk Update</strong>, each product has its own <strong>Track Batches</strong>, <strong>Track Expiry</strong> and <strong>Shelf Life (days)</strong> cells, which you can change.</p>
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Stock of a tracked product is not changed by an update</p>
+      <p>A new stock number needs a batch number and expiry date, which an update row does not carry. The row is saved and listed with a note, and the stock is left alone. Change it on <a href="../admin/stock-management.html">Stock Management</a> instead.</p>
     </div>
 
     <h2 id="addons-sheet">Addons sheet</h2>
@@ -235,7 +287,7 @@
         <tr><td>Column errors on a valid-looking file</td><td>Sheet from another installation or an older version</td><td>Download a fresh sample</td></tr>
         <tr><td>Import accepted, nothing appears</td><td>No queue worker running</td><td>Set one up from the <strong>Queue Worker</strong> card on <a href="../admin/cron-jobs.html#the-queue-worker">Cron Jobs</a></td></tr>
         <tr><td>Products created but invisible</td><td>Not listed at any branch</td><td>Set the Listed column</td></tr>
-        <tr><td>Variants became separate products</td><td>Handle not shared across rows</td><td>Use one handle per product</td></tr>
+        <tr><td>Variants became separate products</td><td>Product Name differs between the rows</td><td>Use exactly the same Product Name on every variant row</td></tr>
         <tr><td>Prices wrong at one branch only</td><td>Edited the wrong branch's column group</td><td>Check the column headings</td></tr>
         <tr><td>SKUs lost leading zeros</td><td>Spreadsheet auto-formatting</td><td>Format the column as Text</td></tr>
         <tr><td>Images missing</td><td>Referenced files not uploaded</td><td>Upload first, then import</td></tr>

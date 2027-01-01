@@ -26,9 +26,14 @@
 
     <p>Menu path: <strong>Settings → SMS Settings</strong></p>
 
-    <p>Configures the SMS gateway used to send OTPs and transactional messages, as an alternative to Firebase phone authentication.</p>
+    <p>Connects the SMS gateway that sends login codes (OTP) and SMS notifications to customers. SnapBuy supports four gateways: <strong>Twilio</strong>, <strong>MSG91</strong>, <strong>Fast2SMS</strong> and <strong>2Factor</strong>. Only one is used at a time.</p>
 
-    <img src="../images/panel/sms-settings-page.png" alt="SMS settings page">
+    <img src="../images/panel/sms-settings-page.png" alt="SMS settings with the four gateways">
+
+    <div class="admonition admonition--info">
+      <p class="admonition__title">Super admin only</p>
+      <p>The gateway carries every sign-in code, so only the super admin can change this page. Other users see a notice instead.</p>
+    </div>
 
     <h2 id="when-you-need-this">When you need this</h2>
 
@@ -36,112 +41,252 @@
     <table>
       <thead><tr><th>Situation</th><th>SMS gateway needed?</th></tr></thead>
       <tbody>
-        <tr><td>Phone login using Firebase Authentication</td><td>No</td></tr>
-        <tr><td>Phone login with <strong>Custom SMS Gateway (OTP based)</strong></td><td><strong>Yes</strong></td></tr>
-        <tr><td>Sending transactional SMS (order updates)</td><td>Yes</td></tr>
+        <tr><td>Phone login through <strong>Firebase Authentication</strong></td><td>No. Firebase sends the code itself.</td></tr>
+        <tr><td>Phone login through <strong>Custom SMS Gateway (OTP based)</strong></td><td><strong>Yes</strong></td></tr>
+        <tr><td>SMS order and return updates to customers</td><td>Yes</td></tr>
       </tbody>
     </table>
     </div>
 
     <div class="admonition admonition--danger">
       <p class="admonition__title">Configure this before switching off Firebase Authentication</p>
-      <p><a href="login-settings.html">Login Settings</a> requires either Firebase auth or a custom SMS gateway when phone login is enabled. Disabling Firebase without a working gateway here stops phone login instantly for every customer.</p>
-      <p>Order of operations: configure and test SMS here <strong>first</strong>, then switch the login method.</p>
+      <p><a href="../admin/login-settings.html">Login Settings</a> needs Firebase Authentication or a custom SMS gateway when phone login is on. Turning Firebase off without a working gateway here stops phone login for every customer at once.</p>
+      <p>Order of work: set up and test the gateway here <strong>first</strong>, then change the login method.</p>
     </div>
 
-    <h2 id="supported-providers">Supported providers</h2>
-
-    <h3 id="twilio">Twilio</h3>
-
-    <p>Global coverage, pay per message.</p>
+    <h2 id="which-gateway-to-choose">Which gateway to choose</h2>
 
     <div class="table-wrap">
     <table>
-      <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
+      <thead><tr><th></th><th>Twilio</th><th>MSG91</th><th>Fast2SMS</th><th>2Factor</th></tr></thead>
       <tbody>
-        <tr><td><strong>Twilio SID</strong></td><td>Twilio Console → Account SID</td></tr>
-        <tr><td><strong>Twilio Auth Token</strong></td><td>Twilio Console → Auth Token</td></tr>
-        <tr><td><strong>Twilio Phone Number</strong></td><td>A number you have purchased, in E.164 format — <code>+15551234567</code></td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="admonition admonition--warning">
-      <p class="admonition__title">Twilio trial accounts only message verified numbers</p>
-      <p>On a trial account, SMS is delivered only to numbers you have verified in the console, and every message carries a trial prefix. Upgrade before launch, or real customers receive nothing.</p>
-    </div>
-
-    <div class="admonition admonition--warning">
-      <p class="admonition__title">Sending to India via Twilio needs DLT registration</p>
-      <p>Indian regulations require sender IDs and templates to be pre-registered on a DLT platform. Unregistered traffic is dropped by the carrier — Twilio reports success, the customer receives nothing. If your market is India, a local provider is usually less friction.</p>
-    </div>
-
-    <h3 id="2factor">2Factor</h3>
-
-    <p>India-focused, generally cheaper and more reliable for Indian numbers.</p>
-
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
-      <tbody>
-        <tr><td><strong>2Factor API Key</strong></td><td>2Factor dashboard → API Key</td></tr>
-        <tr><td><strong>2Factor Sender ID</strong></td><td>Your approved 6-character sender ID — <code>SNPBUY</code></td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="admonition admonition--info">
-      <p class="admonition__title">Sender IDs need approval</p>
-      <p>Sender IDs are approved by the provider and the telecom regulator, and must be exactly six alphabetic characters in India. Using an unapproved ID means undelivered messages.</p>
-    </div>
-
-    <h2 id="choosing-a-provider">Choosing a provider</h2>
-
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th></th><th>Twilio</th><th>2Factor</th></tr></thead>
-      <tbody>
-        <tr><td>Coverage</td><td>Worldwide</td><td>India-focused</td></tr>
-        <tr><td>Cost per SMS in India</td><td>Higher</td><td>Lower</td></tr>
-        <tr><td>Setup friction in India</td><td>DLT registration required</td><td>Simpler</td></tr>
-        <tr><td>Branded sender ID</td><td>Via alphanumeric sender where permitted</td><td>Yes</td></tr>
+        <tr><td><strong>Best for</strong></td><td>Customers outside India, or many countries</td><td>India</td><td>India</td><td>India</td></tr>
+        <tr><td><strong>Countries</strong></td><td>Worldwide</td><td>India (DLT)</td><td>Indian numbers only</td><td>India (DLT)</td></tr>
+        <tr><td><strong>How it sends</strong></td><td>Plain text, the message you write in SnapBuy</td><td>DLT template through the Flow API</td><td>DLT route when a template id is set, otherwise the Quick route</td><td>Transactional DLT route (TSMS)</td></tr>
+        <tr><td><strong>DLT template per SMS</strong></td><td>Not used</td><td><strong>Required</strong></td><td>Recommended</td><td><strong>Required</strong></td></tr>
+        <tr><td><strong>Sender</strong></td><td>A Twilio phone number</td><td>Approved 6-letter sender ID</td><td>Approved 6-letter sender ID</td><td>Approved 6-letter sender ID</td></tr>
       </tbody>
     </table>
     </div>
 
     <div class="admonition admonition--tip">
-      <p class="admonition__title">Selling only in India? Use 2Factor. Selling internationally? Use Twilio.</p>
+      <p class="admonition__title">Which one?</p>
+      <ul>
+        <li><strong>Selling outside India</strong> → <strong>Twilio</strong>.</li>
+        <li><strong>Selling in India</strong> → <strong>MSG91</strong>, <strong>Fast2SMS</strong> or <strong>2Factor</strong>. All three use India&rsquo;s DLT system, which every business SMS in India must go through.</li>
+        <li><strong>Want to start quickly in India while DLT approval is pending</strong> → <strong>Fast2SMS</strong>: without a DLT template id it sends plain text on its Quick route. Move each template to DLT once it is approved.</li>
+      </ul>
     </div>
 
-    <h2 id="sms-templates">SMS templates</h2>
+    <h2 id="turning-a-gateway-on">Turning a gateway on</h2>
 
-    <p>Message wording lives under <strong>Settings → SMS Templates</strong> — see <a href="notification-templates.html">Notification, Email &amp; SMS Templates</a>. Templates support placeholders such as <code>{otp}</code>, <code>{app_name}</code> and <code>{customer_name}</code>, and can be translated per language.</p>
+    <ol>
+      <li>Open the gateway&rsquo;s card. <strong>Use this link to set up this SMS gateway</strong> opens the provider&rsquo;s dashboard.</li>
+      <li>Fill in its fields (below).</li>
+      <li>Turn on the switch beside the gateway&rsquo;s name. Turning one on turns the others off. With every switch off, SnapBuy sends no SMS at all.</li>
+      <li>Press <strong>Update</strong>.</li>
+      <li>For MSG91, Fast2SMS and 2Factor, add the DLT template ids to your SMS templates &mdash; see <a href="#dlt-templates">DLT templates</a>.</li>
+      <li><a href="#testing">Test</a> with a real phone.</li>
+    </ol>
+
+    <p>A gateway added by an installed plugin shows as an extra card marked <strong>Plugin</strong>. Its keys are set on that plugin&rsquo;s own page &mdash; <strong>Plugin Settings</strong> opens it.</p>
+
+    <h2 id="twilio">Twilio</h2>
+
+    <p>Worldwide, pay per message. SnapBuy sends the message text as written in <strong>SMS Templates</strong>; no DLT ids are used.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Twilio SID</strong></td><td>Twilio Console → Account Info → <strong>Account SID</strong></td></tr>
+        <tr><td><strong>Twilio Auth Token</strong></td><td>Twilio Console → Account Info → <strong>Auth Token</strong></td></tr>
+        <tr><td><strong>Twilio Phone Number</strong></td><td>A number you bought in Twilio (Phone Numbers → Buy a number), with country code: <code>+15551234567</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Setup:</p>
+
+    <ol>
+      <li>Create an account at <a href="https://console.twilio.com/">console.twilio.com</a> and upgrade it from trial.</li>
+      <li>Buy a phone number that can send SMS to your customers&rsquo; countries.</li>
+      <li>Under <strong>Messaging → Settings → Geo permissions</strong>, allow every country you deliver to.</li>
+      <li>Copy the SID, token and number into SnapBuy.</li>
+    </ol>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">Trial accounts only message verified numbers</p>
+      <p>On a trial account SMS reaches only numbers you have verified in the console, and every message carries a trial prefix. Upgrade before launch.</p>
+    </div>
+
+    <div class="admonition admonition--warning">
+      <p class="admonition__title">US and India have extra registration</p>
+      <p>US numbers need A2P 10DLC brand and campaign registration. Indian numbers need DLT registration, and Twilio cannot attach a DLT template id from SnapBuy &mdash; use an Indian gateway for India.</p>
+    </div>
+
+    <h2 id="msg91">MSG91</h2>
+
+    <p>India. Sends through MSG91&rsquo;s <strong>Flow</strong> API, so every SMS needs a DLT-approved template in MSG91.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MSG91 Auth Key</strong></td><td>MSG91 dashboard → <strong>Authkey</strong></td></tr>
+        <tr><td><strong>MSG91 Sender ID</strong></td><td>Your DLT-approved 6-letter sender ID (header), e.g. <code>SNPBUY</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Setup:</p>
+
+    <ol>
+      <li>Create an account at <a href="https://control.msg91.com/">control.msg91.com</a> and add your DLT details (entity id, sender ID).</li>
+      <li>For each SMS you want to send, create a template in MSG91 linked to the DLT-approved content. Name the variables the same as SnapBuy&rsquo;s placeholders, e.g. <code>##app_name##</code> and <code>##otp##</code> for the OTP.</li>
+      <li>Copy the template id into the SnapBuy template&rsquo;s <strong>MSG91 DLT Template ID</strong> &mdash; see <a href="#dlt-templates">DLT templates</a>.</li>
+    </ol>
 
     <div class="admonition admonition--danger">
-      <p class="admonition__title">Registered templates must match exactly</p>
-      <p>Where the regulator requires pre-registered templates (India's DLT regime, for example), the text you send must match the registered text <strong>character for character</strong>. Editing a template in SnapBuy without updating the registration causes silent delivery failure.</p>
+      <p class="admonition__title">No template id, no SMS</p>
+      <p>MSG91 cannot send without a template id. An SMS template with no <strong>MSG91 DLT Template ID</strong> in the customer&rsquo;s language is not sent at all.</p>
     </div>
+
+    <h2 id="fast2sms">Fast2SMS</h2>
+
+    <p>India only. Numbers are sent as 10-digit Indian mobiles.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fast2SMS API Key</strong></td><td>Fast2SMS dashboard → <strong>Dev API</strong> → API key</td></tr>
+        <tr><td><strong>Fast2SMS Sender ID</strong></td><td>Your DLT-approved sender ID, as added in Fast2SMS → <strong>DLT Manager</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Fast2SMS picks its route on its own, message by message:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Template has a <strong>Fast2SMS DLT Template ID</strong>?</th><th>Route</th><th>What is sent</th></tr></thead>
+      <tbody>
+        <tr><td>Yes</td><td><strong>DLT route</strong></td><td>Your sender ID, the DLT message id and the values of the placeholders</td></tr>
+        <tr><td>No</td><td><strong>Quick route</strong></td><td>The message text from SnapBuy, from a random numeric sender</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Setup:</p>
+
+    <ol>
+      <li>Create an account at <a href="https://www.fast2sms.com/dashboard/">fast2sms.com</a> and recharge the wallet.</li>
+      <li>In <strong>DLT Manager</strong>, add your sender ID and import your DLT-approved templates. Fast2SMS shows a <strong>Message ID</strong> for each.</li>
+      <li>Copy each Message ID into the matching SnapBuy template&rsquo;s <strong>Fast2SMS DLT Template ID</strong>.</li>
+    </ol>
+
+    <div class="admonition admonition--tip">
+      <p class="admonition__title">Use the Quick route only to get started</p>
+      <p>The Quick route costs more per SMS and has no brand name. Move every template to the DLT route once approved.</p>
+    </div>
+
+    <h2 id="2factor">2Factor</h2>
+
+    <p>India. Sends on 2Factor&rsquo;s transactional DLT route, so every SMS needs a DLT template registered in 2Factor.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2Factor API Key</strong></td><td>2Factor dashboard → <strong>API Key</strong></td></tr>
+        <tr><td><strong>2Factor Sender ID</strong></td><td>Your DLT-approved 6-letter sender ID, e.g. <code>SNPBUY</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Setup:</p>
+
+    <ol>
+      <li>Create an account at <a href="https://2factor.in/">2factor.in</a> and add credit.</li>
+      <li>Under <strong>Transactional SMS</strong>, register your sender ID and your DLT-approved templates. Use the variables <code>#VAR1#</code>, <code>#VAR2#</code> &hellip; in order.</li>
+      <li>Type the template&rsquo;s <strong>name</strong> (not a number) into the SnapBuy template&rsquo;s <strong>2Factor DLT Template Name</strong>.</li>
+    </ol>
+
+    <div class="admonition admonition--danger">
+      <p class="admonition__title">No template name, no SMS</p>
+      <p>2Factor cannot send without a template name. An SMS template with no <strong>2Factor DLT Template Name</strong> in the customer&rsquo;s language is not sent.</p>
+    </div>
+
+    <h2 id="dlt-templates">DLT templates</h2>
+
+    <p>In India every business SMS must use a sender ID and wording registered on a DLT portal (Jio, Airtel, Vodafone Idea, BSNL and others). Register your business, your sender ID and the wording of each message there first; the gateway then needs the approved template.</p>
+
+    <p>Each message SnapBuy sends has its own template in <strong>Settings → SMS Templates</strong>, with one tab per language. Under the message are three optional fields, one per Indian gateway:</p>
+
+    <img src="../images/panel/sms-template-dlt.png" alt="SMS template with DLT fields">
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Used by</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MSG91 DLT Template ID</strong></td><td>MSG91 only</td></tr>
+        <tr><td><strong>Fast2SMS DLT Template ID</strong></td><td>Fast2SMS only</td></tr>
+        <tr><td><strong>2Factor DLT Template Name</strong></td><td>2Factor only</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Fill only the field for your gateway, and fill it <strong>in every language</strong> customers use. A customer whose language has no id gets the default language&rsquo;s template.</p>
+
+    <p><strong>Variables.</strong> SnapBuy sends the values of a template&rsquo;s placeholders as the DLT variables. The app name always comes first, then the template&rsquo;s own placeholders. For the login code (<strong>OTP - Customer</strong>) that is:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>MSG91 (by name)</th><th>Fast2SMS and 2Factor (by position)</th></tr></thead>
+      <tbody>
+        <tr><td>App name</td><td><code>app_name</code></td><td>1st (<code>#VAR1#</code>)</td></tr>
+        <tr><td>The code</td><td><code>otp</code></td><td>2nd (<code>#VAR2#</code>)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>So register the OTP wording with two variables, app name first, for example: <code>Your {#var#} OTP is {#var#}. Do not share it with anyone.</code></p>
+
+    <div class="admonition admonition--danger">
+      <p class="admonition__title">Registered wording must match</p>
+      <p>The approved DLT text and the values sent must match. Editing wording in SnapBuy changes only Twilio and Quick route messages; DLT messages use the registered text. If you change the wording, register it again and update the id.</p>
+    </div>
+
+    <h2 id="sms-templates-and-notifications">SMS templates and notifications</h2>
+
+    <ul>
+      <li><strong>Wording</strong> of every SMS: <strong>Settings → SMS Templates</strong> &mdash; see <a href="../admin/notification-templates.html">Notification, Email &amp; SMS Templates</a>. Placeholders are written <code>{{otp}}</code>, <code>{{app_name}}</code>, <code>{{order_id}}</code>; click one to insert it.</li>
+      <li><strong>Which events send an SMS</strong>: <a href="../admin/notification-settings.html">Notification Settings</a> has a <strong>Mail</strong>, <strong>SMS</strong> and <strong>Push</strong> switch for each event. Turn SMS off for events you do not want to pay for.</li>
+      <li><strong>Login codes</strong>: turn on <strong>Custom SMS Gateway (OTP based)</strong> in <a href="../admin/login-settings.html">Login Settings</a>.</li>
+    </ul>
 
     <h2 id="cost-control">Cost control</h2>
 
     <div class="admonition admonition--warning">
-      <p class="admonition__title">SMS costs scale with signups, including fraudulent ones</p>
-      <p>Each OTP is a paid message. An automated signup script can generate thousands of OTP requests overnight, and you are billed for all of them.</p>
-      <p>Mitigations: set a spending cap in your provider's dashboard, enable alerts, and watch for unusual signup spikes.</p>
+      <p class="admonition__title">SMS costs grow with signups, including fake ones</p>
+      <p>Each OTP is a paid message. A script can request thousands of codes overnight, and you pay for all of them.</p>
+      <p>Set a spending cap and low-balance alerts at your provider, and watch for sudden signup spikes. Keep SMS off for events customers already get by push.</p>
     </div>
 
     <h2 id="testing">Testing</h2>
 
     <ol>
-      <li>Save the credentials.</li>
-      <li>Set phone login to use the custom SMS gateway in <a href="login-settings.html">Login Settings</a>.</li>
-      <li>Sign up with a real number on a real device.</li>
-      <li>Confirm the OTP arrives and works.</li>
+      <li>Turn the gateway on and press <strong>Update</strong>.</li>
+      <li>For DLT gateways, set the OTP template&rsquo;s DLT id in the default language.</li>
+      <li>Turn on <strong>Custom SMS Gateway (OTP based)</strong> in <a href="../admin/login-settings.html">Login Settings</a>.</li>
+      <li>Sign up with a real number on a real phone and confirm the code arrives and works.</li>
+      <li>Place a test order and check an order SMS arrives too.</li>
     </ol>
 
     <div class="admonition admonition--tip">
-      <p class="admonition__title">Test with a number outside your own network</p>
-      <p>Delivery can succeed on one carrier and fail on another. Try at least two.</p>
+      <p class="admonition__title">Test on two networks</p>
+      <p>Delivery can work on one carrier and fail on another. Try at least two.</p>
     </div>
 
     <h2 id="troubleshooting">Troubleshooting</h2>
@@ -150,27 +295,32 @@
     <table>
       <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
       <tbody>
-        <tr><td>OTP never arrives</td><td>Wrong credentials, or trial-account restriction</td><td>Verify keys; upgrade from trial</td></tr>
-        <tr><td>Provider reports success, nothing received</td><td>DLT/sender ID not registered</td><td>Complete registration</td></tr>
-        <tr><td>Works for some numbers only</td><td>Trial account verified-number restriction</td><td>Upgrade the account</td></tr>
-        <tr><td>"Authentication failed"</td><td>Auth token rotated at the provider</td><td>Copy the current token</td></tr>
-        <tr><td>Wrong sender name</td><td>Sender ID not set or not approved</td><td>Set an approved sender ID</td></tr>
-        <tr><td>Phone login broke after saving</td><td>Firebase auth disabled before SMS worked</td><td>Re-enable Firebase auth until SMS is verified</td></tr>
-        <tr><td>Unexpectedly large bill</td><td>OTP abuse</td><td>Set a spend cap; investigate signup spikes</td></tr>
+        <tr><td>No SMS at all</td><td>No gateway switched on</td><td>Turn one on and press <strong>Update</strong></td></tr>
+        <tr><td>OTP never arrives (MSG91 or 2Factor)</td><td>The template has no DLT id or name in that language</td><td>Fill it in <strong>SMS Templates</strong></td></tr>
+        <tr><td>Fast2SMS sends from a random number</td><td>No Fast2SMS DLT Template ID, so the Quick route was used</td><td>Add the DLT Message ID</td></tr>
+        <tr><td>Provider says sent, nothing received</td><td>Sender ID or template not approved on DLT, or wording does not match</td><td>Finish DLT registration; match the text</td></tr>
+        <tr><td>Values in the wrong place</td><td>DLT variables registered in a different order</td><td>App name first, then the placeholders; re-register</td></tr>
+        <tr><td>Twilio works only for some numbers</td><td>Trial account, or country not allowed in Geo permissions</td><td>Upgrade; allow the country</td></tr>
+        <tr><td>&ldquo;Authentication failed&rdquo;</td><td>Key or token changed at the provider</td><td>Copy the current one</td></tr>
+        <tr><td>Phone login broke after saving</td><td>Firebase auth turned off before SMS worked</td><td>Turn Firebase auth back on until SMS is tested</td></tr>
+        <tr><td>Large bill</td><td>OTP abuse</td><td>Spending cap; investigate signups</td></tr>
       </tbody>
     </table>
     </div>
 
+    <p>Failures are written to the Laravel log, for example <em>DLT template id missing for this SMS type/language</em>.</p>
+
     <h2 id="checklist">Checklist</h2>
 
-    <ul>
-      <li class="task-item"><input type="checkbox" disabled> Provider chosen to match your market</li>
-      <li class="task-item"><input type="checkbox" disabled> Credentials entered and saved</li>
-      <li class="task-item"><input type="checkbox" disabled> Account upgraded from trial</li>
-      <li class="task-item"><input type="checkbox" disabled> Sender ID / DLT registration complete where required</li>
-      <li class="task-item"><input type="checkbox" disabled> Templates match any registered text exactly</li>
-      <li class="task-item"><input type="checkbox" disabled> Spending cap and alerts configured</li>
-      <li class="task-item"><input type="checkbox" disabled> Real OTP received on two different carriers</li>
+    <ul class="contains-task-list">
+      <li class="task-item"><input type="checkbox" disabled> Gateway chosen for your market</li>
+      <li class="task-item"><input type="checkbox" disabled> Keys entered, switch on, <strong>Update</strong> pressed</li>
+      <li class="task-item"><input type="checkbox" disabled> Account upgraded from trial and recharged</li>
+      <li class="task-item"><input type="checkbox" disabled> Sender ID and templates approved on DLT (India)</li>
+      <li class="task-item"><input type="checkbox" disabled> DLT id or name filled on each SMS template, in every language</li>
+      <li class="task-item"><input type="checkbox" disabled> SMS switched on only for the events you want in Notification Settings</li>
+      <li class="task-item"><input type="checkbox" disabled> Spending cap and alerts set</li>
+      <li class="task-item"><input type="checkbox" disabled> Real OTP received on two networks</li>
     </ul>
   </main>
 </div>

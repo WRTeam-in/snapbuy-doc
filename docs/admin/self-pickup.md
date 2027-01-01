@@ -72,6 +72,15 @@ Cancelled is available throughout. There is no Shipped, no Out for Delivery and 
 An eCommerce delivery order moves item by item. A pickup order is one branch, one hand-over, so the whole order moves together — the panel refuses item-wise updates on a pickup order.
 :::
 
+### Pickup code
+
+When **Generate OTP** is on in [App Settings](/docs/admin/app-settings#otp-generation), every pickup order — on both channels — gets a pickup code the customer sees on their order in the app. Marking the order **Delivered** (collected) asks for it:
+
+1. Ask the customer for the code on their order.
+2. Type it and press **Mark collected**. A wrong code is refused, and repeated wrong tries are blocked for a while.
+
+**Hand over without code** is offered only to a super admin, for a customer who cannot show the code. It needs a reason, which is saved in the order history as **Handed over without code**.
+
 ### What is not available on a pickup order
 
 | Feature | Why |
@@ -120,6 +129,7 @@ See [Roles & Permissions](/docs/admin/roles-permissions).
 | An extra fee appears on pickup orders | An additional charge is set to **Both** | Set its **Applies to** to Delivery |
 | Cannot assign a delivery boy | Correct — pickup orders have no rider | Move the order through Preparing → Ready for Pickup |
 | Cannot update one item's status | Pickup orders move order-wise | Update the whole order |
+| Cannot mark a pickup order collected | The pickup code is required | Get the code from the customer's order in the app; a super admin can hand over without it, with a reason |
 | Customer never told it was ready | The Ready for Pickup notification is off | Enable it in Notification Settings |
 
 ## Checklist

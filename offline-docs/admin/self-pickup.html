@@ -114,6 +114,17 @@
       <p>An eCommerce delivery order moves item by item. A pickup order is one branch, one hand-over, so the whole order moves together — the panel refuses item-wise updates on a pickup order.</p>
     </div>
 
+    <h3 id="pickup-code">Pickup code</h3>
+
+    <p>When <strong>Generate OTP</strong> is on in <a href="../admin/app-settings.html#otp-generation">App Settings</a>, every pickup order &mdash; on both channels &mdash; gets a pickup code the customer sees on their order in the app. Marking the order <strong>Delivered</strong> (collected) asks for it:</p>
+
+    <ol>
+      <li>Ask the customer for the code on their order.</li>
+      <li>Type it and press <strong>Mark collected</strong>. A wrong code is refused, and repeated wrong tries are blocked for a while.</li>
+    </ol>
+
+    <p><strong>Hand over without code</strong> is offered only to a super admin, for a customer who cannot show the code. It needs a reason, which is saved in the order history as <strong>Handed over without code</strong>.</p>
+
     <h3 id="not-available-on-pickup">What is not available on a pickup order</h3>
 
     <div class="table-wrap">
@@ -172,6 +183,7 @@
         <tr><td>An extra fee appears on pickup orders</td><td>An additional charge is set to <strong>Both</strong></td><td>Set its <strong>Applies to</strong> to Delivery</td></tr>
         <tr><td>Cannot assign a delivery boy</td><td>Correct — pickup orders have no rider</td><td>Move the order through Preparing → Ready for Pickup</td></tr>
         <tr><td>Cannot update one item's status</td><td>Pickup orders move order-wise</td><td>Update the whole order</td></tr>
+        <tr><td>Cannot mark a pickup order collected</td><td>The pickup code is required</td><td>Get the code from the customer&rsquo;s order in the app; a super admin can hand over without it, with a reason</td></tr>
         <tr><td>Customer never told it was ready</td><td>The Ready for Pickup notification is off</td><td>Enable it in Notification Settings</td></tr>
       </tbody>
     </table>

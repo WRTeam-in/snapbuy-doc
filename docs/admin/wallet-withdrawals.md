@@ -30,6 +30,8 @@ A customer's wallet balance can come from several places:
 
 ![Customer wallet transactions](/images/panel/wallet-transactions.png)
 
+To credit a wallet by hand, use **Add to wallet** on the customer's page, or **Customers → Wallet Transactions → Add**. Pick the customer, type the amount and a message. Wallets are kept per country: the credit goes to the customer's wallet for the country selected in the header, so select one first.
+
 :::warning Manual wallet credits are real money
 Crediting a wallet by hand creates spendable value with no payment behind it. It is the right tool for goodwill and for resolving a dispute — and the wrong tool for anything routine. Every credit is recorded in the [activity log](/docs/admin/activity-logs) against your account.
 :::
